@@ -21,7 +21,8 @@ export default function MobileBookingBar({ plumber, onBook, hidden }: { plumber:
   const price = startingPrice(plumber);
   const phone = plumber.phone?.replace(/[^\d+]/g, "");
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(11,31,59,0.12)] backdrop-blur transition-transform duration-300 lg:hidden ${hidden ? "translate-y-full" : "translate-y-0"}`} aria-hidden={hidden}>
+    // mb-0: inside the sidebar, its space-y spacing gives this bar a bottom margin that would lift it off the screen edge.
+    <div className={`fixed inset-x-0 bottom-0 z-40 m-0 border-t border-gray-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(11,31,59,0.12)] backdrop-blur transition-transform duration-300 lg:hidden ${hidden ? "translate-y-full" : "translate-y-0"}`} aria-hidden={hidden}>
       <div className="mx-auto flex max-w-xl items-center gap-2">
         {viewer === "business" ? (
           <div className="min-w-0 flex-1">

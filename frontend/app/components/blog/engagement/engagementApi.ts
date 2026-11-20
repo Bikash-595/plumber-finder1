@@ -1,5 +1,4 @@
 import { API_BASE_URL } from "@/components/utils/apiClient";
-import { readStoredUser } from "@/components/utils/auth";
 
 export type Reaction = "like" | "dislike" | null;
 
@@ -18,12 +17,11 @@ export const MAX = 2000;
 
 export const SHOWN_REPLIES = 3;
 
-/** Calls the blog engagement API; reading works signed out, the token is sent when there is one. */
+/** Calls the blog engagement API; reading works signed out, the session cookie is sent automatically. */
 export async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<{ data: T; total?: number; message?: string }> {
-  const token = readStoredUser()?.accessToken;
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}/blogs${path}`, { method: init.method ?? "GET", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
+    response = await fetch(`${API_BASE_URL}/blogs${path}`, { method: init.method ?? "GET", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
   } catch {
     throw new Error("Can't reach the server right now. Please try again.");
   }

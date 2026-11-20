@@ -1,7 +1,7 @@
 "use client";
 
 import { API_BASE_URL } from "@/components/utils/apiBase";
-import { clearStoredUser, readStoredUser } from "@/components/utils/auth";
+import { clearStoredUser, isSignedIn } from "@/components/utils/auth";
 
 export { API_BASE_URL };
 
@@ -15,14 +15,15 @@ export type ApiPayload<T> = { data: T; message?: string; errors?: Record<string,
 
 /** Calls the backend with the signed-in account's token. Throws ApiRequestError with a readable message. */
 export async function apiRequest<T>(path: string, init: { method?: string; body?: unknown; loginMessage?: string } = {}): Promise<ApiPayload<T>> {
-  const token = readStoredUser()?.accessToken;
-  if (!token) throw new ApiRequestError(init.loginMessage ?? "Please log in to continue.", 401);
+  // No signed-in account in this browser: fail fast without a round-trip. The real token is the HttpOnly cookie.
+  if (!isSignedIn()) throw new ApiRequestError(init.loginMessage ?? "Please log in to continue.", 401);
 
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method: init.method ?? "GET",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      credentials: "same-origin", // send the HttpOnly session cookie (same-origin /api via the Next.js proxy)
+      headers: { "Content-Type": "application/json" },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
   } catch {

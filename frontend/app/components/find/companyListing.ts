@@ -1,6 +1,7 @@
 import { youtubeId } from "./media";
 import type { BlogPost, OpeningHours, OpeningHoursDay, Plumber, PlumberReview, ProfileSeo, ServiceDetail, TeamMember } from "./types";
 import { API_BASE_URL } from "@/components/utils/apiBase";
+import { blogMarkdownToHtml } from "@/components/blog/blogMarkdown";
 
 
 type Offer = { title?: string; discount?: string; promoCode?: string; couponCount?: number };
@@ -104,20 +105,9 @@ export function displayableImage(src?: string | null): string {
 const splitList = (value?: string) => (value ?? "").split(/[,\n]/).map((item) => item.trim()).filter(Boolean);
 const yearOf = (value?: string) => (value ? new Date(value).getFullYear() : new Date().getFullYear());
 const numberFrom = (value?: string) => { const n = Number(String(value ?? "").replace(/[^0-9.]/g, "")); return Number.isFinite(n) && n > 0 ? n : undefined; };
-const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 
-/** Company-written post text → safe article HTML (everything escaped; "## " lines become headings, "- " lines lists). */
-export function textToArticleHtml(text: string): string {
-  return text.trim().split(/\n\s*\n/).map((block) => {
-    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
-    if (lines.length === 1 && /^#{1,4}\s/.test(lines[0])) {
-      const level = Math.min(Math.max(lines[0].match(/^#+/)![0].length, 2), 4);
-      return `<h${level}>${escapeHtml(lines[0].replace(/^#+\s*/, ""))}</h${level}>`;
-    }
-    if (lines.every((line) => /^[-*]\s/.test(line))) return `<ul>${lines.map((line) => `<li>${escapeHtml(line.replace(/^[-*]\s*/, ""))}</li>`).join("")}</ul>`;
-    return `<p>${lines.map(escapeHtml).join("<br />")}</p>`;
-  }).join("");
-}
+/** Company-written post text → safe article HTML (headings, bullet/numbered lists, quotes, bold, italic, links). */
+export const textToArticleHtml = blogMarkdownToHtml;
 
 const hoursNotes: [string, string][] = [["dailyHours", "Daily hours"], ["emergencyHours", "Emergency hours"], ["availability24x7", "24/7 availability"], ["holidayHours", "Holiday hours"], ["seasonalHours", "Seasonal hours"], ["specialClosures", "Special closures"]];
 

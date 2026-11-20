@@ -21,6 +21,7 @@ import { locationRouter } from "./location/routers/locationRouter.js";
 import { verificationRouter } from "./verification/routers/verificationRouter.js";
 import { freelancerDashboardRouter } from "./dashboard/routers/dashboardRouter.js";
 import { freelancerAnalyticsRouter } from "./analytics/routers/analyticsRouter.js";
+import { freelancerVisitorsRouter } from "./visitors/routers/visitorsRouter.js";
 import { freelancerSettingsRouter } from "./settings/routers/settingsRouter.js";
 import { freelancerLeadsRouter } from "./leads/routers/leadsRouter.js";
 import { freelancerJobsRouter } from "./jobs/routers/jobsRouter.js";
@@ -60,6 +61,7 @@ export const freelancerSections = [
   // The same business tools as companies: dashboard, analytics, settings, operations and growth.
   { path: "/dashboard", router: freelancerDashboardRouter },
   { path: "/analytics", router: freelancerAnalyticsRouter },
+  { path: "/visitors", router: freelancerVisitorsRouter },
   { path: "/settings", router: freelancerSettingsRouter },
   { path: "/leads", router: freelancerLeadsRouter },
   { path: "/jobs", router: freelancerJobsRouter },

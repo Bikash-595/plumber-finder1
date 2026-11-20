@@ -76,11 +76,10 @@ export default function ProfileServices({ plumber }: { plumber: Plumber }) {
 
   return (
     <section id="services" className="@container scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby="services-heading">
-      <SectionHeader title="Services & Pricing" subtitle={`Upfront prices from ${plumber.companyName} — book any service in a few clicks.`} emergency={details.some((service) => service.emergency)} action={<span className="hidden @2xl:block">{viewAll}</span>} />
-      <div className="mt-5"><ServicesSummary services={details} /></div>
-      <div className="mt-6"><ServicesCarousel services={details} hrefFor={pageHref} /></div>
+      <SectionHeader title="Services" subtitle={`What ${plumber.companyName} offers — open a service for photos, videos and details.`} emergency={details.some((service) => service.emergency)} action={<span className="hidden @2xl:block">{viewAll}</span>} />
+      <div className="mt-5"><ServicesSummary services={details} showPrice={false} /></div>
+      <div className="mt-6"><ServicesCarousel services={details} hrefs={Object.fromEntries(details.map((service) => [service.id, pageHref(service)]))} /></div>
       {viewAll && <div className="mt-5 flex justify-center @2xl:hidden">{viewAll}</div>}
-      <p className="mt-5 text-xs text-gray-400">Prices are a guide; the final price is confirmed by {plumber.companyName} before work starts.</p>
     </section>
   );
 }

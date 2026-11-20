@@ -7,7 +7,7 @@ import { readStoredUser } from "@/components/utils/auth";
 
 const subscribe = (onChange: () => void) => { window.addEventListener("storage", onChange); return () => window.removeEventListener("storage", onChange); };
 // Signed-in account type ("" for guests). Read as an external store so server and first client render match.
-const signedInAccountType = () => (readStoredUser()?.accessToken ? readStoredUser()?.accountType ?? "seeker" : "");
+const signedInAccountType = () => (readStoredUser() ? readStoredUser()?.accountType ?? "seeker" : "");
 
 /** Shown on customer pages to guests, and to company/freelancer accounts (which have their own dashboards). */
 export default function SignInPrompt({ what = "this page" }: { what?: string }) {

@@ -20,7 +20,10 @@ import { mediaRouter } from "./media/mediaRouter.js";
 import { directoryRouter, searchRouter } from "./directory/routers/directoryRouter.js";
 import { invalidateDirectories } from "./shared/business/directoryCache.js";
 import { invalidateProfiles } from "./shared/business/profileCache.js";
+import { sanitizeRequest } from "./shared/security/sanitizeRequest.js";
 import { allowedOrigins, originMatcher } from "./config/urls.js";
+import { rateLimit } from "./shared/security/rateLimit.js";
+import { requireTrustedOrigin } from "./shared/security/requireTrustedOrigin.js";
 
 export const app = express();
 app.disable("x-powered-by");
@@ -46,6 +49,19 @@ app.use(cors({
   },
   maxAge: 600,
 }));
+// A write from a browser on some other website is refused outright (cross-site request forgery guard).
+app.use("/api", requireTrustedOrigin);
+// Flood guard: one visitor can't hammer the API. Reads and writes are counted separately per minute; the numbers
+// can be tuned with RATE_LIMIT_READS / RATE_LIMIT_WRITES (0 switches one off). Stripe's webhook is exempt — Stripe
+// signs its calls and retries in bursts.
+const perMinute = (name, fallback) => (process.env[name] !== undefined && process.env[name] !== "" && Number.isFinite(Number(process.env[name])) ? Number(process.env[name]) : fallback);
+const tooMany = "Too many requests. Please wait a moment and try again.";
+const limitReads = rateLimit({ windowMs: 60_000, by: "client", guard: true, max: () => perMinute("RATE_LIMIT_READS", 1200), message: tooMany });
+const limitWrites = rateLimit({ windowMs: 60_000, by: "client", guard: true, max: () => perMinute("RATE_LIMIT_WRITES", 120), message: tooMany });
+app.use("/api", (req, res, next) => {
+  if (req.method === "OPTIONS" || req.path.startsWith("/premium/webhook")) return next();
+  return (req.method === "GET" || req.method === "HEAD" ? limitReads : limitWrites)(req, res, next);
+});
 // Gallery items may be videos; header profiles and services carry several photos, so those routes accept larger bodies.
 const largeBodyPaths = ["/api/companies/gallery", "/api/freelancers/gallery", "/api/companies/header-profile", "/api/freelancers/header-profile", "/api/users/reviews"];
 // Services carry up to 8 photos and an uploaded clip (the services config caps their total size).
@@ -58,6 +74,9 @@ const jsonMedia = express.json({ limit: "15mb" });
 app.use("/api", requireDatabase);
 app.use("/api/premium/webhook", express.raw({ type: "application/json", limit: "1mb" }), premiumWebhookRouter);
 app.use((req, res, next) => (mediaBodyPaths.some((path) => req.path.startsWith(path)) ? jsonMedia : largeBodyPaths.some((path) => req.path.startsWith(path)) ? jsonLarge : jsonDefault)(req, res, next));
+// Defence in depth against NoSQL operator injection: drop any "$…" or dotted keys from the parsed body and query
+// before a controller can pass them into a database filter (the Stripe webhook above keeps its raw body).
+app.use(sanitizeRequest);
 
 app.get("/health", (_req, res) => {
   res.status(mongoose.connection.readyState === 1 ? 200 : 503).json({

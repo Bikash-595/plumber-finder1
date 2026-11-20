@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { clearStoredUser, readStoredUser, syncSessionCookie } from "@/components/utils/auth";
-import { DASHBOARD_HOME, isExpired, loginPathFor, readTokenClaims, type DashboardArea } from "@/components/utils/session";
+import { clearStoredUser, readStoredUser } from "@/components/utils/auth";
+import { DASHBOARD_HOME, loginPathFor, type DashboardArea } from "@/components/utils/session";
 import { API_BASE_URL } from "@/components/utils/apiBase";
 
 const API_BASE = API_BASE_URL;
 const meEndpoint: Record<DashboardArea, string> = { user: "/auth/users/me", company: "/auth/companies/me", freelancer: "/auth/freelancers/me" };
+// The account type the stored details say this browser is signed in as (the real token is the HttpOnly cookie).
+const storedArea = (): DashboardArea | null => {
+  const type = readStoredUser()?.accountType;
+  return type === "company" || type === "freelancer" ? type : type === "seeker" ? "user" : null;
+};
 
 /**
  * Shows a dashboard only to its own account type, after the backend confirms the session is real.
@@ -17,26 +22,32 @@ export default function DashboardGuard({ area, children }: { area: DashboardArea
   const router = useRouter();
   const pathname = usePathname();
   const [allowed, setAllowed] = useState(false);
+  // The current path, kept fresh for the login redirect without making the check re-run on every navigation.
+  const pathRef = useRef(pathname);
+  useEffect(() => { pathRef.current = pathname; }, [pathname]);
 
+  // Runs ONCE while the dashboard is open (not on every section click). Each section loads inside this same
+  // layout, so re-checking on navigation would hit /me on every click and — if that one call hiccupped — bounce
+  // the person off the dashboard. Real data requests still validate the session (apiClient handles a 401), so
+  // one check on entry is enough; the storage listener catches a sign-out in another tab.
   useEffect(() => {
     let cancelled = false;
     const toLogin = () => {
       clearStoredUser();
-      router.replace(loginPathFor(area, pathname));
+      router.replace(loginPathFor(area, pathRef.current));
     };
 
     const check = async () => {
-      const token = readStoredUser()?.accessToken;
-      const claims = readTokenClaims(token);
-      if (!token || !claims || isExpired(claims)) return toLogin();
-      if (claims.accountType !== area) return router.replace(DASHBOARD_HOME[claims.accountType]);
-      syncSessionCookie(token); // keeps the server-side check in step (e.g. sessions from before the cookie)
+      const mine = storedArea();
+      if (!mine) return toLogin();
+      if (mine !== area) return router.replace(DASHBOARD_HOME[mine]);
       try {
-        const response = await fetch(`${API_BASE}${meEndpoint[area]}`, { headers: { Authorization: `Bearer ${token}` } });
+        // The HttpOnly session cookie is sent automatically; the backend confirms the session is real.
+        const response = await fetch(`${API_BASE}${meEndpoint[area]}`, { credentials: "same-origin" });
         if (cancelled) return;
         if (response.status === 401 || response.status === 403 || response.status === 404) return toLogin();
       } catch {
-        // Backend unreachable: the token is still checked by every data request, so don't log out.
+        // Backend unreachable: the session is still checked by every data request, so don't log out.
       }
       if (!cancelled) setAllowed(true);
     };
@@ -46,7 +57,7 @@ export default function DashboardGuard({ area, children }: { area: DashboardArea
     const onStorage = (event: StorageEvent) => { if (event.key === null || event.key === "plumberfinder_user") { setAllowed(false); check(); } };
     window.addEventListener("storage", onStorage);
     return () => { cancelled = true; window.removeEventListener("storage", onStorage); };
-  }, [area, pathname, router]);
+  }, [area, router]);
 
   if (!allowed) {
     return (

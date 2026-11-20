@@ -9,8 +9,8 @@ import ServicesFilterPanel from "./directory/ServicesFilterPanel";
 import { applyFilters, categoryCounts, emptyFilters, type ServiceFilters } from "./directory/servicesFilter";
 
 /**
- * The all-services page's body: filters (sidebar on desktop, chips on phones), search and sort, and the cards —
- * 2 per row on phones, 3 on tablets and laptops, 4 on wide screens.
+ * The all-services page's body: filters (sidebar on desktop, chips on phones), search and sort, and the same
+ * simple cards as the profile — 2 per row on phones, 3 on tablets and laptops, 4 on wide screens.
  */
 export default function ServicesDirectory({ services, hrefs }: { services: ServiceDetail[]; hrefs: Record<string, string | undefined> }) {
   const [filters, setFilters] = useState<ServiceFilters>(emptyFilters);
@@ -23,7 +23,7 @@ export default function ServicesDirectory({ services, hrefs }: { services: Servi
         <ServicesToolbar query={filters.query} onQuery={(query) => setFilters({ ...filters, query })} sort={filters.sort} onSort={(sort) => setFilters({ ...filters, sort })} shown={shown.length} total={services.length} />
         {shown.length ? (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 2xl:grid-cols-4">
-            {shown.map((service) => <li key={service.id}><ServiceCard service={service} href={hrefs[service.id]} bookOnPage={false} /></li>)}
+            {shown.map((service) => <li key={service.id}><ServiceCard service={service} href={hrefs[service.id]} simple /></li>)}
           </ul>
         ) : (
           <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">

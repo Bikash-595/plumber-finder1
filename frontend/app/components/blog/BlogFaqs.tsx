@@ -2,14 +2,21 @@ import { FaQuestionCircle } from "react-icons/fa";
 
 type Faq = { question: string; answer: string };
 
-/** The article's own questions and answers, plus FAQ structured data so search engines can show them. */
-export default function BlogFaqs({ faqs }: { faqs: Faq[] }) {
-  if (!faqs.length) return null;
+/**
+ * The article's own questions and answers, plus FAQ structured data so search engines can show them.
+ * `schemaOnly` FAQs (e.g. ones written inline in the article body with a [!FAQ] block) are folded into the same
+ * single FAQPage schema but not rendered here again, since the body already shows them.
+ */
+export default function BlogFaqs({ faqs, schemaOnly = [] }: { faqs: Faq[]; schemaOnly?: Faq[] }) {
+  const seen = new Set<string>();
+  const schemaFaqs = [...faqs, ...schemaOnly].filter((f) => f.question && f.answer && !seen.has(f.question.toLowerCase()) && seen.add(f.question.toLowerCase()));
+  if (!schemaFaqs.length) return null;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+    mainEntity: schemaFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
   };
+  if (!faqs.length) return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />;
   return (
     <section id="faqs" className="mt-8 scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="faqs-heading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />

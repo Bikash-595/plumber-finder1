@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { API_BASE_URL } from "@/components/utils/apiClient";
-import { readStoredUser } from "@/components/utils/auth";
+import { isSignedIn } from "@/components/utils/auth";
 import { visitorId } from "@/components/utils/visitor";
 
 export type BlogViews = { views: number; readers: number };
@@ -11,11 +11,12 @@ const recorded = new Map<string, Promise<BlogViews | null>>();
 
 function record(postPath: string) {
   if (!recorded.has(postPath)) {
-    const token = readStoredUser()?.accessToken;
+    const signedIn = isSignedIn();
     recorded.set(postPath, fetch(`${API_BASE_URL}/blogs/posts/${postPath}/view`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ visitorId: token ? undefined : visitorId() }),
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId: signedIn ? undefined : visitorId() }),
     }).then((response) => (response.ok ? response.json() : null)).then((payload) => (payload?.data ? { views: payload.data.views, readers: payload.data.readers } : null)).catch(() => null));
   }
   return recorded.get(postPath)!;

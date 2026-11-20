@@ -15,7 +15,7 @@ export default function LoginForm() {
 
   // Only return to a path inside this app.
   const next = params.get("next");
-  const destination = next && next.startsWith("/") && !next.startsWith("//") && next !== "/login" ? next : "/";
+  const destination = next && next.startsWith("/") && !next.startsWith("//") && !/[\\\u0000-\u001f]/.test(next) && next !== "/login" ? next : "/";
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();

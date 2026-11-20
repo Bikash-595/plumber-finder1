@@ -5,7 +5,9 @@
 // SVG is deliberately excluded: it can carry scripts. The dashboard uploader converts photos to WebP.
 const DATA_IMAGE = /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 const DATA_MEDIA = /^data:(image\/(png|jpe?g|webp|gif)|video\/(mp4|webm|quicktime));base64,[A-Za-z0-9+/=]+$/;
-const HTTP_URL = /^https?:\/\/\S+$/i;
+// Linked pictures must be https: a plain http picture is blocked or flagged by browsers on an https page, and can
+// be swapped in transit.
+const HTTP_URL = /^https:\/\/\S+$/i;
 const DATA_VIDEO = /^data:video\/(mp4|webm|quicktime);base64,[A-Za-z0-9+/=]+$/;
 // A video link: YouTube (watch, embed, shorts, youtu.be) or a direct .mp4 / .webm / .mov file.
 const VIDEO_LINK = /^https:\/\/((www\.|m\.)?youtube(-nocookie)?\.com\/(watch\?v=|embed\/|shorts\/)[\w-]{11}|youtu\.be\/[\w-]{11})\S*$|^https:\/\/\S+\.(mp4|webm|mov)(\?\S*)?$/i;
@@ -36,7 +38,7 @@ function coerce(spec, raw) {
       const max = spec.max ?? DEFAULT_MAX[spec.type];
       if (value.length > max) return { error: "file is too large" };
       const pattern = spec.type === "image" ? DATA_IMAGE : DATA_MEDIA;
-      if (!pattern.test(value) && !HTTP_URL.test(value)) return { error: `must be an http(s) URL or an uploaded ${spec.type === "image" ? "image" : "image or video"}` };
+      if (!pattern.test(value) && !HTTP_URL.test(value)) return { error: `must be an https:// link or an uploaded ${spec.type === "image" ? "image" : "image or video"}` };
       return { value };
     }
     case "images": {

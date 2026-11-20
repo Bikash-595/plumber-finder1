@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { API_BASE_URL } from "@/components/utils/apiClient";
-import { readStoredUser } from "@/components/utils/auth";
+import { isSignedIn } from "@/components/utils/auth";
 import { visitorId } from "@/components/utils/visitor";
 
 // Records what visitors do on a plumber's pages (admins see it per plumber). Never blocks or breaks the page.
@@ -14,13 +14,15 @@ const sent = new Set<string>();
 
 export function trackActivity(payload: ActivityPayload) {
   if (typeof window === "undefined") return;
-  const token = readStoredUser()?.accessToken;
+  const signedIn = isSignedIn();
   // keepalive lets a click on "Call" or "Website" be recorded even while the page changes.
   fetch(`${API_BASE_URL}/activity`, {
     method: "POST",
     keepalive: true,
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify({ ...payload, visitorId: token ? undefined : visitorId() }),
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    // referrer + path let the dashboard show where visitors came from and which page they opened.
+    body: JSON.stringify({ ...payload, visitorId: signedIn ? undefined : visitorId(), referrer: document.referrer || undefined, path: window.location.pathname }),
   }).catch(() => undefined);
 }
 

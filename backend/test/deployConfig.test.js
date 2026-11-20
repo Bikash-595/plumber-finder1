@@ -52,3 +52,54 @@ describe("CORS on the running API", () => {
     assert.equal(refused.headers.get("access-control-allow-origin"), null);
   });
 });
+
+
+describe("NoSQL operator-injection hardening", () => {
+  let api, stop;
+  before(async () => { ({ api, stop } = await startTestServer()); });
+  after(() => stop());
+
+  test("an operator object in place of an email can't bypass login", async () => {
+    // Without the request sanitizer, { email: { $gt: "" } } would match the first account in the collection.
+    const res = await api("POST", "/api/auth/login", { body: { email: { $gt: "" }, password: { $gt: "" } } });
+    assert.equal(res.status, 400, "the operator object is stripped, so the email is missing/invalid");
+    assert.equal(res.body.token, undefined);
+  });
+
+  test("operator keys are stripped from the query string too", async () => {
+    // Express parses ?q[$ne]=x into { q: { $ne: "x" } }; the suggestions endpoint must still treat q as absent.
+    const res = await api("GET", "/api/search/suggestions?q[$ne]=plumber");
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body.data, [], "no crash and no results from an operator query");
+  });
+});
+
+
+describe("HttpOnly session cookie", () => {
+  let api, stop;
+  before(async () => { ({ api, stop } = await startTestServer()); });
+  after(() => stop());
+
+  const signup = (email) => api("POST", "/api/auth/companies/signup", { body: { companyName: "Cookie Co", email, password: "password123" } });
+
+  test("login sets an HttpOnly cookie, which authenticates with no Bearer header; logout clears it", async () => {
+    const login = await signup("cookie.co@gmail.com");
+    const setCookie = login.headers.get("set-cookie");
+    assert.match(setCookie ?? "", /pf_session=/, "a session cookie is set");
+    assert.match(setCookie ?? "", /HttpOnly/i, "the cookie is HttpOnly (JavaScript can't read it)");
+    assert.match(setCookie ?? "", /SameSite=Lax/i);
+
+    const cookie = setCookie.split(";")[0]; // "pf_session=<jwt>"
+    const me = await api("GET", "/api/companies/dashboard", { headers: { Cookie: cookie } });
+    assert.equal(me.status, 200, "the cookie alone authenticates — no Authorization header");
+    // Endpoints with their own token reader (blog engagement, reviews) must accept the cookie too, or a browser —
+    // which no longer sends a Bearer header — would be treated as signed out and bounced to login.
+    const blogStats = await api("GET", "/api/blogs/stats/mine", { headers: { Cookie: cookie } });
+    assert.equal(blogStats.status, 200, "the cookie authenticates the blog-engagement endpoints as well");
+
+    const out = await api("POST", "/api/auth/logout", { headers: { Cookie: cookie } });
+    assert.match(out.headers.get("set-cookie") ?? "", /pf_session=;|pf_session=;?\s*Max-Age=0/i, "logout clears the cookie");
+    // Logout bumps the business account's token version, so the old cookie no longer works anywhere.
+    assert.equal((await api("GET", "/api/companies/dashboard", { headers: { Cookie: cookie } })).status, 401);
+  });
+});

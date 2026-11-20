@@ -1,5 +1,6 @@
 import { LoginEvent, maskIp } from "../models/LoginEvent.js";
 import { createAccessToken } from "./tokens.js";
+import { setSessionCookie } from "./sessionCookie.js";
 
 /** Account data safe to send to the browser (never the password hash). */
 export function publicAccount(account) {
@@ -9,10 +10,12 @@ export function publicAccount(account) {
   return result;
 }
 
-/** Every sign-in method answers the same way: an access token plus the public account. */
+/** Every sign-in method answers the same way: the token as an HttpOnly cookie, plus the token and account in the body. */
 export function sendAuthResponse(res, account, status = 200) {
   recordLogin(res.req, account);
-  res.status(status).json({ token: createAccessToken(account), account: publicAccount(account) });
+  const token = createAccessToken(account);
+  setSessionCookie(res, token); // the browser keeps the session here; page JavaScript never sees it
+  res.status(status).json({ token, account: publicAccount(account) });
 }
 
 /** Remembers a sign-in for the owner's "Recent sign-ins" list (never blocks the login). */

@@ -1,5 +1,5 @@
 import { FaShareAlt,
-  FaAddressBook,
+  FaUserFriends,  FaAddressBook,
   FaBell,
   FaBriefcase,
   FaBuilding,
@@ -48,6 +48,7 @@ export const companyNavSections: { label: string; items: CompanyNavItem[] }[] = 
     items: [
       { label: "Dashboard", href: "/company-dashboard", icon: FaHome },
       { label: "Analytics", href: "/company-dashboard/analytics", icon: FaChartLine },
+      { label: "Profile Visitors", href: "/company-dashboard/visitors", icon: FaUserFriends },
       { label: "Notifications", href: "/company-dashboard/notifications", icon: FaBell },
     ],
   },

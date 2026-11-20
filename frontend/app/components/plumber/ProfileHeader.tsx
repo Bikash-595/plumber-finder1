@@ -1,492 +1,3 @@
-// import Image from "next/image";
-// import { Plumber } from "../find/types";
-// import { FaStar, FaCheckCircle, FaMapMarkerAlt, FaPhone, FaEnvelope, FaGlobe } from "react-icons/fa";
-
-// export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
-//   return (
-//     <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
-//       <div className="flex flex-col sm:flex-row gap-6">
-//         <div className="relative h-32 w-32 rounded-full overflow-hidden">
-//           <Image src={plumber.image} alt={plumber.name} fill className="object-cover" />
-//         </div>
-//         <div className="flex-1">
-//           <div className="flex flex-wrap items-center justify-between gap-2">
-//             <div>
-//               <div className="flex items-center gap-2">
-//                 <h1 className="text-2xl font-bold text-gray-900">{plumber.companyName}</h1>
-//                 {plumber.isVerified && <FaCheckCircle className="h-5 w-5 text-[#FFD60A]" />}
-//               </div>
-//               <div className="flex items-center gap-2 mt-1">
-//                 <FaStar className="text-[#FFD60A]" />
-//                 <span className="font-semibold">{plumber.rating}</span>
-//                 <span className="text-gray-500">({plumber.reviewCount} reviews)</span>
-//                 <span className="text-gray-400">•</span>
-//                 <span className="flex items-center gap-1 text-gray-600">
-//                   <FaMapMarkerAlt className="h-3 w-3" />
-//                   {plumber.location}
-//                 </span>
-//               </div>
-//             </div>
-//             {plumber.isEmergency && (
-//               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600">
-//                 🚨 24/7 Emergency
-//               </span>
-//             )}
-//           </div>
-//           <p className="mt-3 text-gray-700">{plumber.description}</p>
-//           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-//             <a href={`tel:${plumber.phone}`} className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//               <FaPhone className="h-4 w-4" />
-//               {plumber.phone}
-//             </a>
-//             <a href={`mailto:${plumber.email}`} className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//               <FaEnvelope className="h-4 w-4" />
-//               {plumber.email}
-//             </a>
-//             {plumber.website && (
-//               <a href={plumber.website} target="_blank" className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//                 <FaGlobe className="h-4 w-4" />
-//                 Website
-//               </a>
-//             )}
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-// import Image from "next/image";
-// import { Plumber } from "@/components/find/types";
-// import { FaStar, FaCheckCircle, FaMapMarkerAlt, FaPhone, FaEnvelope, FaGlobe, FaUsers, FaUserTie } from "react-icons/fa";
-
-// export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
-//   return (
-//     <div className="rounded-2xl bg-white p-6 shadow-sm border border-gray-200">
-//       <div className="flex flex-col sm:flex-row gap-6">
-//         <div className="relative h-32 w-32 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-//           <Image src={plumber.logo} alt={plumber.companyName} fill className="object-cover" />
-//         </div>
-//         <div className="flex-1">
-//           <div className="flex flex-wrap items-center justify-between gap-2">
-//             <div>
-//               <div className="flex items-center gap-2">
-//                 <h1 className="text-2xl font-bold text-gray-900">{plumber.companyName}</h1>
-//                 {plumber.isVerified && <FaCheckCircle className="h-5 w-5 text-[#FFD60A]" />}
-//               </div>
-//               <div className="flex items-center gap-2 mt-1 flex-wrap">
-//                 <FaStar className="text-[#FFD60A]" />
-//                 <span className="font-semibold">{plumber.rating}</span>
-//                 <span className="text-gray-500">({plumber.reviewCount} reviews)</span>
-//                 <span className="text-gray-400">•</span>
-//                 <span className="flex items-center gap-1 text-gray-600">
-//                   <FaMapMarkerAlt className="h-3 w-3" /> {plumber.location}
-//                 </span>
-//               </div>
-//             </div>
-//             {plumber.isEmergency && (
-//               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600">
-//                 🚨 24/7 Emergency
-//               </span>
-//             )}
-//           </div>
-//           <p className="mt-3 text-gray-700">{plumber.description}</p>
-//           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-//             <div className="flex items-center gap-1 text-gray-500">
-//               <FaUserTie className="h-4 w-4" />
-//               <span>Owner: {plumber.ownerName}</span>
-//             </div>
-//             <div className="flex items-center gap-1 text-gray-500">
-//               <FaUsers className="h-4 w-4" />
-//               <span>{plumber.teamSize} licensed plumbers</span>
-//             </div>
-//             <a href={`tel:${plumber.phone}`} className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//               <FaPhone className="h-4 w-4" /> {plumber.phone}
-//             </a>
-//             <a href={`mailto:${plumber.email}`} className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//               <FaEnvelope className="h-4 w-4" /> {plumber.email}
-//             </a>
-//             {plumber.website && (
-//               <a href={plumber.website} target="_blank" className="flex items-center gap-2 text-gray-600 hover:text-[#FFD60A]">
-//                 <FaGlobe className="h-4 w-4" /> Website
-//               </a>
-//             )}
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-// import Image from "next/image";
-// import { Plumber } from "@/components/find/types";
-// import {
-//   FaStar,
-//   FaCheckCircle,
-//   FaMapMarkerAlt,
-//   FaPhone,
-//   FaEnvelope,
-//   FaGlobe,
-//   FaUsers,
-//   FaUserTie,
-// } from "react-icons/fa";
-
-// export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
-//   return (
-//     <div className="rounded-2xl bg-white p-6 shadow-md border border-gray-200">
-//       <div className="flex flex-col sm:flex-row gap-6">
-        
-//         {/* Logo */}
-//         <div className="relative h-32 w-32 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border">
-//           <Image
-//             src={plumber.logo}
-//             alt={plumber.companyName}
-//             fill
-//             sizes="128px"
-//             className="object-cover"
-//           />
-//         </div>
-
-//         {/* Content */}
-//         <div className="flex-1">
-          
-//           {/* Top Section */}
-//           <div className="flex flex-wrap items-start justify-between gap-3">
-            
-//             {/* Name + Rating */}
-//             <div>
-//               <div className="flex items-center gap-2 flex-wrap">
-//                 <h1 className="text-2xl font-bold text-black">
-//                   {plumber.companyName}
-//                 </h1>
-
-//                 {plumber.isVerified && (
-//                   <FaCheckCircle className="h-5 w-5 text-yellow-500" />
-//                 )}
-//               </div>
-
-//               {/* Rating + Location */}
-//               <div className="flex items-center gap-3 mt-2 flex-wrap text-black">
-//                 <div className="flex items-center gap-1">
-//                   <FaStar className="text-yellow-500" />
-//                   <span className="font-semibold">
-//                     {plumber.rating}
-//                   </span>
-//                   <span className="text-sm">
-//                     ({plumber.reviewCount} reviews)
-//                   </span>
-//                 </div>
-
-//                 <span>•</span>
-
-//                 <div className="flex items-center gap-1">
-//                   <FaMapMarkerAlt className="h-4 w-4" />
-//                   <span>{plumber.location}</span>
-//                 </div>
-//               </div>
-//             </div>
-
-//             {/* Emergency Badge */}
-//             {plumber.isEmergency && (
-//               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600">
-//                 🚨 24/7 Emergency
-//               </span>
-//             )}
-//           </div>
-
-//           {/* Description */}
-//           <p className="mt-4 text-black leading-relaxed">
-//             {plumber.description}
-//           </p>
-
-//           {/* Info Section */}
-//           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-black">
-            
-//             <div className="flex items-center gap-2">
-//               <FaUserTie />
-//               <span>Owner: {plumber.ownerName}</span>
-//             </div>
-
-//             <div className="flex items-center gap-2">
-//               <FaUsers />
-//               <span>{plumber.teamSize} licensed plumbers</span>
-//             </div>
-//           </div>
-
-//           {/* Actions */}
-//           <div className="mt-6 flex flex-wrap gap-3">
-            
-//             <a
-//               href={`tel:${plumber.phone}`}
-//               className="flex items-center gap-2 px-4 py-2 rounded-lg border text-black hover:bg-gray-100 transition"
-//             >
-//               <FaPhone />
-//               Call
-//             </a>
-
-//             <a
-//               href={`mailto:${plumber.email}`}
-//               className="flex items-center gap-2 px-4 py-2 rounded-lg border text-black hover:bg-gray-100 transition"
-//             >
-//               <FaEnvelope />
-//               Email
-//             </a>
-
-//             {plumber.website && (
-//               <a
-//                 href={plumber.website}
-//                 target="_blank"
-//                 rel="noopener noreferrer"
-//                 className="flex items-center gap-2 px-4 py-2 rounded-lg border text-black hover:bg-gray-100 transition"
-//               >
-//                 <FaGlobe />
-//                 Website
-//               </a>
-//             )}
-//           </div>
-
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-// import Image from "next/image";
-// import { Plumber } from "@/components/find/types";
-// import {
-//   FaStar,
-//   FaCheckCircle,
-//   FaMapMarkerAlt,
-//   FaPhone,
-//   FaEnvelope,
-//   FaGlobe,
-//   FaUsers,
-//   FaUserTie,
-//   FaFacebook,
-//   FaTwitter,
-//   FaInstagram,
-//   FaLinkedin,
-// } from "react-icons/fa";
-
-// export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
-//   return (
-//     <div className="rounded-2xl bg-white p-6 shadow-md border border-gray-200">
-//       <div className="flex flex-col sm:flex-row gap-6">
-        
-//         {/* Logo */}
-//         <div className="relative h-32 w-32 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border">
-//           <Image
-//             src={plumber.logo}
-//             alt={plumber.companyName}
-//             fill
-//             sizes="128px"
-//             className="object-cover"
-//           />
-//         </div>
-
-//         {/* Content */}
-//         <div className="flex-1">
-          
-//           {/* Top Section */}
-//           <div className="flex flex-wrap items-start justify-between gap-3">
-            
-//             {/* Name + Rating */}
-//             <div>
-//               <div className="flex items-center gap-2 flex-wrap">
-//                 <h1 className="text-2xl font-bold text-gray-800">
-//                   {plumber.companyName}
-//                 </h1>
-
-//                 {plumber.isVerified && (
-//                   <FaCheckCircle className="h-5 w-5 text-[#FFD60A]" />
-//                 )}
-//               </div>
-
-//               {/* Rating + Location */}
-//               <div className="flex items-center gap-3 mt-2 flex-wrap text-gray-600">
-//                 <div className="flex items-center gap-1">
-//                   <FaStar className="text-[#FFD60A]" />
-//                   <span className="font-semibold text-gray-800">
-//                     {plumber.rating}
-//                   </span>
-//                   <span className="text-sm text-gray-500">
-//                     ({plumber.reviewCount} reviews)
-//                   </span>
-//                 </div>
-
-//                 <span className="text-gray-300">•</span>
-
-//                 <div className="flex items-center gap-1">
-//                   <FaMapMarkerAlt className="h-4 w-4 text-gray-500" />
-//                   <span className="text-gray-600">{plumber.location}</span>
-//                 </div>
-//               </div>
-//             </div>
-
-//             {/* Emergency Badge */}
-//             {plumber.isEmergency && (
-//               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-600">
-//                 🚨 24/7 Emergency
-//               </span>
-//             )}
-//           </div>
-
-//           {/* Description */}
-//           <p className="mt-4 text-gray-600 leading-relaxed">
-//             {plumber.description}
-//           </p>
-
-//           {/* Info Section */}
-//           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
-            
-//             <div className="flex items-center gap-2">
-//               <FaUserTie className="text-gray-500" />
-//               <span>Owner: <span className="text-gray-800 font-medium">{plumber.ownerName}</span></span>
-//             </div>
-
-//             <div className="flex items-center gap-2">
-//               <FaUsers className="text-gray-500" />
-//               <span><span className="text-gray-800 font-medium">{plumber.teamSize}</span> licensed plumbers</span>
-//             </div>
-//           </div>
-
-//           {/* Actions */}
-//           <div className="mt-6 flex flex-wrap gap-3">
-            
-//             <a
-//               href={`tel:${plumber.phone}`}
-//               // className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-gray-700 hover:bg-gray-100 transition"
-//             >
-//               <FaPhone className="text-gray-900" />
-//               Call
-            
-//             </a>
-
-//             <a
-//               href={`mailto:${plumber.email}`}
-//             //  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition"
-//             >
-//               <FaEnvelope className="text-gray-900" />
-//               Email
-//             </a>
-
-
-//               <a
-//               href={`mailto:${plumber.email}`}
-//             //  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition"
-//             >
-//               <FaTwitter className="text-gray-900" />
-//               X.com
-//             </a>
-
-//               <a
-//               href={`mailto:${plumber.email}`}
-//             //  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition"
-//             >
-//               <FaInstagram className="text-gray-900" />
-//               Instagram
-//             </a>
-
-//               <a
-//               href={`mailto:${plumber.email}`}
-//             //  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition"
-//             >
-//               <FaFacebook className="text-gray-900" />
-//               Facebook
-//             </a>
-//               <a
-//               href={`mailto:${plumber.email}`}
-
-//             //  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition"
-//             >
-//               <FaLinkedin className="text-gray-900" />
-//               LinkedIn
-//             </a>
-
-//             {plumber.website && (
-//               <a
-//                 href={plumber.website}
-//                 target="_blank"
-//                 rel="noopener noreferrer"
-//                 // className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 !text-black hover:bg-gray-100 transition c"
-//               >
-//                 <FaGlobe className="text-gray-900" />
-//                 Website
-//               </a>
-//             )}
-//           </div>
-
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 "use client";
@@ -510,11 +21,12 @@ const socialIcons: { key: keyof NonNullable<Plumber["socialLinks"]>; label: stri
   { key: "youtube", label: "YouTube", Icon: FaYoutube },
   { key: "tiktok", label: "TikTok", Icon: FaTiktok },
 ];
-const outlineButton = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-800 transition hover:border-[#0b1f3b] hover:bg-gray-50";
+// Round 44px icon buttons (a comfortable tap size) for calling, emailing, the website and social profiles.
+const iconButton = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b1f3b] focus-visible:ring-offset-2 active:scale-95";
 
 /**
  * Profile header: cover banner, logo, name and badges, rating/location/open-now, short description,
- * key facts, top services, contact buttons and social links. Stacks on phones, sits side by side from tablets up.
+ * key facts, and contact and social icons. Stacks on phones, sits side by side from tablets up.
  */
 export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
   const [expanded, setExpanded] = useState(false);
@@ -524,8 +36,11 @@ export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
   const covers = plumber.coverImages?.length ? plumber.coverImages : plumber.coverImage ? [plumber.coverImage] : (plumber.media?.images ?? []).slice(0, 4);
   const status = openNowLabel(plumber.openingHours?.weekly);
   const socials = socialIcons.filter(({ key }) => plumber.socialLinks?.[key]);
-  const topServices = (plumber.specializations.length ? plumber.specializations : plumber.services).slice(0, 4);
-  const moreServices = Math.max(0, new Set([...plumber.specializations, ...plumber.services]).size - topServices.length);
+  const contacts: { key: string; label: string; href: string; Icon: IconType; external?: boolean; event: ActivityEvent; primary?: boolean }[] = [
+    ...(plumber.phone ? [{ key: "call", label: `Call ${plumber.phone}`, href: `tel:${plumber.phone.replace(/[^\d+]/g, "")}`, Icon: FaPhoneAlt, event: "call_click" as const, primary: true }] : []),
+    ...(plumber.email ? [{ key: "email", label: `Email ${plumber.email}`, href: `mailto:${plumber.email}`, Icon: FaEnvelope, event: "email_click" as const }] : []),
+    ...(plumber.website ? [{ key: "website", label: "Visit website", href: plumber.website, Icon: FaGlobe, external: true, event: "website_click" as const }] : []),
+  ];
   const longDescription = plumber.description.length > 180;
 
   // Contact and share clicks are recorded for the plumber's activity (admins see them).
@@ -595,44 +110,31 @@ export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
           </div>
         )}
 
-        {/* Key facts and top services */}
+        {/* Key facts */}
         <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
           {plumber.ownerName && <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-gray-700"><FaUserTie className="text-gray-500" aria-hidden /> Owner: <span className="font-semibold text-gray-900">{plumber.ownerName}</span></span>}
           {!isFreelancer && plumber.teamSize > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-gray-700"><FaUsers className="text-gray-500" aria-hidden /><span className="font-semibold text-gray-900">{plumber.teamSize}</span> plumbers</span>}
           {plumber.responseTime && !/^contact/i.test(plumber.responseTime) && <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-gray-700"><FaClock className="text-gray-500" aria-hidden /> Responds {plumber.responseTime.toLowerCase().startsWith("within") ? "" : "in "}<span className="font-semibold text-gray-900">{plumber.responseTime}</span></span>}
         </div>
-        {topServices.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Top services">
-            {topServices.map((name) => <li key={name} className="rounded-full border border-[#FFD60A] bg-[#FFD60A]/10 px-3 py-1 text-xs font-semibold text-[#0b1f3b]">{name}</li>)}
-            {moreServices > 0 && <li><a href="#services" className="inline-block rounded-full px-2 py-1 text-xs font-semibold text-gray-500 hover:underline">+{moreServices} more</a></li>}
-          </ul>
-        )}
-
-        {/* Contact actions and social links */}
-        <div className="mt-5 flex flex-col gap-4 border-t border-gray-100 pt-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            {plumber.phone && (
-              <a href={`tel:${plumber.phone.replace(/[^\d+]/g, "")}`} onClick={() => track("call_click")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#FFD60A] px-4 text-sm font-bold text-[#0b1f3b] shadow-sm transition hover:brightness-95">
-                <FaPhoneAlt className="h-3.5 w-3.5" aria-hidden /> <span className="sm:hidden">Call</span><span className="hidden sm:inline">{plumber.phone}</span>
+        {/* Contact and social links: icons only (named for screen readers, with a tooltip on hover). Booking lives
+            in the sidebar on desktop and the bottom bar on phones. */}
+        {(contacts.length > 0 || socials.length > 0) && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-5 sm:gap-2.5">
+            {contacts.map(({ key, label, href, Icon, external, event, primary }) => (
+              <a key={key} href={href} onClick={() => track(event)} title={label} aria-label={label}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`${iconButton} ${primary ? "bg-[#FFD60A] text-[#0b1f3b] shadow-sm hover:brightness-95" : "border border-gray-200 bg-white text-[#0b1f3b] hover:border-[#0b1f3b] hover:bg-[#0b1f3b] hover:text-white"}`}>
+                <Icon className="h-[18px] w-[18px]" aria-hidden />
               </a>
-            )}
-            <a href="#booking" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b1f3b] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#17345a]">
-              <FaCalendarCheck className="h-3.5 w-3.5" aria-hidden /> Book now
-            </a>
-            {plumber.email && <a href={`mailto:${plumber.email}`} onClick={() => track("email_click")} className={outlineButton}><FaEnvelope className="h-3.5 w-3.5" aria-hidden /> Email</a>}
-            {plumber.website && <a href={plumber.website} target="_blank" rel="noopener noreferrer" onClick={() => track("website_click")} className={outlineButton}><FaGlobe className="h-3.5 w-3.5" aria-hidden /> Website</a>}
+            ))}
+            {contacts.length > 0 && socials.length > 0 && <span className="mx-1 h-7 w-px bg-gray-200" aria-hidden />}
+            {socials.map(({ key, label, Icon }) => (
+              <a key={key} href={plumber.socialLinks![key]} target="_blank" rel="noopener noreferrer" title={label} aria-label={label} className={`${iconButton} border border-gray-200 bg-white text-gray-700 hover:border-[#0b1f3b] hover:bg-[#0b1f3b] hover:text-white`}>
+                <Icon className="h-4 w-4" aria-hidden />
+              </a>
+            ))}
           </div>
-          {socials.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-gray-400 lg:hidden">Follow</span>
-              {socials.map(({ key, label, Icon }) => (
-                <a key={key} href={plumber.socialLinks![key]} target="_blank" rel="noopener noreferrer" title={label} aria-label={label} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-700 transition hover:border-[#0b1f3b] hover:bg-[#0b1f3b] hover:text-white">
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </header>
   );

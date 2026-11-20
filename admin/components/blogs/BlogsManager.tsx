@@ -7,6 +7,7 @@ import { adminApi, formatDate, type BlogFaq, type BlogStats, type PlatformBlog }
 import CommentsPanel from "./CommentsPanel";
 import Readership from "./Readership";
 import { FRONTEND_URL, categories, statuses, field, blank, today, readPhoto, stateOf, type Draft } from "./blogConfig";
+import RichTextEditor from "@/components/blog-editor/RichTextEditor";
 
 export default function BlogsManager() {
   const [status, setStatus] = useState("all");
@@ -77,7 +78,7 @@ export default function BlogsManager() {
             </div>
           </div>
           <label className="text-sm font-semibold text-gray-700 md:col-span-2">Summary *<textarea rows={2} value={draft.excerpt} onChange={(e) => set({ excerpt: e.target.value })} maxLength={500} placeholder="One or two sentences shown on the blog list and in search results." className={field} /></label>
-          <label className="text-sm font-semibold text-gray-700 md:col-span-2">Content * <span className="text-xs font-normal text-gray-400">Blank line = new paragraph · “## ” heading · “- ” bullet</span><textarea rows={12} value={draft.content} onChange={(e) => set({ content: e.target.value })} maxLength={50000} className={`${field} leading-6`} /></label>
+          <label className="text-sm font-semibold text-gray-700 md:col-span-2">Content *<div className="mt-2 font-normal"><RichTextEditor value={draft.content} onChange={(value) => set({ content: value })} maxLength={50000} rows={14} /></div></label>
           <div className="rounded-xl border border-gray-200 p-4 md:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold text-gray-900">Article FAQs <span className="font-normal text-gray-400">({draft.faqs.length}/15)</span></p>

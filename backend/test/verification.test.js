@@ -141,4 +141,36 @@ describe("Google / Apple accounts and password reset", () => {
     assert.equal(res.status, 200);
     assert.ok(!devOutbox.some((item) => item.to === "nobody.here@gmail.com"));
   });
+
+  // Regression for the account-takeover bug (audit C-1 / A07-1): verify-email must never hand out a token from
+  // the email alone. A confirmed account hitting it with no/own code gets no token, just "please log in".
+  test("verify-email never logs a confirmed account in without a valid code (account takeover)", async () => {
+    const email = newEmail();
+    await signupUser(email);
+    const code = lastCode(email);
+    await api("POST", "/api/auth/verify-email", { body: { email, accountType: "user", code } }); // now confirmed
+
+    const noCode = await api("POST", "/api/auth/verify-email", { body: { email, accountType: "user" } });
+    assert.equal(noCode.body.token, undefined, "no token from the email alone");
+    assert.equal(noCode.status, 409);
+    const wrongCode = await api("POST", "/api/auth/verify-email", { body: { email, accountType: "user", code: "000000" } });
+    assert.equal(wrongCode.body.token, undefined, "no token with a made-up code");
+  });
+
+  test("resetting a company password ends its existing sessions", async () => {
+    const email = `reset.co${++seq}@gmail.com`;
+    const signup = await api("POST", "/api/auth/companies/signup", { body: { companyName: "Reset Co", email, password: "password123" } });
+    const code = lastCode(email);
+    const old = (await api("POST", "/api/auth/verify-email", { body: { email, accountType: "company", code } })).body.token;
+    assert.ok(old);
+    assert.equal((await api("GET", "/api/companies/dashboard", { token: old })).status, 200, "the old token works before the reset");
+
+    await api("POST", "/api/auth/password/forgot", { body: { email, accountType: "company" } });
+    const resetCode = [...devOutbox].reverse().find((item) => item.to === email && /reset/i.test(item.subject)).text.match(/\b(\d{6})\b/)[1];
+    const reset = await api("POST", "/api/auth/password/reset", { body: { email, accountType: "company", code: resetCode, password: "brandnew123" } });
+    assert.ok(reset.body.token, "the person who reset gets a working token");
+    assert.equal((await api("GET", "/api/companies/dashboard", { token: reset.body.token })).status, 200, "the new token works");
+    assert.equal((await api("GET", "/api/companies/dashboard", { token: old })).status, 401, "the old session is ended");
+    assert.ok(signup.body);
+  });
 });

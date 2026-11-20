@@ -7,6 +7,7 @@ import BlogEngagement from "@/components/blog/BlogEngagement";
 import BlogFaqs from "@/components/blog/BlogFaqs";
 import BlogViewCount from "@/components/blog/BlogViewCount";
 import { displayableImage, textToArticleHtml } from "@/components/find/companyListing";
+import { extractFaqSchema } from "@/components/blog/blogMarkdown";
 import { API_BASE_URL } from "@/components/utils/apiBase";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +74,7 @@ export default async function PlatformBlogPostPage({ params }: Props) {
           {(post.tags?.length ?? 0) > 0 && (
             <div className="mt-6 flex flex-wrap items-center gap-2"><FaTag className="text-slate-400" aria-hidden />{post.tags!.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{tag}</span>)}</div>
           )}
-          <BlogFaqs faqs={post.faqs ?? []} />
+          <BlogFaqs faqs={post.faqs ?? []} schemaOnly={extractFaqSchema(post.content).map((p) => ({ question: p.q, answer: p.a }))} />
           <BlogEngagement postPath={`platform/${post.id}`} postTitle={post.title} />
           <section className="mt-8 rounded-3xl bg-slate-950 p-6 text-white sm:p-8">
             <h2 className="text-2xl font-black">Need a trusted plumber?</h2>

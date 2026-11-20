@@ -10,6 +10,8 @@ process.env.JWT_SECRET ||= "test-secret-that-is-long-enough-for-tests";
 process.env.GOOGLE_CLIENT_ID ||= "123456789012-test.apps.googleusercontent.com";
 // Most tests sign up and log in directly with made-up emails; the verification tests switch this back on.
 process.env.EMAIL_VERIFICATION ||= "off";
+// Tests create hundreds of accounts and requests from one address; the abuse-guard tests switch this back on.
+process.env.RATE_LIMITS ||= "off";
 process.env.EMAIL_DOMAIN_CHECK ||= "off";
 process.env.NODE_ENV ||= "test";
 

@@ -1,7 +1,7 @@
 import {
   FaAddressBook, FaBell, FaBolt, FaCrown, FaBriefcase, FaCalendarAlt, FaCalendarCheck, FaChartLine, FaClock, FaCog, FaCommentDots,
   FaFileInvoiceDollar, FaHome, FaIdCard, FaImages, FaInfoCircle, FaMapMarkedAlt, FaMapMarkerAlt, FaNewspaper, FaPhoneAlt, FaQuestionCircle,
-  FaRegUser, FaSearch, FaShareAlt, FaShieldAlt, FaStar, FaTag, FaThLarge, FaTools, FaUsers,
+  FaRegUser, FaSearch, FaShareAlt, FaShieldAlt, FaStar, FaTag, FaThLarge, FaTools, FaUserFriends, FaUsers,
 } from "react-icons/fa";
 
 export type FreelancerSidebarState = "open" | "icons";
@@ -12,6 +12,7 @@ export const freelancerNavSections = [
     items: [
       { label: "Dashboard", href: "/freelancer", icon: FaHome },
       { label: "Analytics", href: "/freelancer/analytics", icon: FaChartLine },
+      { label: "Profile Visitors", href: "/freelancer/visitors", icon: FaUserFriends },
       { label: "Notifications", href: "/freelancer/notifications", icon: FaBell },
     ],
   },

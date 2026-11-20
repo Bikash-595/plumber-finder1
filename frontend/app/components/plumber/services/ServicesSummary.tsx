@@ -2,11 +2,11 @@ import { FaBolt, FaListUl, FaShieldAlt, FaTag } from "react-icons/fa";
 import type { ServiceDetail } from "@/components/find/types";
 import { splitPrice } from "./serviceVisuals";
 
-/** At-a-glance facts above the cards: lowest price, how many services, 24/7, guarantees. */
-export default function ServicesSummary({ services }: { services: ServiceDetail[] }) {
+/** At-a-glance facts above the cards: lowest price (unless `showPrice` is false), how many services, 24/7, guarantees. */
+export default function ServicesSummary({ services, showPrice = true }: { services: ServiceDetail[]; showPrice?: boolean }) {
   const amounts = services.map((service) => splitPrice(service.price)?.amount).filter((value): value is number => typeof value === "number" && value > 0);
   const facts = [
-    amounts.length > 0 && { icon: FaTag, label: "Prices from", value: `$${Math.min(...amounts).toLocaleString("en-US")}` },
+    showPrice && amounts.length > 0 && { icon: FaTag, label: "Prices from", value: `$${Math.min(...amounts).toLocaleString("en-US")}` },
     { icon: FaListUl, label: "Services", value: String(services.length) },
     services.some((s) => s.emergency) && { icon: FaBolt, label: "Emergency", value: "24/7", tone: "text-red-600" },
     services.some((s) => s.warranty) && { icon: FaShieldAlt, label: "Guaranteed", value: `${services.filter((s) => s.warranty).length} service${services.filter((s) => s.warranty).length === 1 ? "" : "s"}`, tone: "text-emerald-600" },

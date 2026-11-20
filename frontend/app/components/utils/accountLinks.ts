@@ -1,5 +1,5 @@
 import type { AppUser } from "./auth";
-import { readTokenClaims, type DashboardArea } from "./session";
+import { type DashboardArea } from "./session";
 
 // Each signed-in account's own dashboard and menu links (customer, company, or freelancer).
 // Worked out from this browser's own session, so any number of people signed in at once each
@@ -9,10 +9,10 @@ export type AccountLink = { href: string; label: string; key: "dashboard" | "pro
 
 const kindFromStored: Record<string, DashboardArea> = { seeker: "user", company: "company", freelancer: "freelancer" };
 
-/** The account type, from the signed-in token when there is one (it can't drift from the server's view). */
+/** The account type from the stored account details. */
 export function accountKind(user: AppUser | null): DashboardArea | null {
   if (!user) return null;
-  return readTokenClaims(user.accessToken)?.accountType ?? kindFromStored[user.accountType ?? "seeker"] ?? "user";
+  return kindFromStored[user.accountType ?? "seeker"] ?? "user";
 }
 
 const dashboards: Record<DashboardArea, AccountLink> = {

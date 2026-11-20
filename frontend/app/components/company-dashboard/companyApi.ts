@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
 import { apiRequest } from "@/components/utils/apiClient";
-import { readStoredUser, storeUser } from "@/components/utils/auth";
 import { fetchShared, readCache, writeCache } from "@/components/dashboard/dataCache";
 import { apiBase } from "@/components/utils/providerSide";
 
@@ -53,28 +52,33 @@ const loginMessage = "Please log in with your business account.";
 // Paths are built per call: the same screens serve companies and freelancers (see providerSide).
 const get = <T,>(path: () => string) => () => apiRequest<T>(path(), { loginMessage }).then(({ data }) => data);
 
-/** A new token after a password change or "sign out everywhere": this browser stays signed in. */
-function keepSession(token: string) {
-  const user = readStoredUser();
-  if (user) storeUser({ ...user, accessToken: token });
-}
+export type VisitorActions = { call: number; email: number; website: number; share: number; projectViews: number };
+export type ProfileVisitor = {
+  id: string; registered: boolean; visitorType: "user" | "company" | "freelancer" | "guest";
+  name: string; email: string; phone: string; location: string; ip: string;
+  device: string; browser: string; os: string; source: string; landingPage: string; lastPage: string;
+  visitCount: number; repeat: boolean; actions: VisitorActions; engaged: boolean; lastActionAt: string | null;
+  firstVisitAt: string | null; lastVisitAt: string | null; visits: string[];
+};
+export type VisitorsData = {
+  visitors: ProfileVisitor[];
+  summary: { total: number; registered: number; anonymous: number; repeat: number; engaged: number; visits: number };
+};
 
 export const companyApi = {
   dashboard: get<CompanyDashboard>(() => `${apiBase()}/dashboard`),
   strength: get<Strength & { listing: ListingSummary | null }>(() => `${apiBase()}/dashboard/strength`),
   analytics: (days: number) => get<CompanyAnalytics>(() => `${apiBase()}/analytics?days=${days}`)(),
   settings: get<CompanySettings>(() => `${apiBase()}/settings`),
+  visitors: () => get<VisitorsData>(() => `${apiBase()}/visitors`)(),
   savePreferences: (body: Partial<CompanySettings["preferences"]>) => apiRequest<CompanySettings["preferences"]>(`${apiBase()}/settings/preferences`, { method: "PUT", body, loginMessage }),
   saveAccount: (body: { phone: string }) => apiRequest<CompanySettings["account"]>(`${apiBase()}/settings/account`, { method: "PUT", body, loginMessage }),
   changePassword: async (body: { currentPassword?: string; newPassword: string }) => {
-    const result = await apiRequest<{ token: string }>(`${apiBase()}/settings/password`, { method: "POST", body, loginMessage });
-    keepSession(result.data.token);
-    return result;
+    // The server refreshes this browser's session cookie, so nothing to store here.
+    return apiRequest<{ token: string }>(`${apiBase()}/settings/password`, { method: "POST", body, loginMessage });
   },
   signOutEverywhere: async () => {
-    const result = await apiRequest<{ token: string }>(`${apiBase()}/settings/sign-out-everywhere`, { method: "POST", loginMessage });
-    keepSession(result.data.token);
-    return result;
+    return apiRequest<{ token: string }>(`${apiBase()}/settings/sign-out-everywhere`, { method: "POST", loginMessage });
   },
 };
 

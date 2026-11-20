@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { authenticateAccount, findAccountType, readStoredUser, storeUser, syncSessionCookie, VerificationRequiredError, type AccountType } from "@/components/utils/auth";
-import { dashboardAreaFor, isExpired, readTokenClaims, type DashboardArea } from "@/components/utils/session";
+import { authenticateAccount, findAccountType, readStoredUser, storeUser, VerificationRequiredError, type AccountType } from "@/components/utils/auth";
+import { dashboardAreaFor, type DashboardArea } from "@/components/utils/session";
 import { AppleAuthButton } from "./AppleAuthButton";
 import { GoogleAuthButton } from "./GoogleAuthButton";
 import AuthLayout from "./AuthLayout";
@@ -22,7 +22,7 @@ const portalOf = (type: AccountType): Portal => (type === "seeker" ? "customer" 
 
 /** Where to go after logging in: the page that sent them here (?next=), unless it's another account type's dashboard. */
 function destination(next: string | null, type: AccountType) {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) return dashboardFor(type);
+  if (!next || !next.startsWith("/") || next.startsWith("//") || /[\\\u0000-\u001f]/.test(next)) return dashboardFor(type); // "/\\evil.com" is read as "//evil.com"
   const area = dashboardAreaFor(next.split("?")[0]);
   return area && area !== areaOf(type) ? dashboardFor(type) : next;
 }
@@ -43,15 +43,14 @@ export default function LoginForm({ portal }: { portal: Portal }) {
   const [verify, setVerify] = useState<{ email: string; accountType: AccountType } | null>(null);
   const router = useRouter();
 
-  // Sent here from a dashboard but already signed in (e.g. a session from before the login cookie): go straight back.
+  // Sent here from a dashboard but this browser still has a signed-in account: go straight back. (The session
+  // cookie is checked by the server on the next data request; a stale local record just means an extra login.)
   useEffect(() => {
     if (!next) return;
     const stored = readStoredUser();
-    const claims = readTokenClaims(stored?.accessToken);
-    if (!stored?.accessToken || !claims || isExpired(claims)) return;
-    const type: AccountType = claims.accountType === "user" ? "seeker" : claims.accountType;
+    if (!stored) return;
+    const type: AccountType = stored.accountType ?? "seeker";
     if (!allowed.includes(type)) return;
-    syncSessionCookie(stored.accessToken);
     router.replace(destination(next, type));
   }, [next, router, allowed]);
 

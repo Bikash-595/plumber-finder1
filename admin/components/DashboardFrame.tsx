@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export type SidebarMode = "open" | "icons";
 
@@ -31,6 +32,14 @@ export default function DashboardFrame({ navbar, sidebar, footer, children, widt
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(64);
   const headerRef = useRef<HTMLElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  // The content scrolls inside <main>, not the window, so reset it to the top on every route change — otherwise a
+  // new page would open at the previous page's scroll position.
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [pathname]);
   const drawerId = useId();
 
   const onMenu = () => {
@@ -58,7 +67,9 @@ export default function DashboardFrame({ navbar, sidebar, footer, children, widt
   }, [drawerOpen]);
 
   return (
-    <div className={`flex h-dvh flex-col overflow-hidden ${background}`}>
+    // `fixed inset-0` pins the shell to the viewport so the page never scrolls — only <main> does (h-dvh alone can
+    // leave the document scrollable in some browsers, scrolling the navbar and sidebar away).
+    <div className={`fixed inset-0 flex flex-col overflow-hidden ${background}`}>
       <header ref={headerRef} className="relative z-[60] w-full shrink-0 bg-white shadow-sm">
         {navbar(onMenu)}
       </header>
@@ -77,7 +88,7 @@ export default function DashboardFrame({ navbar, sidebar, footer, children, widt
           {sidebar("open", closeDrawer)}
         </aside>
 
-        <main className="flex min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+        <main ref={mainRef} className="flex min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain">
           {children}
           <footer className="w-full border-t bg-white shadow-sm">{footer}</footer>
         </main>

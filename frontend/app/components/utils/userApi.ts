@@ -12,7 +12,7 @@ const LOGIN_MESSAGE = "Please log in with a customer account to continue.";
 /** True when a customer (not a company/freelancer) is signed in. */
 export function isCustomerSignedIn() {
   const user = readStoredUser();
-  return Boolean(user?.accessToken) && (user?.accountType ?? "seeker") === "seeker";
+  return Boolean(user) && (user?.accountType ?? "seeker") === "seeker";
 }
 
 const call = <T,>(path: string, init?: { method?: string; body?: unknown }) => apiRequest<T>(`/users${path}`, { ...init, loginMessage: LOGIN_MESSAGE });

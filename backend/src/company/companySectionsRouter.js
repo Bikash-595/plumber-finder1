@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { companyAnalyticsRouter } from "./analytics/routers/analyticsRouter.js";
+import { companyVisitorsRouter } from "./visitors/routers/visitorsRouter.js";
 import { blogsRouter } from "./blogs/routers/blogsRouter.js";
 import { companyAvailabilityRouter } from "./availability/routers/availabilityRouter.js";
 import { companyQuotesRouter } from "./quotes/routers/quotesRouter.js";
@@ -64,6 +65,7 @@ export const companySections = [
   // The dashboard home (summary + profile strength), analytics, and account settings.
   { path: "/dashboard", router: companyDashboardRouter },
   { path: "/analytics", router: companyAnalyticsRouter },
+  { path: "/visitors", router: companyVisitorsRouter },
   { path: "/settings", router: companySettingsRouter },
   // Operations: leads, jobs, the calendar, customers, and messages with customers.
   { path: "/leads", router: companyLeadsRouter },

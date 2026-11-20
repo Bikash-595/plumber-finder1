@@ -12,7 +12,8 @@ const AUTOPLAY_MS = 5000;
  * Swipe or use the arrows and dots; it pauses on hover, while focused, when the tab is hidden, and for
  * people who prefer reduced motion. Native scroll-snap does the sliding, so touch swiping just works.
  */
-export default function ServicesCarousel({ services, hrefFor }: { services: ServiceDetail[]; hrefFor: (service: ServiceDetail) => string | undefined }) {
+// `hrefs` (service id → its page) is plain data, not a function, so server components can render this too.
+export default function ServicesCarousel({ services, hrefs }: { services: ServiceDetail[]; hrefs: Record<string, string | undefined> }) {
   const track = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -70,7 +71,7 @@ export default function ServicesCarousel({ services, hrefFor }: { services: Serv
       <ul ref={track} className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-1 pb-2 pt-1 [scrollbar-width:none] @2xl:gap-4 [&::-webkit-scrollbar]:hidden">
         {services.map((service, index) => (
           <li key={service.id} aria-roledescription="slide" aria-label={`${index + 1} of ${services.length}`} className="w-[calc(50%-0.375rem)] shrink-0 snap-start @2xl:w-[calc(33.333%-0.667rem)]">
-            <ServiceCard service={service} href={hrefFor(service)} />
+            <ServiceCard service={service} href={hrefs[service.id]} simple />
           </li>
         ))}
       </ul>

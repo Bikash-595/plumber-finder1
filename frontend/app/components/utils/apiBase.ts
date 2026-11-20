@@ -12,4 +12,11 @@ export function normalizeApiBase(raw: string | undefined) {
   return /\/api$/i.test(value) ? value : `${value}/api`;
 }
 
-export const API_BASE_URL = normalizeApiBase(process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL);
+// The absolute backend address — used by server-side code (sitemaps, server-rendered pages) that has no origin to
+// make a relative request against, and for the Next.js proxy's destination in next.config.ts.
+export const SERVER_API_BASE = normalizeApiBase(process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL);
+
+// Browser code calls the API on the site's OWN origin ("/api"), which next.config.ts proxies to the backend. Being
+// same-origin, the browser sends the HttpOnly session cookie automatically and never exposes the token to JS.
+// (During server rendering there is no origin, so fall back to the absolute address.)
+export const API_BASE_URL = typeof window === "undefined" ? SERVER_API_BASE : "/api";

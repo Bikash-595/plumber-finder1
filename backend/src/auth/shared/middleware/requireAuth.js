@@ -1,5 +1,6 @@
 import { currentTokenVersion, sessionChecked } from "../services/sessions.js";
 import { verifyAccessToken } from "../services/tokens.js";
+import { readSessionCookie } from "../services/sessionCookie.js";
 
 /**
  * Requires a valid Bearer token; optionally restricted to one account type ("user", "company", "freelancer").
@@ -9,7 +10,9 @@ export function requireAuth(expectedAccountType) {
   return async (req, res, next) => {
     let payload;
     try {
-      const token = req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7) : null;
+      // Browsers send the HttpOnly session cookie; a Bearer header still works for tests and non-browser clients.
+      const bearer = req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7) : null;
+      const token = bearer || readSessionCookie(req);
       if (!token) return res.status(401).json({ message: "Authentication is required." });
       payload = verifyAccessToken(token);
     } catch {

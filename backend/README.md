@@ -24,8 +24,11 @@ Each app has a `.env.example` listing its variables. `.env` files are never comm
 **Render (backend):** Root directory `backend`, build `npm install`, start `npm start`, health check path `/health`.
 - `MONGODB_URI`: Atlas connection string. In Atlas → Network Access, allow `0.0.0.0/0`.
 - `JWT_SECRET`: a long random value.
+- `NODE_ENV=production` — makes the session cookie `Secure` and turns on HSTS. (Render also sets a `RENDER` variable, which the cookie code treats as production too, but set `NODE_ENV` as well.)
 - `FRONTEND_URL` and `ADMIN_URL`: the two Vercel addresses. Trailing slashes are fine. Add `https://<project>-*.vercel.app` to allow preview deployments.
 - `GOOGLE_CLIENT_ID`, plus the SMTP settings if email is used.
+
+**Sessions (HttpOnly cookie):** the login token is set as an `HttpOnly; Secure; SameSite=Lax` cookie, never stored in the browser's JavaScript, so an XSS can't steal it. The frontend and admin apps reach the API through their own origin (a Next.js rewrite proxies `/api/*` to this backend), which makes that cookie first-party and avoids third-party-cookie blocking. Nothing extra to configure — just set `NEXT_PUBLIC_BACKEND_URL` on each Vercel app to this backend's address.
 
 **Vercel (two projects):** root directory `frontend` and `admin`.
 - `NEXT_PUBLIC_BACKEND_URL`: the Render address, with or without `/api`.

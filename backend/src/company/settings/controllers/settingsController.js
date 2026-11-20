@@ -1,6 +1,7 @@
 import { sideOf } from "../../../shared/business/sides.js";
 import { LoginEvent } from "../../../auth/shared/models/LoginEvent.js";
 import { revokeSessions } from "../../../auth/shared/services/sessions.js";
+import { setSessionCookie } from "../../../auth/shared/services/sessionCookie.js";
 import { createAccessToken } from "../../../auth/shared/services/tokens.js";
 import { notifyProvider } from "../../../shared/notifications/AccountNotification.js";
 import { passwordProblem } from "../config/settingsConfig.js";
@@ -76,7 +77,9 @@ export const settingsController = {
       await account.save();
       const updated = await revokeSessions(side.type, account._id);
       await notifyProvider(side.type, account._id, { type: "system", title: "Your password was changed", message: "If this wasn't you, reset your password and contact Plumber Finder support.", link: `${side.dashboard}/settings` });
-      res.json({ message: "Password updated. Other devices have been signed out.", data: { token: createAccessToken(updated) } });
+      const token = createAccessToken(updated);
+      setSessionCookie(res, token); // refresh THIS browser's cookie to the new version, so it stays signed in
+      res.json({ message: "Password updated. Other devices have been signed out.", data: { token } });
     } catch (error) { next(error); }
   },
 
@@ -84,7 +87,9 @@ export const settingsController = {
   signOutEverywhere: async (req, res, next) => {
     try {
       const updated = await revokeSessions(sideOf(req).type, req.auth.sub);
-      res.json({ message: "Signed out of every other device.", data: { token: createAccessToken(updated) } });
+      const token = createAccessToken(updated);
+      setSessionCookie(res, token);
+      res.json({ message: "Signed out of every other device.", data: { token } });
     } catch (error) { next(error); }
   },
 };

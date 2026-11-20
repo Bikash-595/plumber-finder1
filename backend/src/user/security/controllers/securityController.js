@@ -1,4 +1,7 @@
 import { User } from "../../../auth/user/models/User.js";
+import { revokeSessions } from "../../../auth/shared/services/sessions.js";
+import { setSessionCookie } from "../../../auth/shared/services/sessionCookie.js";
+import { createAccessToken } from "../../../auth/shared/services/tokens.js";
 
 export const securityController = {
   // Which sign-in methods the account has.
@@ -26,7 +29,11 @@ export const securityController = {
       }
       user.password = req.body.newPassword; // hashed by the model's pre-save hook
       await user.save();
-      res.json({ message: hadPassword ? "Password updated." : "Password set." });
+      // A new password ends every other session (a thief's copied token included); this browser gets a fresh one.
+      const updated = await revokeSessions("user", user._id);
+      const token = createAccessToken(updated);
+      setSessionCookie(res, token);
+      res.json({ message: hadPassword ? "Password updated." : "Password set.", token });
     } catch (error) { next(error); }
   },
 };

@@ -1,7 +1,6 @@
 "use client";
 
 import { API_BASE_URL } from "@/components/utils/apiClient";
-import { readStoredUser } from "@/components/utils/auth";
 
 // The review system as the browser sees it. Three sources, never mixed into one score:
 //   directory          — any signed-in customer (no booking needed)
@@ -33,12 +32,11 @@ export type GoogleSummary = {
 };
 export type ReviewInput = { rating: number; title?: string; body: string; serviceCategory?: string; photos?: string[] };
 
-/** Calls the API with the signed-in account's token when there is one (reading works signed out). */
+/** Calls the API as the signed-in account (the session cookie is sent automatically) (reading works signed out). */
 export async function reviewsCall<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<{ data: T; message?: string } & Record<string, unknown>> {
-  const token = readStoredUser()?.accessToken;
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, { method: init.method ?? "GET", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
+    response = await fetch(`${API_BASE_URL}${path}`, { method: init.method ?? "GET", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
   } catch {
     throw new Error("Can't reach the server right now. Please try again.");
   }

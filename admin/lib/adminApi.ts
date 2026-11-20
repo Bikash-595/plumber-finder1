@@ -8,15 +8,15 @@ export class AdminApiError extends Error {
   constructor(message: string, public status = 0) { super(message); }
 }
 
-/** Calls /api/admin/* (or /api/auth/admins/*) with the admin token. A rejected token signs the admin out. */
+/** Calls /api/admin/* (or /api/auth/admins/*) as the signed-in admin (HttpOnly cookie). A rejected token signs the admin out. */
 export async function adminRequest<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const token = readStoredAdmin()?.accessToken;
-  if (!token) throw new AdminApiError("Please sign in.", 401);
+  if (!readStoredAdmin()) throw new AdminApiError("Please sign in.", 401);
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method: init.method ?? "GET",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      credentials: "same-origin", // send the HttpOnly admin session cookie (same-origin /api via the proxy)
+      headers: { "Content-Type": "application/json" },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
   } catch {

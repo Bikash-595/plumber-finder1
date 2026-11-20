@@ -25,6 +25,8 @@ const userSchema = new mongoose.Schema({
   // false until the emailed code is entered; undefined for accounts created before verification existed.
   emailVerified: { type: Boolean },
   avatarUrl: { type: String, trim: true },
+  // Bumped on sign-out and password change; older tokens stop working (auth/shared/services/sessions.js).
+  tokenVersion: { type: Number, default: 0 },
   role: { type: String, default: "user", immutable: true },
   accountType: { type: String, default: "user", immutable: true },
 }, { timestamps: true });

@@ -21,7 +21,8 @@ let version = 0;
 if (typeof window !== "undefined") window.addEventListener(USER_DATA_EVENT, () => { version += 1; });
 
 function entryFor(key: unknown): Entry {
-  const current = readStoredUser()?.accessToken ?? "";
+  const u = readStoredUser();
+  const current = u ? `${u.accountType ?? "seeker"}:${u.email ?? ""}` : "";
   if (current !== owner) { entries.clear(); owner = current; }
   let entry = entries.get(key);
   if (!entry) entries.set(key, (entry = { at: 0, version: -1 }));

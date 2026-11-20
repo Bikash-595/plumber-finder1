@@ -32,6 +32,11 @@ export default function AdminPlaceholderPage({
         ) : undefined
       }
     >
+      {/* Honest signal: these pages are planned, and any figures shown are illustrative, not live data. */}
+      <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <span className="mt-0.5 inline-flex h-6 shrink-0 items-center rounded-full bg-amber-400/30 px-2 text-[11px] font-bold uppercase tracking-wide text-amber-800">Coming soon</span>
+        <p className="text-sm text-amber-900">This section isn&apos;t live yet. Any numbers below are sample figures to show the layout — not real data. The working tools are in the sidebar sections above.</p>
+      </div>
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <p className="text-sm text-gray-700">{description}</p>
         {children ? (

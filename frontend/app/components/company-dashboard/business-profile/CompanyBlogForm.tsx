@@ -7,6 +7,7 @@ import FaqListEditor, { cleanFaqs, type FaqItem } from "./FaqListEditor";
 import BlogStatsPanel from "@/components/blog/BlogStatsPanel";
 import { toFormValues } from "./companyApi";
 import { ExampleCard, NoticeMessage, SavedItemsList, useSavedItems } from "./SavedItems";
+import RichTextEditor from "@/components/blog/RichTextEditor";
 
 type Blog = {
   title: string; category: string; excerpt: string; content: string; coverImage: string;
@@ -84,7 +85,7 @@ export default function CompanyBlogForm({ apiEndpoint = "/companies/blogs", draf
         <label><span className="text-sm font-semibold text-gray-700">Tags</span><input value={blog.tags} onChange={(e) => update("tags", e.target.value)} placeholder="leaks, maintenance, homeowner" className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-[#FFD60A]" /></label>
         <div className="md:col-span-2"><LocalMediaUpload label="Cover image" value={blog.coverImage} onChange={(value) => update("coverImage", value)} /></div>
         <label className="md:col-span-2"><span className="text-sm font-semibold text-gray-700">Short summary</span><textarea required rows={3} value={blog.excerpt} onChange={(e) => update("excerpt", e.target.value)} placeholder="Write a short description for the blog listing." className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-[#FFD60A]" /></label>
-        <label className="md:col-span-2"><span className="text-sm font-semibold text-gray-700">Article content</span><span className="ml-2 text-xs text-gray-400">Blank line = new paragraph · “## ” starts a heading · “- ” starts a bullet</span><textarea required rows={12} value={blog.content} onChange={(e) => update("content", e.target.value)} placeholder="Write your article here. Use short paragraphs and clear advice." className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm leading-6 outline-none focus:border-[#FFD60A]" /></label>
+        <label className="md:col-span-2"><span className="text-sm font-semibold text-gray-700">Article content</span><div className="mt-2"><RichTextEditor value={blog.content} onChange={(value) => update("content", value)} required rows={14} placeholder="Write your article here. Use the toolbar for headings, bold, lists and links." /></div></label>
         <div className="md:col-span-2"><FaqListEditor value={blog.faqs} onChange={(faqs) => setBlog((current) => ({ ...current, faqs }))} /></div>
       </div>
       <NoticeMessage notice={saved.notice} />

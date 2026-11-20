@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { Router } from "express";
 import { Admin } from "../../auth/admin/models/Admin.js";
 import { verifyAccessToken } from "../../auth/shared/services/tokens.js";
+import { readSessionCookie } from "../../auth/shared/services/sessionCookie.js";
 import { notifyAdmins, notifyProvider } from "../../shared/notifications/AccountNotification.js";
 import { notify as notifyCustomer } from "../../user/notifications/services/notify.js";
 import { BlogComment, BlogCommentReaction, BlogReaction } from "./models.js";
@@ -31,7 +32,8 @@ const REACTIONS = { like: 1, dislike: -1, none: 0 };
 
 /** Reads the Bearer token if there is one (reading works signed out). Admins must still be active. */
 async function readAccount(req) {
-  const token = req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7) : null;
+  // Browsers send the session as an HttpOnly cookie; a Bearer header still works for non-browser clients.
+  const token = (req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7) : null) || readSessionCookie(req);
   if (!token) return null;
   try {
     const payload = verifyAccessToken(token);

@@ -1,10 +1,12 @@
 import { Company } from "../../company/models/Company.js";
 import { Freelancer } from "../../freelancer/models/Freelancer.js";
+import { User } from "../../user/models/User.js";
+import { Admin } from "../../admin/models/Admin.js";
 
 // Revocable sessions. Access tokens carry the account's `tokenVersion` (as `tv`); "Sign out everywhere" and a
-// password change bump it, which ends every older token. Checked for business accounts (company and freelancer
-// dashboards); other account types can opt in by adding their model here.
-const models = { company: Company, freelancer: Freelancer };
+// password change bump it, which ends every older token. Checked for every account type — customers, businesses and
+// admins — so a copied or stolen token dies the moment its owner signs out or changes the password.
+const models = { company: Company, freelancer: Freelancer, user: User, admin: Admin };
 const CACHE_MS = 15_000; // a revoked token stops working within 15 seconds on every server
 const cache = new Map();
 

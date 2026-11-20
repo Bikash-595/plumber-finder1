@@ -15,7 +15,7 @@ function subscribe(onChange: () => void) {
     window.removeEventListener(ADMIN_SESSION_EVENT, onChange);
   };
 }
-const clientState = (): SessionState => (readStoredAdmin()?.accessToken ? "in" : "out");
+const clientState = (): SessionState => (readStoredAdmin() ? "in" : "out");
 
 /**
  * Shows the panel only to a signed-in admin. The backend enforces access on every admin API;

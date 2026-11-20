@@ -86,20 +86,20 @@ export default async function ServiceDetailPage({ params }: Props) {
             {/* The name, subheading and price first; then the photos and videos. */}
             <ServiceHero plumber={plumber} service={service} profileHref={profileHref} />
             <ServiceGallery images={service.images} videos={service.videos} name={service.name} />
-            <ServiceSectionNav sections={sections} />
+            {/* <ServiceSectionNav sections={sections} /> */}
             <ServiceKeyFacts plumber={plumber} service={service} />
-            <ServiceOverview service={service} />
-            <ServiceProblems service={service} />
-            <ServiceProcess service={service} />
+            {/* <ServiceOverview service={service} /> */}
+            {/* <ServiceProblems service={service} /> */}
+            {/* <ServiceProcess service={service} /> */}
             <ServicePricing plumber={plumber} service={service} />
             <ServiceWhyUs plumber={plumber} service={service} />
-            <ServiceBookingSteps plumber={plumber} service={service} />
+            {/* <ServiceBookingSteps plumber={plumber} service={service} /> */}
             <ServiceAreasCovered plumber={plumber} service={service} />
             <ServiceFaqs plumber={plumber} service={service} />
             <RelatedServices services={plumber.serviceDetails ?? []} current={service.id} category={service.category} profileHref={profileHref} />
           </div>
           <aside className="space-y-6">
-            <ServiceProviderCard plumber={plumber} profileHref={profileHref} />
+            {/* <ServiceProviderCard plumber={plumber} profileHref={profileHref} /> */}
             <BookingPanel plumber={plumber} initialService={plumber.services.includes(service.name) ? service.name : "other"} />
           </aside>
         </div>

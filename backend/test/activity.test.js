@@ -6,6 +6,7 @@ import { startTestServer } from "./helpers/testServer.js";
 
 const { Admin } = await import("../src/auth/admin/models/Admin.js");
 const { resetAdminLoginRateLimit } = await import("../src/auth/admin/middleware/adminLoginRateLimit.js");
+const { ProfileVisit } = await import("../src/activity/ProfileVisit.js");
 
 let api, stop;
 before(async () => ({ api, stop } = await startTestServer()));
@@ -104,5 +105,75 @@ describe("plumber activity", () => {
     assert.equal((await track({ providerType: "company", providerId: "1", providerName: "Premier New York Plumbing", event: "profile_view" }, customer.token)).status, 201);
     const row = (await api("GET", "/api/admin/activity/providers?search=Premier", { token: admin })).body.data.find((r) => r.providerId === "1");
     assert.deepEqual([row.name, row.profileViews, row.sample], ["Premier New York Plumbing", 1, true]);
+  });
+});
+
+
+describe("profile visitors (company / freelancer dashboard)", () => {
+  const visitors = (token, type = "companies") => api("GET", `/api/${type}/visitors`, { token });
+
+  test("registered and anonymous visitors are listed with details; the owner's own view isn't; repeats are flagged", async () => {
+    const company = await newCompany();
+    const other = await newCompany();
+    const ana = await newCustomer("Ana");
+    const base = { providerType: "company", providerId: company.id };
+
+    await track({ ...base, event: "profile_view" }, ana.token);                       // a registered visitor
+    await track({ ...base, event: "profile_view", visitorId: "guest-vvvv-1111" });    // an anonymous visitor
+    await track({ ...base, event: "profile_view" }, company.token);                   // the owner (must not appear)
+
+    const { data } = (await visitors(company.token)).body;
+    assert.equal(data.summary.total, 2, "two visitors: the registered one and the guest; not the owner");
+    assert.equal(data.summary.registered, 1);
+    assert.equal(data.summary.anonymous, 1);
+
+    const registered = data.visitors.find((v) => v.registered);
+    assert.equal(registered.name, ana.name);
+    assert.equal(registered.email, ana.account.email);
+    assert.equal(registered.location, "Austin, TX", "location comes from their account");
+    assert.equal(registered.ip, "", "a registered visitor's IP is not exposed");
+    assert.ok(registered.device && registered.browser !== undefined, "device and browser are captured");
+    assert.equal(registered.source, "Direct", "no referrer header in the test = Direct");
+    assert.deepEqual([registered.engaged, registered.actions.call], [false, 0], "no actions yet");
+
+    const guest = data.visitors.find((v) => !v.registered);
+    assert.equal(guest.name, "Anonymous visitor");
+    assert.ok(guest.ip, "an anonymous visitor is recorded with their IP");
+
+    // A second visit in a later window makes the same person a repeat visitor (highlighted in the dashboard).
+    await ProfileVisit.updateOne({ email: ana.account.email }, { $inc: { visitCount: 1 }, $push: { visits: new Date() }, $set: { lastVisitAt: new Date() } });
+    const after = (await visitors(company.token)).body.data;
+    const repeat = after.visitors.find((v) => v.registered);
+    assert.deepEqual([repeat.visitCount, repeat.repeat], [2, true], "two or more visits are flagged as a repeat");
+    assert.equal(after.summary.repeat, 1);
+
+    assert.equal((await visitors(other.token)).body.data.summary.total, 0, "another account sees none of these visitors");
+  });
+
+  test("source, device and engagement (calling / emailing) are captured", async () => {
+    const company = await newCompany();
+    const base = { providerType: "company", providerId: company.id };
+    // A visit from Google on a phone, then the same visitor taps Call and Email.
+    await api("POST", "/api/activity", { body: { ...base, event: "profile_view", visitorId: "guest-eng-1", referrer: "https://www.google.com/search?q=plumber", path: "/company/x" }, headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605 Mobile Safari/604" } });
+    await api("POST", "/api/activity", { body: { ...base, event: "call_click", visitorId: "guest-eng-1" } });
+    await api("POST", "/api/activity", { body: { ...base, event: "email_click", visitorId: "guest-eng-1" } });
+
+    const v = (await visitors(company.token)).body.data.visitors.find((x) => x.ip);
+    assert.equal(v.source, "Google", "the referrer host maps to a readable source");
+    assert.equal(v.device, "Mobile");
+    assert.deepEqual([v.engaged, v.actions.call, v.actions.email], [true, 1, 1], "contact clicks mark the visitor engaged");
+    assert.equal((await visitors(company.token)).body.data.summary.engaged, 1);
+
+    // An action from someone who never viewed the profile doesn't create a ghost row.
+    await api("POST", "/api/activity", { body: { ...base, event: "call_click", visitorId: "guest-never-viewed" } });
+    assert.ok(!(await visitors(company.token)).body.data.visitors.some((x) => x.id && x.visitCount === 0));
+  });
+
+  test("only the signed-in business can read its visitors", async () => {
+    const company = await newCompany();
+    assert.equal((await api("GET", "/api/companies/visitors")).status, 401);
+    const customer = await newCustomer();
+    assert.equal((await visitors(customer.token)).status, 403, "a customer account can't read a company's visitors");
+    assert.ok(company.token);
   });
 });

@@ -33,7 +33,7 @@ export default function BlogEngagement({ postPath, postTitle }: { postPath: stri
 
   useEffect(() => {
     const user = readStoredUser();
-    const timer = window.setTimeout(() => { setSignedIn(Boolean(user?.accessToken)); setMyName(user?.name ?? ""); }, 0);
+    const timer = window.setTimeout(() => { setSignedIn(Boolean(user)); setMyName(user?.name ?? ""); }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 

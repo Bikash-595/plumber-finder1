@@ -8,6 +8,8 @@ const adminSchema = new mongoose.Schema({
   // Deactivated admins cannot sign in or use admin APIs, even with an unexpired token.
   isActive: { type: Boolean, default: true },
   lastLoginAt: { type: Date },
+  // Bumped on sign-out; older tokens stop working (auth/shared/services/sessions.js).
+  tokenVersion: { type: Number, default: 0 },
   role: { type: String, default: "admin", immutable: true },
   accountType: { type: String, default: "admin", immutable: true },
 }, { timestamps: true, collection: "admins" });

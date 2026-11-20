@@ -1,8 +1,4 @@
-import Link from "next/link";
-
-const frame = "relative block aspect-[16/11] overflow-hidden bg-[#0b1f3b]";
-
-/** The photo area: a link to the service's page when it has one (hidden from screen readers; the name links too). */
-export default function MediaFrame({ href, children }: { href?: string; children: React.ReactNode }) {
-  return href ? <Link href={href} tabIndex={-1} aria-hidden className={frame}>{children}</Link> : <div className={frame}>{children}</div>;
+/** The photo area: the same 4:3 shape on every card (the card's name link covers it, so it isn't a link itself). */
+export default function MediaFrame({ children }: { children: React.ReactNode }) {
+  return <div className="relative aspect-[4/3] overflow-hidden bg-[#0b1f3b]">{children}</div>;
 }

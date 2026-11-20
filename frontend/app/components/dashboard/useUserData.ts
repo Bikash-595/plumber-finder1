@@ -25,7 +25,7 @@ export type ViewerType = "guest" | "customer" | "business";
 const viewerType = (): ViewerType => {
   if (isCustomerSignedIn()) return "customer";
   const user = readStoredUser();
-  return user?.accessToken && (user.accountType === "company" || user.accountType === "freelancer") ? "business" : "guest";
+  return user && (user.accountType === "company" || user.accountType === "freelancer") ? "business" : "guest";
 };
 
 /**

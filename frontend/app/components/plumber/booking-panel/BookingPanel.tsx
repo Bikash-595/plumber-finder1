@@ -70,7 +70,7 @@ export default function BookingPanel({ plumber, initialService }: { plumber: Plu
         </div>
       </div>
       {/* Room at the end of the page so the bottom bar never covers the last section. */}
-      <div className="h-24 lg:hidden" aria-hidden />
+      <div className="m-0 h-24 lg:hidden" aria-hidden />
       <MobileBookingBar plumber={plumber} onBook={() => setOpen(true)} hidden={open} />
     </>
   );
