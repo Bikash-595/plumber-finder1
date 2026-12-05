@@ -24,7 +24,7 @@ export default function PlumberCardGrid({ plumbers }: Props) {
     <div className="@container">
     {/* Two columns even on phones; three once there is room. */}
     <div className="grid grid-cols-2 gap-2.5 @[26rem]:gap-4 @[40rem]:gap-5 @[52rem]:grid-cols-3 @[52rem]:gap-6">
-      {plumbers.map((plumber) => {
+      {plumbers.map((plumber, cardIndex) => {
         const hasDiscount = !!plumber.discount;
         // Real distance from the visitor when both locations are known; otherwise the plumber's city.
         const distance = distanceLabel(plumber, userLocation);
@@ -41,7 +41,7 @@ export default function PlumberCardGrid({ plumbers }: Props) {
             {/* Image section */}
             <div className="relative h-32 w-full bg-gray-100 sm:h-44 lg:h-48">
               {/* Every photo and video, changing on its own. */}
-              <CardMediaCarousel plumber={plumber} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw" />
+              <CardMediaCarousel plumber={plumber} eager={cardIndex < 3} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw" />
               {hasDiscount && (
                 <div className="absolute right-2 top-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full bg-green-500 px-2 py-1 text-[10px] font-bold text-white shadow-md sm:right-3 sm:top-3 sm:text-xs">
                   <FaTag className="h-2 w-2" />

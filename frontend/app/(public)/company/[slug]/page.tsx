@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { fetchLiveProfile } from "@/components/find/companyListing";
+import InitialProfile from "@/components/plumber/InitialProfile";
 import PlumberProfilePage from "../../plumber/[id]/page";
 
 export const dynamic = "force-dynamic";
@@ -27,5 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** A company's public profile at /company/<slug>, e.g. /company/abc-plumbing. */
 export default async function CompanyProfilePage({ params }: Props) {
   const { slug } = await params;
-  return <PlumberProfilePage params={Promise.resolve({ id: slug })} />;
+  // The same request generateMetadata made (fetches are de-duplicated per render), handed to the page so it is
+  // rendered with content here and the browser doesn't load it again. If the backend was too slow, the page
+  // loads the profile in the browser as before.
+  const company = await fetchLiveProfile(slug);
+  return (
+    <InitialProfile id={slug} plumber={company}>
+      <PlumberProfilePage params={Promise.resolve({ id: slug })} />
+    </InitialProfile>
+  );
 }

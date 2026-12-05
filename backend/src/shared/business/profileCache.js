@@ -7,8 +7,12 @@ import { gzipSync } from "node:zlib";
 // payment changes something (invalidateProfiles() with no owner). Other API servers' copies expire after MAX_AGE_MS.
 
 const MAX_AGE_MS = 15_000;
+// A copy no change has ended may still be sent for up to STALE_MS: the visitor gets it at once while a fresh one is
+// built in the background (a save by the owner, an admin, a review or a payment ends the copy, so it is never shown).
+const STALE_MS = 10 * 60_000;
 const MAX_BYTES = 64 * 1024 * 1024;
-const entries = new Map(); // "type:key" -> { at, startedTick, owner, json, gzip, etag } | { pending }
+const entries = new Map(); // "type:key" -> { at, startedTick, owner, json, gzip, etag }
+const pending = new Map(); // "type:key" -> Promise of the entry being built
 // A counter that moves on every change. A copy is valid only if it was started at or after its owner's (and the
 // global) last change, so a save that lands while a profile is being built is never marked as included.
 let tick = 0;
@@ -39,12 +43,14 @@ function store(key, entry) {
   }
 }
 
-const isFresh = (entry) => entry.startedTick >= globalChangedAt && entry.startedTick >= (ownerChangedAt.get(entry.owner) ?? 0) && Date.now() - entry.at < MAX_AGE_MS;
+const isCurrent = (entry) => entry.startedTick >= globalChangedAt && entry.startedTick >= (ownerChangedAt.get(entry.owner) ?? 0);
+const isFresh = (entry) => isCurrent(entry) && Date.now() - entry.at < MAX_AGE_MS;
+const isUsable = (entry) => isCurrent(entry) && Date.now() - entry.at < STALE_MS;
 
 async function build(key, load, req) {
   const startedTick = tick;
   const result = await load(req); // { owner, data } or null (not found)
-  if (!result) return null;
+  if (!result) { forget(key); return null; }
   const json = Buffer.from(JSON.stringify({ data: result.data }));
   const entry = { at: Date.now(), startedTick, owner: result.owner, json, gzip: gzipSync(json, { level: 6 }), etag: `"${createHash("sha1").update(json).digest("base64url")}"` };
   store(key, entry);
@@ -60,13 +66,14 @@ export function cachedProfile(type, load, notFound) {
     try {
       const key = `${type}:${String(req.params.id).toLowerCase()}`;
       let entry = entries.get(key);
-      if (entry?.json && isFresh(entry)) { entries.delete(key); entries.set(key, entry); } // most recently used goes last
-      else if (entry?.pending) entry = await entry.pending;
-      else {
-        const pending = build(key, load, req).finally(() => { if (entries.get(key)?.pending === pending) entries.delete(key); });
-        entries.set(key, { pending });
-        entry = await pending;
-      }
+      const refresh = () => {
+        if (!pending.has(key)) pending.set(key, build(key, load, { params: { ...req.params } }).finally(() => pending.delete(key)));
+        return pending.get(key);
+      };
+      if (entry && isUsable(entry)) {
+        entries.delete(key); entries.set(key, entry); // most recently used goes last
+        if (!isFresh(entry)) refresh().catch((error) => console.error(`Profile refresh failed (${key}):`, error.message));
+      } else entry = await refresh();
       if (!entry) return res.status(404).json({ message: notFound });
       res.set({ "Content-Type": "application/json; charset=utf-8", ETag: entry.etag, Vary: "Accept-Encoding", "Cache-Control": "public, max-age=0, must-revalidate" });
       if (req.headers["if-none-match"] === entry.etag) return res.status(304).end();
@@ -82,6 +89,7 @@ export function cachedProfile(type, load, notFound) {
 /** Test helper. */
 export function clearProfileCache() {
   entries.clear();
+  pending.clear();
   ownerChangedAt.clear();
   bytes = 0;
 }

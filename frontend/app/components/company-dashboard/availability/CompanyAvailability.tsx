@@ -5,7 +5,7 @@ import Notice from "@/components/dashboard/ui/Notice";
 import PageHeader from "@/components/dashboard/ui/PageHeader";
 import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 import { useCompanyData } from "../companyApi";
-import { growthApi, type Availability } from "../growthApi";
+import { growthApi } from "../growthApi";
 import AvailabilityForm from "@/components/company-dashboard/availability/company-availability/AvailabilityForm";
 
 /** /company-dashboard/availability — when customers can book you. */

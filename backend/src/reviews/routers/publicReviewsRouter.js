@@ -1,3 +1,4 @@
+import { findWithMediaMarkers, withMediaUrls } from "../../media/mediaUrls.js";
 import mongoose from "mongoose";
 import { Router } from "express";
 import { UserBooking } from "../../user/bookings/models/UserBooking.js";
@@ -44,11 +45,12 @@ publicReviewsRouter.get("/:type/:id", findProvider, async (req, res, next) => {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const [stats, items, total, viewerInfo] = await Promise.all([
       reviewStats(type, id),
-      CustomerReview.find(filter).sort(sorts[req.query.sort] ?? sorts.newest).skip((page - 1) * limits.pageSize).limit(limits.pageSize).lean(),
+      // Review photos arrive as markers and go out as /media/review/... links, not inline uploads.
+      findWithMediaMarkers(CustomerReview, filter, { sort: sorts[req.query.sort] ?? sorts.newest, skip: (page - 1) * limits.pageSize, limit: limits.pageSize, listFields: ["photos"] }),
       CustomerReview.countDocuments(filter),
       viewerState(viewer, type, id),
     ]);
-    res.json({ data: items.map((item) => present(item, viewer)), page, limit: limits.pageSize, total, stats, summary: stats.platform, viewer: viewerInfo, googleEnabled: googleAllowed(type), categories: SERVICE_CATEGORIES });
+    res.json({ data: items.map((item) => present(withMediaUrls("review", item, ["photos"]), viewer)), page, limit: limits.pageSize, total, stats, summary: stats.platform, viewer: viewerInfo, googleEnabled: googleAllowed(type), categories: SERVICE_CATEGORIES });
   } catch (error) { next(error); }
 });
 

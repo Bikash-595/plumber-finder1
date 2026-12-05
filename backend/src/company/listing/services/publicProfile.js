@@ -24,7 +24,7 @@ import { CompanySocialLinks } from "../../social-links/models/CompanySocialLinks
 import { CompanyOpeningHours } from "../../opening-hours/models/CompanyOpeningHours.js";
 import { publicHours } from "../../../shared/profileSections/openingHoursSection.js";
 import { withViews } from "../../../blogs/engagement/views.js";
-import { withMediaUrls } from "../../../media/mediaUrls.js";
+import { findWithMediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
 import { cardOffer, publicOffer } from "../../../shared/profileSections/specialOffersSection.js";
 import { currentOffers, publishedBlogs, visibleProjects } from "../../../shared/profileSections/publicFilters.js";
 import { firstPoint, galleryCounts, publishedBlogCounts } from "../../../shared/profileSections/cardExtras.js";
@@ -133,15 +133,16 @@ export async function fullProfile(listing) {
   const company = listing.company;
   const [summaries, header, services, gallery, projects, reviews, team, faqs, blogs, offers, booking, serviceArea, operations, locations, contact, profile, draft, socialLinks, openingHours, branchList, seo] = await Promise.all([
     cardSummaries([listing]),
-    CompanyHeaderProfile.findOne({ company }).select(hidden).lean(),
-    CompanyServiceOffering.find({ company }).sort(byPosition).select(`${hidden} ${SERVICE_LIST_SELECT}`).lean(),
-    CompanyGalleryItem.find({ company }).sort(byPosition).select(hidden).lean(),
-    CompanyProject.find({ company, ...visibleProjects() }).sort(byPosition).select(hidden).lean(),
+    // Uploads arrive as short markers (not whole data URLs) and become /media/... links below.
+    findWithMediaMarkers(CompanyHeaderProfile, { company }, { one: true, select: hidden, fields: ["logo", "coverImage"], listFields: ["coverImages"] }),
+    findWithMediaMarkers(CompanyServiceOffering, { company }, { sort: byPosition, select: `${hidden} ${SERVICE_LIST_SELECT}`, fields: ["image"] }),
+    findWithMediaMarkers(CompanyGalleryItem, { company }, { sort: byPosition, select: hidden, fields: ["media"] }),
+    findWithMediaMarkers(CompanyProject, { company, ...visibleProjects() }, { sort: byPosition, select: hidden, fields: ["beforeImage", "afterImage"] }),
     latestReviews("company", listing._id),
-    CompanyTeamMember.find({ company }).sort(byPosition).select(hidden).lean(),
+    findWithMediaMarkers(CompanyTeamMember, { company }, { sort: byPosition, select: hidden, fields: ["photo"] }),
     CompanyFaq.find({ company }).sort(byPosition).select(hidden).lean(),
-    CompanyBlog.find({ company, ...publishedBlogs() }).sort({ publishDate: -1 }).select(hidden).lean(),
-    CompanySpecialOffer.find({ company, ...currentOffers() }).sort(byPosition).select(hidden).lean(),
+    findWithMediaMarkers(CompanyBlog, { company, ...publishedBlogs() }, { sort: { publishDate: -1 }, select: hidden, fields: ["coverImage"] }),
+    findWithMediaMarkers(CompanySpecialOffer, { company, ...currentOffers() }, { sort: byPosition, select: hidden, fields: ["image"] }),
     CompanyBookingSettings.findOne({ company }).select(hidden).lean(),
     CompanyServiceArea.findOne({ company }).select(hidden).lean(),
     CompanyOperations.findOne({ company }).select(hidden).lean(),
@@ -172,7 +173,7 @@ export async function fullProfile(listing) {
     // Wizard-only service names still show when the Services section is empty.
     services: services.length ? services.map(media("company-service", ["image", "images"])) : (listing.services ?? []).map((name) => ({ name })),
     gallery: gallery.map(media("company-gallery", ["media"])), projects: projects.map(media("company-project", ["beforeImage", "afterImage"])), reviews, team: team.map(media("company-team", ["photo"])), faqs,
-    blogs: await withViews(blogs.map(media("company-blog", ["coverImage"])), "company"), offers: offers.map(publicOffer),
+    blogs: await withViews(blogs.map(media("company-blog", ["coverImage"])), "company"), offers: offers.map(media("company-offer", ["image"])).map(publicOffer),
     booking: booking ?? null,
     serviceArea: withCurrentServices(serviceArea, services),
     socialLinks: socialLinks ?? {},

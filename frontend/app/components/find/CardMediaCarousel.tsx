@@ -43,7 +43,7 @@ function loadGallery(plumber: Plumber): Promise<Slide[]> {
  * The card's picture: every photo and video of the plumber, changing on its own (videos play muted).
  * It only runs while the card is on screen, pauses on hover, and stays still for reduced-motion users.
  */
-export default function CardMediaCarousel({ plumber, sizes }: { plumber: Plumber; sizes: string }) {
+export default function CardMediaCarousel({ plumber, sizes, eager = false }: { plumber: Plumber; sizes: string; eager?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [gallery, setGallery] = useState<Slide[]>([]);
@@ -93,7 +93,7 @@ export default function CardMediaCarousel({ plumber, sizes }: { plumber: Plumber
         const active = position === current;
         // Images stay mounted (fading); videos only play while shown.
         if (item.kind === "image") {
-          return <Image key={item.src} src={item.src} alt={active ? plumber.companyName : ""} fill sizes={sizes} loading={position === 0 ? undefined : "lazy"} className={`object-cover transition-opacity duration-700 group-hover:scale-105 ${active ? "opacity-100" : "opacity-0"}`} />;
+          return <Image key={item.src} src={item.src} alt={active ? plumber.companyName : ""} fill sizes={sizes} loading={position === 0 ? (eager ? "eager" : undefined) : "lazy"} fetchPriority={position === 0 && eager ? "high" : undefined} className={`object-cover transition-opacity duration-700 group-hover:scale-105 ${active ? "opacity-100" : "opacity-0"}`} />;
         }
         if (!active || !visible) return null;
         if (item.kind === "video") {

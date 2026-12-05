@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+import { findWithMediaMarkers } from "../../media/mediaUrls.js";
 /**
  * Controller for profile sections that hold a list of items per owner (a company or a freelancer).
  * Every query is scoped to the signed-in owner, so nobody can read or change another owner's items.
@@ -10,8 +12,10 @@
  *  - publicFilter() returns extra conditions for the public endpoint (e.g. only published blogs).
  *  - listSelect leaves heavy fields out of lists (e.g. "-images -overview"); getOne / getPublicOne return everything.
  *  - publicView(item) shapes each item the public endpoints return (e.g. uploaded pictures → /media/... links).
+ *  - publicMedia { fields, listFields } names the upload fields publicView links: public endpoints then read them as
+ *    short markers inside MongoDB (media/mediaUrls.js) instead of downloading every picture and clip.
  */
-export function createCollectionController({ Model, config, ownerField, resolvePublishedOwner, beforeWrite, afterChange, publicFilter, listSelect = "", publicView }) {
+export function createCollectionController({ Model, config, ownerField, resolvePublishedOwner, beforeWrite, afterChange, publicFilter, listSelect = "", publicView, publicMedia }) {
   const notFound = (res) => res.status(404).json({ message: `${config.label} not found.` });
   const sort = { position: 1, createdAt: 1 };
   const context = (ownerId) => ({ owner: ownerId, [ownerField]: ownerId });
@@ -82,7 +86,13 @@ export function createCollectionController({ Model, config, ownerField, resolveP
       try {
         const ownerId = await resolvePublishedOwner(req.params.listingId);
         if (!ownerId) return res.status(404).json({ message: "Listing not found." });
-        const items = await Model.find({ [ownerField]: ownerId, ...(publicFilter?.() ?? {}) }).sort(sort).select(`-${ownerField} -__v ${listSelect}`.trim());
+        const filter = { [ownerField]: ownerId, ...(publicFilter?.() ?? {}) };
+        const select = `-${ownerField} -__v ${listSelect}`.trim();
+        if (publicMedia && publicView) {
+          const items = await findWithMediaMarkers(Model, filter, { sort, select, ...publicMedia });
+          return res.json({ data: items.map((item) => publicView(item)) });
+        }
+        const items = await Model.find(filter).sort(sort).select(select);
         res.json({ data: items.map(toPublic) });
       } catch (error) { next(error); }
     },
@@ -92,7 +102,13 @@ export function createCollectionController({ Model, config, ownerField, resolveP
       try {
         const ownerId = await resolvePublishedOwner(req.params.listingId);
         if (!ownerId) return res.status(404).json({ message: "Listing not found." });
-        const item = await Model.findOne({ _id: req.params.id, [ownerField]: ownerId, ...(publicFilter?.() ?? {}) }).select(`-${ownerField} -__v`);
+        const filter = { _id: req.params.id, [ownerField]: ownerId, ...(publicFilter?.() ?? {}) };
+        if (publicMedia && publicView) {
+          if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid resource id." });
+          const found = await findWithMediaMarkers(Model, filter, { one: true, select: `-${ownerField} -__v`, ...publicMedia });
+          return found ? res.json({ data: publicView(found) }) : notFound(res);
+        }
+        const item = await Model.findOne(filter).select(`-${ownerField} -__v`);
         if (!item) return notFound(res);
         res.json({ data: toPublic(item) });
       } catch (error) { next(error); }

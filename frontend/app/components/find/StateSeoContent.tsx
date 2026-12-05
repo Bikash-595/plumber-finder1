@@ -14,7 +14,6 @@ export default function StateSeoContent({
   city,
   plumbers,
 }: StateSeoContentProps) {
-  const locationName = city ? `${city}, ${stateName}` : stateName;
   const content = getStateSeoContent(stateName, city);
   const emergencyCount = plumbers.filter((plumber) => plumber.isEmergency).length;
   const emergencyMessage = emergencyCount

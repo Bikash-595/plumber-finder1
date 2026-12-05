@@ -42,6 +42,6 @@ export async function ratingsByAccount(providerType, accounts) {
 
 /** Latest published reviews in the shape the profile page has always used. */
 export async function latestReviews(providerType, providerId, limit = 10) {
-  const items = await CustomerReview.find({ providerType, providerId: String(providerId), status: "published" }).sort({ createdAt: -1 }).limit(limit).lean();
+  const items = await CustomerReview.find({ providerType, providerId: String(providerId), status: "published" }).sort({ createdAt: -1 }).limit(limit).select("userName rating title body source createdAt").lean();
   return items.map((item) => ({ _id: item._id, customer: item.userName, rating: item.rating, title: item.title, review: item.body, source: item.source ?? "directory", createdAt: item.createdAt }));
 }

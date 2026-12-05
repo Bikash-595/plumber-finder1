@@ -13,7 +13,8 @@ async function syncListingServices({ freelancer }) {
 
 export const servicesController = createCollectionController({
   // Public responses link to uploaded pictures (/media/...) instead of carrying them.
-  publicView: (item) => withMediaUrls("freelancer-service", item, ["image", "images"]),
+  publicView: (item) => withMediaUrls("freelancer-service", item, ["image", "images", "videos"]),
+  publicMedia: { fields: ["image"], listFields: ["images", "videos"] },
   Model: FreelancerServiceOffering,
   config: servicesConfig,
   beforeWrite: syncPriceLabel,

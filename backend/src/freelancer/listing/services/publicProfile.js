@@ -22,7 +22,7 @@ import { FreelancerContact } from "../../contact/models/FreelancerContact.js";
 import { FreelancerLocation } from "../../location/models/FreelancerLocation.js";
 import { FreelancerSeo } from "../../seo/models/FreelancerSeo.js";
 import { publicSeo } from "../../../shared/profileSections/seoSection.js";
-import { withMediaUrls } from "../../../media/mediaUrls.js";
+import { findWithMediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
 
 const hidden = "-freelancer -__v";
 const byPosition = { position: 1, createdAt: 1 };
@@ -104,13 +104,14 @@ export async function fullProfile(listing) {
   const freelancer = listing.freelancer;
   const [summaries, services, gallery, projects, reviews, faqs, blogs, offers, booking, serviceArea, hours, socialLinks, contact, seo] = await Promise.all([
     cardSummaries([listing]),
-    FreelancerServiceOffering.find({ freelancer }).sort(byPosition).select(`${hidden} ${SERVICE_LIST_SELECT}`).lean(),
-    FreelancerGalleryItem.find({ freelancer }).sort(byPosition).select(hidden).lean(),
-    FreelancerProject.find({ freelancer, ...visibleProjects() }).sort(byPosition).select(hidden).lean(),
+    // Uploads arrive as short markers (not whole data URLs) and become /media/... links below.
+    findWithMediaMarkers(FreelancerServiceOffering, { freelancer }, { sort: byPosition, select: `${hidden} ${SERVICE_LIST_SELECT}`, fields: ["image"] }),
+    findWithMediaMarkers(FreelancerGalleryItem, { freelancer }, { sort: byPosition, select: hidden, fields: ["media"] }),
+    findWithMediaMarkers(FreelancerProject, { freelancer, ...visibleProjects() }, { sort: byPosition, select: hidden, fields: ["beforeImage", "afterImage"] }),
     latestReviews("freelancer", listing._id),
     FreelancerFaq.find({ freelancer }).sort(byPosition).select(hidden).lean(),
-    FreelancerBlog.find({ freelancer, ...publishedBlogs() }).sort({ publishDate: -1 }).select(hidden).lean(),
-    FreelancerSpecialOffer.find({ freelancer, ...currentOffers() }).sort(byPosition).select(hidden).lean(),
+    findWithMediaMarkers(FreelancerBlog, { freelancer, ...publishedBlogs() }, { sort: { publishDate: -1 }, select: hidden, fields: ["coverImage"] }),
+    findWithMediaMarkers(FreelancerSpecialOffer, { freelancer, ...currentOffers() }, { sort: byPosition, select: hidden, fields: ["image"] }),
     FreelancerBookingSettings.findOne({ freelancer }).select(hidden).lean(),
     FreelancerServiceArea.findOne({ freelancer }).select(hidden).lean(),
     FreelancerOpeningHours.findOne({ freelancer }).select(hidden).lean(),
@@ -127,7 +128,7 @@ export async function fullProfile(listing) {
     ...summaries.get(String(freelancer)),
     services: services.length ? services.map(media("freelancer-service", ["image", "images"])) : (listing.services ?? []).map((name) => ({ name })),
     gallery: gallery.map(media("freelancer-gallery", ["media"])), projects: projects.map(media("freelancer-project", ["beforeImage", "afterImage"])), reviews, faqs,
-    blogs: await withViews(blogs.map(media("freelancer-blog", ["coverImage"])), "freelancer"), offers: offers.map(publicOffer),
+    blogs: await withViews(blogs.map(media("freelancer-blog", ["coverImage"])), "freelancer"), offers: offers.map(media("freelancer-offer", ["image"])).map(publicOffer),
     booking: booking ?? null,
     serviceArea: withCurrentServices(serviceArea, services),
     socialLinks: socialLinks ?? {},

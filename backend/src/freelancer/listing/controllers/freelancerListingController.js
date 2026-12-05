@@ -1,6 +1,6 @@
 import { cachedDirectory } from "../../../shared/business/directoryCache.js";
 import { cachedProfile } from "../../../shared/business/profileCache.js";
-import { mediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
+import { findWithMediaMarkers, mediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
 import { FreelancerListing } from "../models/FreelancerListing.js";
 import { cardSummaries, fullProfile } from "../services/publicProfile.js";
 
@@ -24,6 +24,8 @@ export async function getPublishedFreelancer(req, res, next) {
 
 /** GET /public/:id/profile — the listing plus every public section (services, projects, blogs, hours, ...). */
 export const getPublishedFreelancerProfile = cachedProfile("freelancer", async (req) => {
-  const listing = await FreelancerListing.findOne({ _id: req.params.id, isPublished: true }).lean();
+  if (!/^[a-f0-9]{24}$/i.test(String(req.params.id))) return null;
+  // Pictures arrive as markers (a few bytes) instead of whole uploads; fullProfile links them.
+  const listing = await findWithMediaMarkers(FreelancerListing, { _id: req.params.id, isPublished: true }, { one: true, fields: ["photo", "coverImage"], listFields: ["coverImages"] });
   return listing ? { owner: `freelancer:${listing.freelancer}`, data: await fullProfile(listing) } : null;
 }, "Freelancer listing not found.");

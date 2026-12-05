@@ -10,6 +10,7 @@ export const detectMediaKind = (media) => (/^data:video\//.test(media) || /\.(mp
 export const galleryController = createCollectionController({
   // Public responses link to uploaded pictures (/media/...) instead of carrying them.
   publicView: (item) => withMediaUrls("company-gallery", item, ["media"]),
+  publicMedia: { fields: ["media"] },
   Model: CompanyGalleryItem,
   config: galleryConfig,
   beforeWrite: (values) => {

@@ -1,6 +1,6 @@
 import { cachedDirectory } from "../../../shared/business/directoryCache.js";
 import { cachedProfile } from "../../../shared/business/profileCache.js";
-import { mediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
+import { findWithMediaMarkers, mediaMarkers, withMediaUrls } from "../../../media/mediaUrls.js";
 import { CompanyListing } from "../models/CompanyListing.js";
 import { cardSummaries, fullProfile } from "../services/publicProfile.js";
 
@@ -31,6 +31,7 @@ export async function getPublishedCompany(req, res, next) {
 export const getPublishedCompanyProfile = cachedProfile("company", async (req) => {
   const key = String(req.params.id).toLowerCase();
   const filter = /^[a-f0-9]{24}$/.test(key) ? { _id: key } : { $or: [{ slug: key }, { previousSlugs: key }] };
-  const listing = await CompanyListing.findOne({ ...filter, isPublished: true }).lean();
+  // The logo and cover arrive as markers (a few bytes) instead of whole uploads; fullProfile links them.
+  const listing = await findWithMediaMarkers(CompanyListing, { ...filter, isPublished: true }, { one: true, fields: LISTING_IMAGES });
   return listing ? { owner: `company:${listing.company}`, data: await fullProfile(listing) } : null;
 }, "Company listing not found.");

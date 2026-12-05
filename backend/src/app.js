@@ -97,8 +97,10 @@ app.get("/api", (_req, res) => {
 // change by a company or freelancer ends the directories and that owner's profile; a change by an admin, a
 // customer's review, or a Stripe event can touch anyone's, so it ends them all.
 const publicWriters = /^\/api\/(companies|freelancers|admin|users\/reviews|premium)\b/;
+// Private dashboard work (inbox, notifications, leads, quotes, ...) never shows on a public page, so it keeps the caches.
+const privateWrites = /^\/api\/(companies|freelancers|admin)\/(messages|notifications|saved-replies|leads|quotes|customers|jobs|analytics|visitors|dashboard)\b/;
 app.use((req, res, next) => {
-  if (req.method !== "GET" && req.method !== "HEAD" && publicWriters.test(req.path)) {
+  if (req.method !== "GET" && req.method !== "HEAD" && publicWriters.test(req.path) && !privateWrites.test(req.path)) {
     res.on("finish", () => {
       if (res.statusCode >= 400) return;
       invalidateDirectories();

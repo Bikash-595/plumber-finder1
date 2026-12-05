@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { youtubeId } from "./media";
 import type { BlogPost, OpeningHours, OpeningHoursDay, Plumber, PlumberReview, ProfileSeo, ServiceDetail, TeamMember } from "./types";
 import { API_BASE_URL } from "@/components/utils/apiBase";
@@ -402,17 +403,20 @@ export function plumberHref(plumber: Pick<Plumber, "id" | "slug" | "providerType
 
 const isListingId = (id: string) => /^[a-f0-9]{24}$/i.test(id);
 
-async function getData<T>(path: string): Promise<T | null> {
+// While a server page renders, generateMetadata and the page itself ask for the same data: React's cache() makes that
+// one request per render instead of one each (in the browser it simply calls through).
+const getData = cache(async function getData<T>(path: string): Promise<T | null> {
   try {
     // "no-cache": the browser keeps its copy but asks the server first; an unchanged directory answers 304 (no body).
-    // On the server a slow (sleeping) backend gives up after 12 s instead of hanging the page; browsers wait longer.
-    const response = await fetch(`${API_BASE_URL}${path}`, { cache: "no-cache", signal: AbortSignal.timeout(typeof window === "undefined" ? 12_000 : 60_000) });
+    // On the server a slow (sleeping) backend gives up after 8 s instead of holding the page; the browser then
+    // loads it itself (and waits longer).
+    const response = await fetch(`${API_BASE_URL}${path}`, { cache: "no-cache", signal: AbortSignal.timeout(typeof window === "undefined" ? 8_000 : 60_000) });
     if (!response.ok) return null;
     return ((await response.json()).data ?? null) as T | null;
   } catch {
     return null;
   }
-}
+}) as <T>(path: string) => Promise<T | null>;
 
 /** Every published live company and freelancer, as directory cards (newest first within each). */
 export async function fetchPublishedPlumbers(): Promise<Plumber[]> {
@@ -425,10 +429,12 @@ export async function fetchLiveProfile(id: string): Promise<Plumber | null> {
   const key = decodeURIComponent(id).toLowerCase();
   // Companies are found by listing id or URL slug; freelancers by listing id.
   if (!isListingId(key) && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key)) return null;
-  const company = await getData<CompanyProfile>(`/companies/public/${encodeURIComponent(key)}/profile`);
+  // A listing id may be a company's or a freelancer's: both are asked at once instead of one after the other.
+  const [company, freelancer] = await Promise.all([
+    getData<CompanyProfile>(`/companies/public/${encodeURIComponent(key)}/profile`),
+    isListingId(key) ? getData<FreelancerProfile>(`/freelancers/public/${encodeURIComponent(key)}/profile`) : null,
+  ]);
   if (company) return companyProfileToPlumber(company);
-  if (!isListingId(key)) return null;
-  const freelancer = await getData<FreelancerProfile>(`/freelancers/public/${id}/profile`);
   return freelancer ? freelancerProfileToPlumber(freelancer) : null;
 }
 

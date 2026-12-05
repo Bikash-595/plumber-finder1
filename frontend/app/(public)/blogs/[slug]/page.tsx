@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,14 +16,15 @@ export const dynamic = "force-dynamic";
 type PlatformPost = { id: string; slug: string; title: string; category?: string; excerpt: string; content: string; coverImage?: string; author?: string; publishDate?: string; tags?: string[]; faqs?: { question: string; answer: string }[]; readTime: number };
 type Props = { params: Promise<{ slug: string }> };
 
-async function loadPost(slug: string): Promise<PlatformPost | null> {
+// One request per render: generateMetadata and the page share it.
+const loadPost = cache(async function loadPost(slug: string): Promise<PlatformPost | null> {
   try {
     const response = await fetch(`${API_BASE_URL}/blogs/platform/${encodeURIComponent(slug)}`, { cache: "no-store" });
     return response.ok ? (await response.json()).data : null;
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await loadPost((await params).slug);

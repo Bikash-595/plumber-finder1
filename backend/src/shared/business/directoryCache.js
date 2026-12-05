@@ -8,7 +8,11 @@ import { gzipSync } from "node:zlib";
 // With several API servers each keeps its own copy; MAX_AGE_MS bounds how stale another server's copy can be.
 
 const MAX_AGE_MS = 30_000;
-const entries = new Map(); // name -> { at, generation, json, gzip, etag } | { pending: Promise }
+// A copy no change has ended is still sent for up to STALE_MS while a fresh one is built behind it, so visitors never
+// wait for a rebuild just because time passed (a change ends the copy at once and the next visitor waits for it).
+const STALE_MS = 10 * 60_000;
+const entries = new Map(); // name -> { at, generation, json, gzip, etag }
+const pending = new Map(); // name -> { generation, promise }
 let generation = 0;
 
 /** Marks every cached directory as out of date (called after any change that a directory card shows). */
@@ -27,13 +31,25 @@ async function build(name, load) {
   return entry;
 }
 
+function rebuild(name, load) {
+  const running = pending.get(name);
+  if (running && running.generation === generation) return running.promise;
+  const promise = build(name, load).finally(() => { if (pending.get(name)?.promise === promise) pending.delete(name); });
+  pending.set(name, { generation, promise });
+  return promise;
+}
+
 function current(name, load) {
   const entry = entries.get(name);
-  if (entry?.json && entry.generation === generation && Date.now() - entry.at < MAX_AGE_MS) return entry;
-  if (entry?.pending && entry.generation === generation) return entry.pending;
-  const pending = build(name, load).catch((error) => { entries.delete(name); throw error; });
-  entries.set(name, { pending, generation });
-  return pending;
+  if (entry && entry.generation === generation) {
+    const age = Date.now() - entry.at;
+    if (age < MAX_AGE_MS) return entry;
+    if (age < STALE_MS) {
+      rebuild(name, load).catch((error) => console.error(`Directory refresh failed (${name}):`, error.message));
+      return entry;
+    }
+  }
+  return rebuild(name, load);
 }
 
 /** Express handler that answers with the cached directory `name`, built by `load()` (which returns the data array). */
@@ -55,4 +71,5 @@ export function cachedDirectory(name, load) {
 /** Test helper. */
 export function clearDirectoryCache() {
   entries.clear();
+  pending.clear();
 }

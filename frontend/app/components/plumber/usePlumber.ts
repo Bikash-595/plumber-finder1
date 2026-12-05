@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { InitialProfileContext } from "./InitialProfile";
 import { plumbers } from "@/data/plumbers";
 import { fetchLiveProfile } from "@/components/find/companyListing";
 import type { Plumber } from "@/components/find/types";
@@ -29,14 +30,23 @@ function loadProfile(id: string): Promise<Plumber | null> {
  */
 export function usePlumber(id: string): Plumber | null | undefined {
   const staticPlumber = plumbers.find((item) => item.id === id);
-  const [remote, setRemote] = useState<{ id: string; plumber: Plumber | null } | undefined>(() => (remembered.has(id) ? { id, plumber: remembered.get(id)! } : undefined));
+  // Loaded by the server for this very page: shown at once and not fetched again.
+  const initial = useContext(InitialProfileContext);
+  const preloaded = initial?.id === id ? initial.plumber : undefined;
+  const [remote, setRemote] = useState<{ id: string; plumber: Plumber | null } | undefined>(() => (preloaded ? { id, plumber: preloaded } : remembered.has(id) ? { id, plumber: remembered.get(id)! } : undefined));
 
   useEffect(() => {
     if (staticPlumber) return;
+    if (preloaded) {
+      // Later visits to this profile in the tab (a service page and back) start from it too.
+      remembered.delete(id);
+      remembered.set(id, preloaded);
+      return;
+    }
     let cancelled = false;
     loadProfile(id).then((plumber) => { if (!cancelled) setRemote({ id, plumber }); });
     return () => { cancelled = true; };
-  }, [id, staticPlumber]);
+  }, [id, staticPlumber, preloaded]);
 
   if (staticPlumber) return staticPlumber;
   if (remote?.id === id) return remote.plumber;
