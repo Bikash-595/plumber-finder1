@@ -76,7 +76,7 @@ export default function BookingsViewContent({ initialSearch }: { initialSearch: 
   return (
     <div className="space-y-6">
       <PageHeader icon={FaCalendarCheck} title="My Bookings" description="Track requests, confirmed visits and past jobs."
-        actions={<Link href="/book-plumber" className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] shadow-sm hover:brightness-95"><FaPlus className="h-3 w-3" /> New booking</Link>} />
+        actions={<Link href="/book-plumber" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black shadow-sm hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> New booking</Link>} />
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <FilterTabs label="Filter bookings by status" value={filter} onChange={setFilter}

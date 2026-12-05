@@ -55,7 +55,7 @@ export default function Composer({ onSend, disabled, tools, suggestions }: { onS
             className="block max-h-40 min-h-11 w-full resize-none bg-transparent px-2.5 py-2.5 text-[14.5px] leading-6 text-gray-900 outline-none placeholder:text-gray-400 disabled:cursor-not-allowed" />
         </label>
         <button type="submit" disabled={!ready} aria-label="Send message"
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition ${ready ? "bg-[#FFD60A] text-[#0b1f3b] shadow-sm hover:bg-[#f5c800]" : "bg-gray-200 text-gray-400"}`}>
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition ${ready ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black shadow-sm hover:bg-[#FFD60A]" : "bg-gray-200 text-gray-400"}`}>
           <FaPaperPlane className={`h-4 w-4 ${busy ? "animate-pulse" : ""}`} />
         </button>
       </div>

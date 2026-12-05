@@ -35,10 +35,10 @@ export default function SavedCard({ item, comparing, compareFull, busy, onCompar
       </div>
 
       <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-        <Link href={`/book-plumber?plumber=${encodeURIComponent(item.providerId)}`} className="rounded-full bg-[#FFD60A] px-3 py-2 text-center text-sm font-bold text-[#0b1f3b] hover:brightness-95">Book</Link>
+        <Link href={`/book-plumber?plumber=${encodeURIComponent(item.providerId)}`} className="rounded-full border border-gray-300 bg-white px-3 py-2 text-center text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Book</Link>
         <button type="button" onClick={onCompare} disabled={busy || (!comparing && compareFull)} aria-pressed={comparing}
           title={!comparing && compareFull ? "You can compare up to 3 plumbers" : undefined}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${comparing ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-300 text-gray-700 hover:border-[#0b1f3b]"}`}>
+          className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${comparing ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-300 text-gray-700 hover:border-[#0b1f3b]"}`}>
           <FaBalanceScale className="h-3.5 w-3.5" /> {comparing ? "Comparing" : "Compare"}
         </button>
       </div>

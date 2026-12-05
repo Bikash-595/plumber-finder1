@@ -17,7 +17,7 @@ const toggles: { key: "emergency" | "guaranteed" | "withMedia"; label: string; i
 export default function ServicesFilterPanel({ filters, onChange, categories, total }: Props) {
   const set = (change: Partial<ServiceFilters>) => onChange({ ...filters, ...change });
   const cats: [string, number][] = [["All", total], ...categories];
-  const chip = (on: boolean) => `shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ${on ? "bg-[#0b1f3b] text-white" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-[#0b1f3b]"}`;
+  const chip = (on: boolean) => `shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ${on ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-[#0b1f3b]"}`;
   return (
     <>
       {/* Phones and tablets */}
@@ -40,8 +40,8 @@ export default function ServicesFilterPanel({ filters, onChange, categories, tot
           <ul className="mt-2 space-y-0.5" role="tablist" aria-label="Service categories">
             {cats.map(([name, count]) => (
               <li key={name}>
-                <button type="button" role="tab" aria-selected={filters.category === name} onClick={() => set({ category: name })} className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm ${filters.category === name ? "bg-[#0b1f3b] font-bold text-white" : "text-gray-700 hover:bg-gray-50"}`}>
-                  <span className="truncate">{name}</span><span className={`ml-2 rounded-full px-2 text-xs ${filters.category === name ? "bg-white/15" : "bg-gray-100 text-gray-500"}`}>{count}</span>
+                <button type="button" role="tab" aria-selected={filters.category === name} onClick={() => set({ category: name })} className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm ${filters.category === name ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm font-bold text-black" : "text-gray-700 hover:bg-gray-50"}`}>
+                  <span className="truncate">{name}</span><span className={`ml-2 rounded-full px-2 text-xs ${filters.category === name ? "bg-black/10" : "bg-gray-100 text-gray-500"}`}>{count}</span>
                 </button>
               </li>
             ))}

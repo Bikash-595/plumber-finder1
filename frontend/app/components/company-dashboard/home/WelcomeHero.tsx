@@ -30,7 +30,7 @@ export default function WelcomeHero({ data }: { data: CompanyDashboard }) {
             ))}
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            {listing?.slug && <a href={listing.url ?? `/company/${listing.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-4 py-2 text-sm font-bold text-[#0b1f3b] hover:brightness-95">View public profile <FaExternalLinkAlt className="h-3 w-3" /></a>}
+            {listing?.slug && <a href={listing.url ?? `/company/${listing.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">View public profile <FaExternalLinkAlt className="h-3 w-3" /></a>}
             <Link href={`${dashBase()}/bookings`} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold hover:bg-white/10">Manage bookings <FaArrowRight className="h-3 w-3" /></Link>
           </div>
         </div>

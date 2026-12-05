@@ -77,7 +77,10 @@ function ProgressBar() {
   if (!active) return null;
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[9999] h-[3px]">
-      <div className="h-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.7)] transition-[width] duration-200 ease-out" style={{ width: `${progress}%` }} />
+      {/* A shining brand-gradient bar with a glowing tip that races ahead of it. */}
+      <div className="pf-progress-bar relative h-full rounded-r-full shadow-[0_0_10px_rgba(255,183,3,0.75)] transition-[width] duration-300 ease-out" style={{ width: `${progress}%` }}>
+        <span className="absolute -top-[3px] right-0 h-[9px] w-24 rounded-full bg-[#FFD60A]/60 blur-[6px]" />
+      </div>
     </div>
   );
 }

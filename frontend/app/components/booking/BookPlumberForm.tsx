@@ -66,7 +66,7 @@ export default function BookPlumberForm({ plumbers, initialPlumberId = "", initi
       </div>
       {paused && selectedPlumber && <p role="status" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span className="font-semibold">{selectedPlumber.companyName} isn&apos;t taking new bookings right now.</span>{availability?.pauseMessage ? ` ${availability.pauseMessage}` : " Please choose another plumber."}</p>}
       {error && <p role="alert" className={`mt-5 rounded-xl px-4 py-3 text-sm ${error.login ? "bg-amber-50 text-amber-800" : "bg-red-50 text-red-700"}`}>{error.text} {error.login && <Link href="/login" className="font-semibold underline">Log in</Link>}</p>}
-      <button type="submit" disabled={busy || paused} className="mt-6 w-full rounded-full bg-[#FFD60A] px-5 py-3.5 font-bold text-slate-900 shadow-sm transition hover:brightness-105 disabled:opacity-60">{busy ? "Sending…" : "Request my booking"}</button>
+      <button type="submit" disabled={busy || paused} className="mt-6 w-full rounded-full border border-gray-300 bg-white px-5 py-3.5 font-bold text-black shadow-sm transition disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Sending…" : "Request my booking"}</button>
       <p className="mt-3 text-center text-xs text-slate-500">Free booking request. Your plumber will confirm availability and pricing before work begins.</p>
     </form>
   );

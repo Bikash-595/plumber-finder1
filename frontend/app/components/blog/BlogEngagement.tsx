@@ -9,6 +9,7 @@ import { formatCount, useBlogViews } from "./useBlogViews";
 import Badge from "@/components/blog/engagement/Badge";
 import Composer from "@/components/blog/engagement/Composer";
 import { SHOWN_REPLIES, call, initials, avatarTone, type Reaction, type Summary, type Comment } from "@/components/blog/engagement/engagementApi";
+import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 
 /**
  * Likes, dislikes, and comments for a blog post. `postPath` is "company/<id>", "freelancer/<id>",
@@ -187,8 +188,8 @@ export default function BlogEngagement({ postPath, postTitle }: { postPath: stri
     const icon = reaction === "like" ? (active ? <FaThumbsUp className="h-3.5 w-3.5" aria-hidden /> : <FaRegThumbsUp className="h-3.5 w-3.5" aria-hidden />) : active ? <FaThumbsDown className="h-3.5 w-3.5" aria-hidden /> : <FaRegThumbsDown className="h-3.5 w-3.5" aria-hidden />;
     return (
       <button type="button" onClick={() => reactToPost(reaction)} aria-pressed={active} aria-label={reaction === "like" ? "Like this article" : "Dislike this article"}
-        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition ${active ? (reaction === "like" ? "border-[#f7672c] bg-[#f7672c] text-white" : "border-slate-950 bg-slate-950 text-white") : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"}`}>
-        {icon} {reaction === "like" ? "Like" : "Dislike"} <span className={active ? "text-white/80" : "text-slate-400"}>{summary ? summary[reaction === "like" ? "likes" : "dislikes"] : "–"}</span>
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition ${active ? (reaction === "like" ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-300 border bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]") : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"}`}>
+        {icon} {reaction === "like" ? "Like" : "Dislike"} <span className={active ? "text-black/60" : "text-slate-400"}>{summary ? summary[reaction === "like" ? "likes" : "dislikes"] : "–"}</span>
       </button>
     );
   };
@@ -207,7 +208,7 @@ export default function BlogEngagement({ postPath, postTitle }: { postPath: stri
       <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
         <h2 id="comments-heading" className="flex items-center gap-3 text-2xl font-black text-slate-950 sm:text-3xl"><FaCommentDots className="text-[#f7672c]" aria-hidden /> Comments <span className="text-lg font-bold text-slate-400">{summary?.comments ?? ""}</span></h2>
         <label className="text-sm text-slate-600">Sort by{" "}
-          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="ml-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus:border-[#f7672c]">
+          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="ml-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus:border-[#FFD60A]">
             <option value="newest">Newest</option><option value="top">Top</option><option value="oldest">Oldest</option>
           </select>
         </label>
@@ -228,7 +229,7 @@ export default function BlogEngagement({ postPath, postTitle }: { postPath: stri
         )}
       </div>
 
-      {comments === null && <p className="py-8 text-center text-sm text-slate-500">Loading comments…</p>}
+      {comments === null && <div className="mt-6"><SkeletonRows rows={3} className="h-16" /></div>}
       {comments && comments.length === 0 && <p className="mt-6 rounded-2xl bg-slate-50 p-6 text-center text-sm text-slate-500">No comments yet. Be the first to share your thoughts.</p>}
       <ul className="mt-6 space-y-4">
         {comments?.map((thread) => {

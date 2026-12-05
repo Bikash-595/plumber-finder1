@@ -12,6 +12,7 @@ import { FreelancerHeaderProfile } from "../freelancer/header-profile/models/Fre
 import { FreelancerListing } from "../freelancer/listing/models/FreelancerListing.js";
 import { FreelancerProject } from "../freelancer/previous-projects/models/FreelancerProject.js";
 import { CustomerReview } from "../reviews/models/CustomerReview.js";
+import { PlatformBlog } from "../blogs/models/PlatformBlog.js";
 import { FreelancerSpecialOffer } from "../freelancer/special-offers/models/FreelancerSpecialOffer.js";
 import { FreelancerServiceOffering } from "../freelancer/services/models/FreelancerServiceOffering.js";
 
@@ -34,6 +35,7 @@ export const mediaSources = {
   "freelancer-project": { Model: FreelancerProject, fields: ["beforeImage", "afterImage"] },
   "freelancer-blog": { Model: FreelancerBlog, fields: ["coverImage"] },
   "freelancer-offer": { Model: FreelancerSpecialOffer, fields: ["image"] },
+  "platform-blog": { Model: PlatformBlog, fields: ["coverImage"] },
   // Only photos of published reviews are public.
   "review": { Model: CustomerReview, fields: ["photos"], filter: { status: "published" } },
 };

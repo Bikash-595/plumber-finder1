@@ -21,7 +21,7 @@ export default function JobNotes({ jobId, notes, onChange }: { jobId: string; no
       <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-500"><FaLock className="h-3 w-3" /> Private notes</h3>
       <form onSubmit={add} className="mt-2 flex gap-2">
         <input value={body} onChange={(e) => setBody(e.target.value)} maxLength={1000} placeholder="Add a note only your team sees" aria-label="New note" className="min-w-0 flex-1 rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#FFD60A] focus:ring-2 focus:ring-[#FFD60A]/30" />
-        <button type="submit" disabled={!body.trim()} className="rounded-xl bg-[#0b1f3b] px-3 text-sm font-bold text-white disabled:opacity-40">Add</button>
+        <button type="submit" disabled={!body.trim()} className="rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Add</button>
       </form>
       {error && <p role="alert" className="mt-1 text-xs text-red-600">{error}</p>}
       <ul className="mt-3 space-y-2">

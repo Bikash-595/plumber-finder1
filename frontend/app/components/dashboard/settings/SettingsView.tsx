@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FaBell, FaCog, FaExclamationTriangle, FaGlobe, FaLock } from "react-icons/fa";
+import { FaBell, FaCog, FaGlobe, FaLock } from "react-icons/fa";
+import AccountClosurePanel from "@/components/account-closure/AccountClosurePanel";
 import { userApi, type UserSettings } from "@/components/utils/userApi";
 import SignInPrompt from "../SignInPrompt";
 import { useUserData } from "../useUserData";
@@ -51,11 +52,7 @@ export default function SettingsView() {
           <SettingToggle label="Two-factor authentication" description="Coming soon — an extra layer of security" checked={false} disabled />
           <div className="px-5 py-4 sm:px-6"><Link href="/dashboard/security" className="text-sm font-semibold text-[#0b1f3b] hover:underline">Change password and sign-in methods →</Link></div>
         </Panel>
-        <section className="rounded-2xl border border-red-200 bg-red-50/60 p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 font-bold text-red-900"><FaExclamationTriangle className="h-4 w-4" /> Delete account</h2>
-          <p className="mt-1 text-sm text-red-700">To permanently delete your account and data, contact our support team.</p>
-          <Link href="/contact" className="mt-4 inline-block rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-700">Contact support</Link>
-        </section>
+        <AccountClosurePanel />
       </div>
     </div>
   );

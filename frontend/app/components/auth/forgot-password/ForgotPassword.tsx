@@ -76,7 +76,7 @@ export default function ForgotPassword() {
             <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-1.5 block w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-[#FFD60A] focus:ring-2 focus:ring-[#FFD60A]/30" />
           </div>
           {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
-          <button type="submit" disabled={busy} className="w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Sending…" : "Email me a code"}</button>
+          <button type="submit" disabled={busy} className="w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Sending…" : "Email me a code"}</button>
         </form>
       ) : (
         <form onSubmit={reset} noValidate className="mt-6 space-y-4">
@@ -85,7 +85,7 @@ export default function ForgotPassword() {
           <PasswordField id="new-password" label="New password" value={password} onChange={setPassword} autoComplete="new-password" showStrength />
           <PasswordField id="confirm-password" label="Confirm new password" value={confirm} onChange={setConfirm} autoComplete="new-password" />
           {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
-          <button type="submit" disabled={busy} className="w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : "Reset password and log in"}</button>
+          <button type="submit" disabled={busy} className="w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : "Reset password and log in"}</button>
           <button type="button" onClick={() => { setStep("email"); setCode(""); setInfo(""); }} className="w-full text-center text-sm font-semibold text-gray-500 hover:text-[#0b1f3b]">Use a different email or send a new code</button>
         </form>
       )}

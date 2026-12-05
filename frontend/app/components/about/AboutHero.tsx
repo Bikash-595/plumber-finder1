@@ -74,7 +74,7 @@ export default function AboutHero() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/find"
-              className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-black shadow-lg hover:scale-105 transition"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg hover:scale-105 transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Find a Plumber
             </Link>

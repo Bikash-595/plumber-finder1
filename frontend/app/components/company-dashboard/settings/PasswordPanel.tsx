@@ -51,7 +51,7 @@ export default function PasswordPanel({ hasPassword, changedAt, onChanged }: { h
         {form.next && <ul className="space-y-1 text-xs" aria-live="polite">{checks.map((rule) => <li key={rule.text} className={rule.ok ? "text-emerald-700" : "text-gray-500"}>{rule.ok ? "✓" : "○"} {rule.text}</li>)}</ul>}
         {input("confirm", "Confirm new password", "new-password")}
         {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-        <button type="submit" disabled={busy} className="rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : hasPassword ? "Update password" : "Set password"}</button>
+        <button type="submit" disabled={busy} className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : hasPassword ? "Update password" : "Set password"}</button>
         <p className="text-xs text-gray-500">Changing your password signs you out on every other device.</p>
       </form>
     </Panel>

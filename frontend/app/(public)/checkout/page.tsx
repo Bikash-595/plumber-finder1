@@ -9,6 +9,7 @@ import SignInPrompt from "@/components/dashboard/SignInPrompt";
 import { useUserData } from "@/components/dashboard/useUserData";
 import { formatMoney, userApi, type Cart, type Invoice } from "@/components/utils/userApi";
 import SavedAddressPicker from "@/components/dashboard/profile/SavedAddressPicker";
+import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 
 export default function CartPage() {
   const { signedIn, data: cart, setData: setCart, error, setError, loading } = useUserData(userApi.cart);
@@ -58,7 +59,7 @@ export default function CartPage() {
           <h1 className="mt-4 text-2xl font-bold text-gray-900">Order placed</h1>
           <p className="mt-2 text-gray-600">Invoice <span className="font-semibold text-gray-900">{placed.number}</span> for {formatMoney(placed.total)} was created and your booking requests were sent to the plumbers.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/dashboard/bookings" className="rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-semibold text-white">View bookings</Link>
+            <Link href="/dashboard/bookings" className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">View bookings</Link>
             <Link href="/dashboard/invoices" className="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800">View invoice</Link>
           </div>
         </div>
@@ -69,7 +70,7 @@ export default function CartPage() {
   if (loading || !cart) {
     return (
       <main className="min-h-screen bg-gray-50 py-12">
-        <div className="mx-auto max-w-7xl px-4 text-center text-gray-500">{error || "Loading cart..."}</div>
+        <div className="mx-auto max-w-7xl px-4">{error ? <p className="text-center text-gray-500">{error}</p> : <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"><SkeletonRows rows={3} className="h-28" /><SkeletonRows rows={1} className="h-72" /></div>}</div>
       </main>
     );
   }
@@ -88,7 +89,7 @@ export default function CartPage() {
             <p className="mt-3 text-gray-500">Your cart is empty.</p>
             <Link
               href="/find"
-              className="mt-4 inline-block rounded-full bg-[#FFD60A] px-6 py-2 text-sm font-semibold text-[#0b1f3b] transition hover:brightness-105"
+              className="mt-4 inline-block rounded-full border border-gray-300 bg-white px-6 py-2 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Browse Services
             </Link>
@@ -198,7 +199,7 @@ export default function CartPage() {
                     </select>
                   </div>
                   <textarea value={details.details} onChange={(e) => setDetails({ ...details, details: e.target.value })} rows={2} placeholder="Notes for the plumber" className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-[#FFD60A] focus:outline-none" />
-                  <button type="submit" disabled={busy} className="w-full rounded-full bg-[#FFD60A] py-3 font-semibold text-[#0b1f3b] shadow-md transition hover:brightness-105 disabled:opacity-60">
+                  <button type="submit" disabled={busy} className="w-full rounded-full border border-gray-300 bg-white py-3 font-semibold text-black shadow-md transition disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                     {busy ? "Placing order…" : `Place order · ${formatMoney(summary.total)}`}
                   </button>
                   <p className="text-center text-xs text-gray-500">No card is charged now — you will receive an invoice.</p>
@@ -214,7 +215,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setCheckoutOpen(true)}
-                    className="mt-6 w-full rounded-full bg-[#FFD60A] py-3 font-semibold text-[#0b1f3b] shadow-md transition hover:brightness-105"
+                    className="mt-6 w-full rounded-full border border-gray-300 bg-white py-3 font-semibold text-black shadow-md transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
                   >
                     Proceed to Checkout
                   </button>

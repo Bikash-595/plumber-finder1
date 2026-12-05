@@ -194,7 +194,7 @@ export default function BlogsPage() {
                 setVisibleCount(BLOGS_PER_PAGE);
               }}
               placeholder="Search guides, costs, repairs, water heaters..."
-              className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-[#f7672c] dark:border-slate-200 dark:bg-slate-50 dark:text-slate-950"
+              className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-[#FFD60A] dark:border-slate-200 dark:bg-slate-50 dark:text-slate-950"
             />
           </div>
 
@@ -207,7 +207,7 @@ export default function BlogsPage() {
               }}
               className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
                 selectedCategory === "all"
-                  ? "bg-slate-950 text-white dark:bg-slate-950 dark:text-white"
+                  ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-50 dark:text-slate-700 dark:hover:bg-white/10"
               }`}
             >
@@ -224,7 +224,7 @@ export default function BlogsPage() {
                 title={category.description}
                 className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${
                   selectedCategory === category.key
-                    ? "bg-[#f7672c] text-white"
+                    ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-50 dark:text-slate-700 dark:hover:bg-white/10"
                 }`}
               >
@@ -268,7 +268,7 @@ export default function BlogsPage() {
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + BLOGS_PER_PAGE)}
-              className="rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-[#f7672c] dark:bg-slate-950 dark:text-white"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Load More
             </button>
@@ -301,9 +301,9 @@ export default function BlogsPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Email address"
-              className="h-12 min-w-0 flex-1 rounded-full border border-slate-200 bg-white px-5 text-sm text-slate-900 outline-none transition focus:border-[#f7672c] dark:border-slate-200 dark:bg-slate-50 dark:text-slate-950"
+              className="h-12 min-w-0 flex-1 rounded-full border border-slate-200 bg-white px-5 text-sm text-slate-900 outline-none transition focus:border-[#FFD60A] dark:border-slate-200 dark:bg-slate-50 dark:text-slate-950"
             />
-            <button type="submit" className="h-12 rounded-full bg-[#f7672c] px-6 text-sm font-bold text-white transition hover:bg-[#de5520]">
+            <button type="submit" className="h-12 rounded-full border border-gray-300 bg-white px-6 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
               Subscribe
             </button>
           </form>

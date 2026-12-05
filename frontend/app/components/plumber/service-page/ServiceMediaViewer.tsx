@@ -49,7 +49,7 @@ export default function ServiceMediaViewer({ items, name, start, onClose }: { it
       ) : (
         <ul className="grid flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto p-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item, i) => (
-            <li key={i}><button type="button" onClick={() => setIndex(i)} aria-label={`Open ${item.kind === "image" ? "photo" : "video"} ${i + 1}`} className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-900"><MediaThumb item={item} sizes="(max-width: 640px) 50vw, 25vw" /></button></li>
+            <li key={i}><button type="button" onClick={() => setIndex(i)} aria-label={`Open ${item.kind === "image" ? "photo" : "video"} ${i + 1}`} className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-gray-300 bg-white hover:border-[#FFD60A] hover:bg-[#FFD60A]"><MediaThumb item={item} sizes="(max-width: 640px) 50vw, 25vw" /></button></li>
           ))}
         </ul>
       )}

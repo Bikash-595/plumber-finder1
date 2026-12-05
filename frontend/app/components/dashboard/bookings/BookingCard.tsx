@@ -55,7 +55,7 @@ export default function BookingCard({ booking, busy, onCancel, onConfirm, onDisp
           <p className="text-sm font-semibold text-violet-900">{booking.providerName} says the job is done. Is everything finished?</p>
           <p className="mt-0.5 text-xs text-violet-800">Confirming lets you write a Verified Booking review. If you don&apos;t answer, it&apos;s confirmed automatically after 7 days.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={() => onConfirm(booking)} className="rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">Yes, the job is complete</button>
+            <button type="button" disabled={busy} onClick={() => onConfirm(booking)} className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">Yes, the job is complete</button>
             <button type="button" disabled={busy} onClick={() => onDispute(booking)} className="rounded-full border border-violet-300 bg-white px-4 py-2 text-sm font-semibold text-violet-900 hover:bg-violet-100 disabled:opacity-60">Report a problem</button>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function BookingCard({ booking, busy, onCancel, onConfirm, onDisp
           {open ? "Hide details" : "View details"} <FaChevronDown className={`h-3 w-3 transition ${open ? "rotate-180" : ""}`} />
         </button>
         {booking.status !== "declined" && <MessageButton base="/users" bookingId={booking._id} label="Message plumber" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[#0b1f3b] hover:bg-gray-100" />}
-        {booking.status === "completed" && <Link href={`${providerHref(booking)}?review=${booking._id}#reviews`} className="rounded-full bg-[#FFD60A] px-3 py-1.5 text-sm font-bold text-[#0b1f3b] hover:brightness-95">Write a verified review</Link>}
+        {booking.status === "completed" && <Link href={`${providerHref(booking)}?review=${booking._id}#reviews`} className="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Write a verified review</Link>}
         {(booking.status === "completed" || booking.status === "cancelled" || booking.status === "declined") && (
           <Link href={`/book-plumber?plumber=${encodeURIComponent(booking.providerId)}`} className="rounded-full px-3 py-1.5 text-sm font-semibold text-[#0b1f3b] hover:bg-[#FFD60A]/20">{booking.status === "declined" ? "Try again" : "Book again"}</Link>
         )}

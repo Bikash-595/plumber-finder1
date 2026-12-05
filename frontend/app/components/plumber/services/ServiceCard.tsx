@@ -39,9 +39,9 @@ export default function ServiceCard({ service, href, bookOnPage = true, simple =
             <div className="flex h-6 items-center border-t border-gray-100 pt-3"><PriceTag price={service.price} /></div>
             <div className={`mt-2.5 grid gap-1.5 ${href ? "grid-cols-2" : "grid-cols-1"}`}>
               {!bookOnPage && href
-                ? <Link href={`${href}#booking`} aria-label={`Book ${service.name}`} className={`${button} bg-[#FFD60A] text-[#0b1f3b] hover:bg-[#f5c400]`}><FaCalendarCheck className="h-3 w-3" aria-hidden /> Book</Link>
-                : <button type="button" onClick={() => bookService(service.name)} aria-label={`Book ${service.name}`} className={`${button} bg-[#FFD60A] text-[#0b1f3b] hover:bg-[#f5c400]`}><FaCalendarCheck className="h-3 w-3" aria-hidden /> Book</button>}
-              {href && <Link href={href} aria-label={`${service.name} — details, photos and videos`} className={`${button} bg-[#0b1f3b] text-white hover:bg-[#17345a]`}>Details <FaArrowRight className="h-2.5 w-2.5" aria-hidden /></Link>}
+                ? <Link href={`${href}#booking`} aria-label={`Book ${service.name}`} className={`${button} border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]`}><FaCalendarCheck className="h-3 w-3" aria-hidden /> Book</Link>
+                : <button type="button" onClick={() => bookService(service.name)} aria-label={`Book ${service.name}`} className={`${button} border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]`}><FaCalendarCheck className="h-3 w-3" aria-hidden /> Book</button>}
+              {href && <Link href={href} aria-label={`${service.name} — details, photos and videos`} className={`${button} border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]`}>Details <FaArrowRight className="h-2.5 w-2.5" aria-hidden /></Link>}
             </div>
           </div>
         )}

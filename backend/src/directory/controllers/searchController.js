@@ -5,10 +5,16 @@ import { parseSearch } from "../services/intentParser.js";
 import { searchProviders, searchShape } from "../services/providerSearch.js";
 import { rankingConfig } from "../services/rankingConfig.js";
 import { rankProviders } from "../services/rankingEngine.js";
-import { searchSuggestions } from "../services/suggestions.js";
+import { cachedSuggestions } from "../services/suggestions.js";
 
 const MAX_QUERY = 200;
 const queryOf = (req) => (typeof req.query.q === "string" ? req.query.q.slice(0, MAX_QUERY) : "");
+/** ?near=lat,lng — the searcher's location (rounded to ~1 km: enough for distances, and it keeps caches shared). */
+function nearOf(req) {
+  const [lat, lng] = String(req.query.near ?? "").split(",").map(Number);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100 };
+}
 
 /**
  * GET /api/search?q=…&log=1 — what a search means and the page it should open ({ intent, url, location, … }),
@@ -38,11 +44,14 @@ export async function search(req, res, next) {
   } catch (error) { next(error); }
 }
 
-/** GET /api/search/suggestions?q=… — up to 8 suggestions [{ kind, label, url, hint? }]. */
+/**
+ * GET /api/search/suggestions?q=…&near=lat,lng — search-as-you-type: word-by-word completions ("query"), matching
+ * profiles with rating, reviews and distance ("provider"), and ranking/service pages.
+ */
 export async function suggestions(req, res, next) {
   try {
     res.set("Cache-Control", "public, max-age=60");
-    res.json({ data: await searchSuggestions(queryOf(req)) });
+    res.json({ data: await cachedSuggestions(queryOf(req), nearOf(req)) });
   } catch (error) { next(error); }
 }
 
@@ -64,6 +73,7 @@ export async function providers(req, res, next) {
       verified: flag(req.query.verified), emergency: flag(req.query.emergency),
       minRating: Number.isFinite(minRating) && minRating > 0 ? Math.min(5, minRating) : undefined,
       limit: Number.isInteger(limit) && limit > 0 ? limit : undefined,
+      near: nearOf(req),
     }) });
   } catch (error) { next(error); }
 }

@@ -38,7 +38,7 @@ export default function AccountPanel({ account, onSaved }: { account: CompanySet
           <input type="tel" maxLength={40} autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={field} />
         </label>
         {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-        <button type="submit" disabled={busy || phone.trim() === account.phone} className="rounded-full bg-[#FFD60A] px-5 py-2 text-sm font-bold text-[#0b1f3b] disabled:opacity-50">{busy ? "Saving…" : "Save"}</button>
+        <button type="submit" disabled={busy || phone.trim() === account.phone} className="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Saving…" : "Save"}</button>
       </form>
     </Panel>
   );

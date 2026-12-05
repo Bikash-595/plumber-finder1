@@ -22,8 +22,8 @@ export default function PlanCards({ plans, interval, onInterval, subscription, m
         </div>
         <div className="flex rounded-full border border-gray-200 bg-white p-1 text-sm font-semibold" role="radiogroup" aria-label="Billing period">
           {(["month", "year"] as Interval[]).map((value) => (
-            <button key={value} type="button" role="radio" aria-checked={interval === value} onClick={() => onInterval(value)} className={`rounded-full px-4 py-1.5 ${interval === value ? "bg-[#0b1f3b] text-white" : "text-gray-600"}`}>
-              {value === "month" ? "Monthly" : <>Yearly <span className={interval === value ? "text-[#FFD60A]" : "text-emerald-600"}>· 2 months free</span></>}
+            <button key={value} type="button" role="radio" aria-checked={interval === value} onClick={() => onInterval(value)} className={`rounded-full px-4 py-1.5 ${interval === value ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "text-gray-600"}`}>
+              {value === "month" ? "Monthly" : <>Yearly <span className={interval === value ? "text-black" : "text-emerald-600"}>· 2 months free</span></>}
             </button>
           ))}
         </div>
@@ -60,7 +60,7 @@ export default function PlanCards({ plans, interval, onInterval, subscription, m
                   <p className="rounded-full bg-emerald-50 py-2.5 text-center text-sm font-bold text-emerald-700">Your current plan</p>
                 ) : (
                   <button type="button" disabled={busy || pending || Boolean(current)} onClick={() => onChoose(plan.id)}
-                    className={`w-full rounded-full py-2.5 text-sm font-extrabold disabled:opacity-50 ${elite ? "bg-[#FFD60A] text-[#0b1f3b] hover:bg-[#f5c400]" : "bg-[#0b1f3b] text-white hover:bg-[#17345a]"}`}>
+                    className={`w-full rounded-full py-2.5 text-sm font-extrabold disabled:opacity-50 ${elite ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black hover:bg-[#FFD60A]" : "border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"}`}>
                     {pending ? "Request sent" : current ? "Change in Manage billing" : mode === "stripe" ? `Upgrade to ${plan.name}` : `Request ${plan.name}`}
                   </button>
                 )}

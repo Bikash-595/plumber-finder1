@@ -20,7 +20,7 @@ export default function CompanyList() {
               key={filter}
               className={`min-h-10 rounded-lg px-3 py-2 text-sm font-bold transition ${
                 filter === "All"
-                  ? "bg-[#0b1f3b] text-white"
+                  ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black"
                   : "border border-gray-200 text-gray-600 hover:border-[#FFD60A] hover:text-[#0b1f3b]"
               }`}
             >
@@ -80,7 +80,7 @@ export default function CompanyList() {
 
             <Link
               href={`/plumber/${company.id}`}
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#FFD60A] px-4 py-2 text-sm font-bold text-[#0b1f3b] transition hover:bg-[#0b1f3b] hover:text-white"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] hover:text-black"
             >
               View Profile
               <FaArrowRight className="h-3.5 w-3.5" />

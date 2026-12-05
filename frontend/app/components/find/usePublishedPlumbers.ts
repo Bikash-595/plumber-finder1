@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { plumbers as demoPlumbers } from "@/data/plumbers";
 import { fetchPublishedPlumbers } from "./companyListing";
+import { useDirectorySeed } from "./DirectorySeed";
 import type { Plumber } from "./types";
 
 // One copy of the directory for the whole browser tab: every page and component that lists plumbers shares it,
@@ -22,14 +23,18 @@ function loadDirectory(): Promise<Plumber[]> {
 
 /** Live companies and freelancers published through their dashboards, shaped like the demo plumbers. null while loading. */
 function useLivePlumbers() {
-  // A copy from earlier in this visit shows at once (no loading state); a stale one is refreshed behind it.
-  const [plumbers, setPlumbers] = useState<Plumber[] | null>(() => directory.list);
+  // The copy the server rendered the page with (DirectorySeed), or one from earlier in this visit, shows at once
+  // (no loading state); a stale one is refreshed behind it.
+  const seed = useDirectorySeed();
+  const [plumbers, setPlumbers] = useState<Plumber[] | null>(() => directory.list ?? seed);
   useEffect(() => {
+    // The server's copy is fresh: keep it for the other pages of this visit instead of downloading it again.
+    if (seed && !directory.list) directory = { at: Date.now(), list: seed, pending: null };
     if (directory.list && Date.now() - directory.at < FRESH_MS) return;
     let cancelled = false;
     loadDirectory().then((list) => { if (!cancelled) setPlumbers(list); });
     return () => { cancelled = true; };
-  }, []);
+  }, [seed]);
   return plumbers;
 }
 

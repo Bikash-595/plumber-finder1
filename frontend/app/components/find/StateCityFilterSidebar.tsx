@@ -357,7 +357,7 @@ export default function StateCityFilterSidebar({
                     href={stateHref}
                     className={`flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                       isSelected
-                        ? "bg-yellow-400 text-gray-950"
+                        ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-gray-950"
                         : "text-black hover:bg-yellow-100 hover:text-gray-950 active:scale-[0.98]"
                     }`}
                   >
@@ -413,7 +413,7 @@ export default function StateCityFilterSidebar({
                           className={`rounded-md px-3 py-2 text-sm transition-colors ${
                             selectedState === stateAbbr &&
                             selectedCity === city
-                              ? "bg-yellow-400 text-gray-950 font-semibold"
+                              ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-gray-950 font-semibold"
                               : "text-black hover:bg-yellow-100 hover:text-gray-950 active:scale-[0.98]"
                           }`}
                         >

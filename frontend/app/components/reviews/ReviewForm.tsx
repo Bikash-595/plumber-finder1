@@ -73,7 +73,7 @@ export default function ReviewForm({ provider, categories, booking, existing, on
       <MultiImageUpload label="Photos (optional)" value={photos} onChange={setPhotos} max={4} hint="Show the finished work — up to 4 photos." />
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={busy} className="rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : existing ? "Save changes" : "Post review"}</button>
+        <button type="submit" disabled={busy} className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : existing ? "Save changes" : "Post review"}</button>
         <button type="button" onClick={onCancel} className="rounded-full px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100">Cancel</button>
       </div>
       <p className="text-xs text-gray-500">Reviews must be about your own experience. Links, advertising and copied text are held for a quick check.</p>

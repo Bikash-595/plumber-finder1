@@ -57,7 +57,7 @@ export default function BookingQuotes({ bookingId, onAccepted }: { bookingId: st
                 {quote.validUntil && quote.status === "sent" && <p className="mt-2 text-xs text-gray-500">Valid until {new Date(quote.validUntil).toLocaleDateString(undefined, { month: "long", day: "numeric", timeZone: "UTC" })}</p>}
                 {quote.status === "sent" && (
                   <div className="mt-3 flex gap-2">
-                    <button type="button" disabled={busy} onClick={() => answer(quote, true)} className="rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">Accept quote</button>
+                    <button type="button" disabled={busy} onClick={() => answer(quote, true)} className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Accept quote</button>
                     <button type="button" disabled={busy} onClick={() => answer(quote, false)} className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 disabled:opacity-60">Decline</button>
                   </div>
                 )}

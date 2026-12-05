@@ -115,7 +115,7 @@ export default function BookingCoupon({ plumber, service, onApplied }: { plumber
             <input id="booking-coupon" value={input} onChange={(e) => { setInput(e.target.value.toUpperCase().replace(/\s+/g, "")); setError(""); }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apply(input); } }} maxLength={40} placeholder="e.g. SAVE15" autoComplete="off"
               className="w-full rounded-full border border-gray-300 bg-white py-2 pl-10 pr-3 font-mono uppercase text-gray-900 placeholder:font-sans placeholder:normal-case placeholder-gray-400 focus:border-[#FFD60A] focus:ring-1 focus:ring-[#FFD60A]" />
           </div>
-          <button type="button" onClick={() => apply(input)} disabled={!input.trim() || busy} className="shrink-0 rounded-full bg-[#0b1f3b] px-4 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-40">{busy ? "…" : "Apply"}</button>
+          <button type="button" onClick={() => apply(input)} disabled={!input.trim() || busy} className="shrink-0 rounded-full border border-gray-300 bg-white px-4 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-40">{busy ? "…" : "Apply"}</button>
         </div>
       )}
       {error && <p role="alert" className="text-xs font-medium text-red-600">{error}</p>}

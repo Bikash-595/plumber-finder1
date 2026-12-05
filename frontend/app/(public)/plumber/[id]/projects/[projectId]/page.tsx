@@ -249,7 +249,7 @@ export default async function ProjectDetailPage({
 
             <Link
               href={plumberHref(plumber)}
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-[#f7672c] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#de5520]"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               View company profile
             </Link>

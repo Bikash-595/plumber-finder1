@@ -18,7 +18,7 @@ export default function QuoteDetail({ quote, onClose, onEdit, onChanged }: { quo
   return (
     <Drawer open={Boolean(quote)} onClose={onClose} title={quote ? `${quote.title || "Quote"} · ${quote.number}` : "Quote"} subtitle={quote ? `${quote.customerName ?? "Customer"} · booking ${quote.bookingReference}` : undefined}
       footer={quote && (quote.status === "draft" ? (
-        <div className="flex gap-2"><button type="button" onClick={() => onEdit(quote)} className="rounded-full bg-[#0b1f3b] px-5 py-2 text-sm font-bold text-white">Edit & send</button><button type="button" disabled={busy} onClick={() => { if (window.confirm("Delete this draft?")) run(() => growthApi.deleteQuote(quote._id)); }} className="ml-auto rounded-full px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">Delete draft</button></div>
+        <div className="flex gap-2"><button type="button" onClick={() => onEdit(quote)} className="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Edit & send</button><button type="button" disabled={busy} onClick={() => { if (window.confirm("Delete this draft?")) run(() => growthApi.deleteQuote(quote._id)); }} className="ml-auto rounded-full px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">Delete draft</button></div>
       ) : quote.status === "sent" ? (
         <button type="button" disabled={busy} onClick={() => { if (window.confirm("Withdraw this quote? The customer will be told.")) run(() => growthApi.withdrawQuote(quote._id)); }} className="rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">Withdraw quote</button>
       ) : null)}>

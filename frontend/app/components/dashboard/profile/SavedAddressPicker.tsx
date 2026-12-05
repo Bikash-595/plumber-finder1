@@ -18,7 +18,7 @@ export default function SavedAddressPicker({ onAddress, onPhone, currentAddress,
   if (!list.length && !phone) {
     return addresses.data ? <p className="mt-1.5 text-xs text-gray-500"><Link href="/dashboard/profile" className="font-semibold text-[#0b1f3b] underline">Save your address</Link> to fill this in next time.</p> : null;
   }
-  const chip = (active: boolean) => `inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${active ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:border-[#0b1f3b]"}`;
+  const chip = (active: boolean) => `inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${active ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:border-[#0b1f3b]"}`;
   return (
     <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Use saved details">
       {list.map((address) => {

@@ -11,6 +11,7 @@ import PlumberCardList from "@/components/find/PlumberCardList";
 import Pagination from "@/components/find/Pagination";
 import { offersService, serviceDefinitions, type ServiceDefinition } from "./serviceData";
 import ServiceFilterSidebar from "@/components/services/service-companies/ServiceFilterSidebar";
+import PlumberCardSkeleton from "@/components/loading/PlumberCardSkeleton";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -46,10 +47,12 @@ export default function ServiceCompanies({ service }: { service: ServiceDefiniti
 
         <div className="min-w-0 flex-1">
           <ResultsHeader totalResults={companies.length} viewMode={viewMode} onViewModeChange={setViewMode} />
-          {paginated.length === 0 ? (
+          {loading && paginated.length === 0 ? (
+            <PlumberCardSkeleton count={6} />
+          ) : paginated.length === 0 ? (
             <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center sm:p-12">
-              <p className="text-gray-500">{loading ? "Loading companies…" : `No companies are listed for ${service.name.toLowerCase()} yet.`}</p>
-              <Link href="/find" className="mt-4 inline-flex rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b]">
+              <p className="text-gray-500">{`No companies are listed for ${service.name.toLowerCase()} yet.`}</p>
+              <Link href="/find" className="mt-4 inline-flex rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                 Browse all plumbers
               </Link>
             </div>

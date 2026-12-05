@@ -46,7 +46,7 @@ export default function SpecialOfferCard({ plumber }: { plumber: Plumber }) {
         )}
 
         <div className="mt-5 flex gap-3">
-          <Link href={`/book-plumber?plumber=${plumber.id}&offer=${plumber.promoCode ?? ""}`} className="flex-1 rounded-full bg-[#FFD60A] px-4 py-2.5 text-center text-sm font-bold text-slate-900 transition hover:brightness-105">
+          <Link href={`/book-plumber?plumber=${plumber.id}&offer=${plumber.promoCode ?? ""}`} className="flex-1 rounded-full border border-gray-300 bg-white px-4 py-2.5 text-center text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
             Claim & book
           </Link>
           <Link href={plumberHref(plumber)} className="rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">

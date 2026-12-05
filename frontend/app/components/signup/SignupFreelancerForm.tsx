@@ -224,7 +224,7 @@ export default function SignupFreelancerForm({ onBack, onComplete, onVerificatio
           )}
           <button
             type="submit"
-            className="rounded-full bg-[#FFD60A] px-6 py-2.5 text-sm font-semibold text-[#0b1f3b] transition hover:brightness-105"
+            className="rounded-full border border-gray-300 bg-white px-6 py-2.5 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             Create Freelancer Account
           </button>

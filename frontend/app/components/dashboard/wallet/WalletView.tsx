@@ -36,7 +36,7 @@ export default function WalletView() {
   return (
     <div className="space-y-6">
       <PageHeader icon={FaWallet} title="Wallet & Payments" description="Your balance, saved cards and payment history."
-        actions={!adding && <button type="button" onClick={() => setAdding(true)} className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] hover:brightness-95"><FaPlus className="h-3 w-3" /> Add card</button>} />
+        actions={!adding && <button type="button" onClick={() => setAdding(true)} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add card</button>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Amount due" icon={FaClock} tone="warning" href="/dashboard/invoices" loading={summary.loading} value={formatMoney(summary.data?.amountDue ?? 0)} hint={`${summary.data?.counts.pendingInvoices ?? 0} unpaid invoice(s)`} />

@@ -71,7 +71,7 @@ export default function CompanySectionPage({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/company-dashboard/leads"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FFD60A] px-4 py-2.5 text-sm font-bold text-[#0b1f3b] transition hover:bg-white"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black transition hover:bg-white hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Review Leads
               <FaArrowRight className="h-3.5 w-3.5" />

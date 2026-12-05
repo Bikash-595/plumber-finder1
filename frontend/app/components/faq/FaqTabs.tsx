@@ -13,7 +13,7 @@ export default function FaqTabs({ activeTab, onTabChange, tabs }: FaqTabsProps) 
           onClick={() => onTabChange(tab.id)}
           className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
             activeTab === tab.id
-              ? "bg-[#FFD60A] text-white shadow-md"
+              ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black shadow-md"
               : "bg-gray-100 text-gray-700 hover:bg-gray-200"
           }`}
         >

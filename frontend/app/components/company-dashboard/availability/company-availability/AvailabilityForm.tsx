@@ -52,7 +52,7 @@ export default function AvailabilityForm({ initial, onSaved }: { initial: Availa
       </Panel>
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       <div className="sticky bottom-0 flex items-center gap-3 rounded-2xl border border-gray-200 bg-white/95 p-3 shadow-lg backdrop-blur">
-        <button type="button" onClick={save} disabled={busy || !dirty} className="rounded-full bg-[#FFD60A] px-6 py-2.5 text-sm font-bold text-[#0b1f3b] disabled:opacity-50">{busy ? "Saving…" : "Save availability"}</button>
+        <button type="button" onClick={save} disabled={busy || !dirty} className="rounded-full border border-gray-300 bg-white px-6 py-2.5 text-sm font-bold text-black disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Saving…" : "Save availability"}</button>
         {dirty ? <button type="button" onClick={() => setForm(initial)} className="text-sm font-semibold text-gray-500">Discard changes</button> : <span className="text-xs text-gray-400">All changes saved</span>}
       </div>
     </div>

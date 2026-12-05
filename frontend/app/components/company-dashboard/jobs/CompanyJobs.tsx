@@ -36,8 +36,8 @@ export default function CompanyJobs() {
     <div className="space-y-6">
       <PageHeader icon={FaBriefcase} title="Jobs" description="Work you've accepted, from scheduled to completed. Open a job to start it, mark it done, message the customer or add private notes."
         actions={<div className="flex rounded-full border border-gray-200 bg-white p-1 text-sm font-semibold">
-          <button type="button" aria-pressed={view === "board"} onClick={() => setView("board")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${view === "board" ? "bg-[#0b1f3b] text-white" : "text-gray-600"}`}><FaColumns className="h-3 w-3" />Board</button>
-          <button type="button" aria-pressed={view === "cancelled"} onClick={() => setView("cancelled")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${view === "cancelled" ? "bg-[#0b1f3b] text-white" : "text-gray-600"}`}><FaList className="h-3 w-3" />Cancelled{data?.counts ? ` (${data.counts.cancelled})` : ""}</button>
+          <button type="button" aria-pressed={view === "board"} onClick={() => setView("board")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${view === "board" ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "text-gray-600"}`}><FaColumns className="h-3 w-3" />Board</button>
+          <button type="button" aria-pressed={view === "cancelled"} onClick={() => setView("cancelled")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${view === "cancelled" ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "text-gray-600"}`}><FaList className="h-3 w-3" />Cancelled{data?.counts ? ` (${data.counts.cancelled})` : ""}</button>
         </div>} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SearchBox label="Search jobs" placeholder="Customer, service, address or BK- code" value={q} onChange={onSearch} />

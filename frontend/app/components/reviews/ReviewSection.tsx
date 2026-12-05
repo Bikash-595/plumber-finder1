@@ -92,9 +92,9 @@ export default function ReviewSection({ plumber }: { plumber: Plumber }) {
   const loginHref = `/login?next=${encodeURIComponent(`/plumber/${plumber.id}#reviews`)}`;
 
   const writeButton = !viewer ? null : viewer.canReview ? (
-    <button type="button" onClick={() => { setModal({}); setNotice(""); }} className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] shadow-sm hover:brightness-95"><FaStar className="h-3.5 w-3.5" aria-hidden /> Write a Review</button>
+    <button type="button" onClick={() => { setModal({}); setNotice(""); }} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black shadow-sm hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaStar className="h-3.5 w-3.5" aria-hidden /> Write a Review</button>
   ) : viewer.signedIn ? <p className="text-xs text-gray-500">Only customer accounts can write reviews.</p>
-    : <Link href={loginHref} className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] shadow-sm hover:brightness-95"><FaStar className="h-3.5 w-3.5" aria-hidden /> Write a Review</Link>;
+    : <Link href={loginHref} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black shadow-sm hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaStar className="h-3.5 w-3.5" aria-hidden /> Write a Review</Link>;
 
   return (
     <section id="reviews" className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="reviews-heading">

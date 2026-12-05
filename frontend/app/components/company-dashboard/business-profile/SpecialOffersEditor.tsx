@@ -229,7 +229,7 @@ export default function SpecialOffersEditor({ apiEndpoint, servicesEndpoint }: P
 
         <NoticeMessage notice={notice} />
         <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5">
-          <button type="submit" disabled={saving} className="rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{saving ? "Saving…" : editingId ? "Update offer" : "Save offer"}</button>
+          <button type="submit" disabled={saving} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{saving ? "Saving…" : editingId ? "Update offer" : "Save offer"}</button>
           {editingId && <button type="button" onClick={startNew} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Cancel</button>}
         </div>
       </form>

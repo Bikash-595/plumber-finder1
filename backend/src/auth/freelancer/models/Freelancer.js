@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
+import { deactivationFields } from "../../account/config/accountClosure.js";
 
 const freelancerSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 120 },
@@ -16,6 +17,7 @@ const freelancerSchema = new mongoose.Schema({
   accountType: { type: String, default: "freelancer", immutable: true },
   // Bumped by "Sign out everywhere" and password changes, which ends every older session (see sessions.js).
   tokenVersion: { type: Number, default: 0 },
+  ...deactivationFields,
   passwordChangedAt: { type: Date },
 }, { timestamps: true });
 

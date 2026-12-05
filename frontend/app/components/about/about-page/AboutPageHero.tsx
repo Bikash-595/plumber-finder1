@@ -19,7 +19,7 @@ export default function AboutPageHero() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/find"
-            className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold !text-black shadow-lg transition hover:brightness-105"
+            className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold !text-black shadow-lg transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             Find a Plumber
           </Link>

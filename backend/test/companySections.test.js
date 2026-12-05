@@ -622,7 +622,7 @@ describe("service areas with services, card details, and the public blog feed", 
 
   test("GET /api/blogs lists published posts from published companies and freelancers", async () => {
     const { token } = await newCompany();
-    await api("POST", "/api/companies/blogs", { token, body: { title: "Feed Post", excerpt: "Short", content: "word ".repeat(450), status: "published" } });
+    await api("POST", "/api/companies/blogs", { token, body: { title: "Feed Post", excerpt: "Short", content: "word ".repeat(450), coverImage: tinyPng, status: "published" } });
     await api("POST", "/api/companies/blogs", { token, body: { title: "Hidden Draft", excerpt: "E", content: "C" } });
     const { body: fl } = await api("POST", "/api/auth/freelancers/signup", { body: { name: "Feed Fran", email: `feedfran${++seq}@example.com`, password: "password123" } });
     await api("PUT", "/api/freelancers/header-profile", { token: fl.token, body: { displayName: "Feed Fran" } });
@@ -633,6 +633,10 @@ describe("service areas with services, card details, and the public blog feed", 
     assert.ok(post);
     assert.equal(post.content, undefined, "article text is not sent");
     assert.equal(post.readTime, 2);
+    // The uploaded cover is a short link, not the picture itself, and the link serves the picture.
+    assert.match(post.coverImage, /^\/media\/company-blog\/[a-f0-9]{24}\/coverImage\//);
+    const cover = await api("GET", `/api${post.coverImage}`);
+    assert.equal(cover.status, 200);
     assert.equal(post.provider.type, "company");
     assert.ok(post.provider.slug);
     assert.ok(!feed.some((item) => item.title === "Hidden Draft"));

@@ -17,6 +17,7 @@ import ServiceSeoContent from "@/components/find/ServiceSeoContent";
 import SearchSummary from "@/components/find/SearchSummary";
 import { useProfileSearch } from "@/components/find/useProfileSearch";
 import type { ResultsSort } from "@/components/find/ResultsHeader";
+import PlumberCardSkeleton from "@/components/loading/PlumberCardSkeleton";
 
 export default function FindPlumberPage() {
   const searchParams = useSearchParams();
@@ -41,7 +42,11 @@ export default function FindPlumberPage() {
   const [selectedCertifications, setSelectedCertifications] = useState<string[]>([]);
   const [selectedAvailability, setSelectedAvailability] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [sort, setSort] = useState<ResultsSort>("relevance");
+  // "… near me" and "best …" suggestions open the results closest first / best rated first (?sort=).
+  const [sort, setSort] = useState<ResultsSort>(() => {
+    const requested = searchParams.get("sort");
+    return requested === "nearest" || requested === "rating" || requested === "reviews" ? requested : "relevance";
+  });
   const itemsPerPage = 6;
 
   const activeServices = useMemo(
@@ -108,7 +113,7 @@ export default function FindPlumberPage() {
 
   // The site search ranks live profiles for the typed words (typos and prefixes allowed, best match first); the
   // demo directory, or a backend that can't be reached, falls back to matching the words on the page.
-  const { search: profileSearch, loading: searching } = useProfileSearch(searchFilters.query);
+  const { search: profileSearch, loading: searching } = useProfileSearch(searchFilters.query, userLocation);
   const rankById = useMemo(
     () => (profileSearch && !isDemo ? new Map(profileSearch.results.map((hit, index) => [hit.id, index])) : null),
     [profileSearch, isDemo]
@@ -311,7 +316,7 @@ export default function FindPlumberPage() {
             )}
             <ResultsHeader totalResults={filteredPlumbers.length} viewMode={viewMode} onViewModeChange={setViewMode} sort={sort} onSortChange={(next) => { setSort(next); setCurrentPage(1); }} />
             {waiting && paginatedPlumbers.length === 0 ? (
-              <div className="rounded-2xl border border-gray-200 bg-gray-50 p-12 text-center text-gray-600">{loading ? "Loading plumbers…" : "Searching…"}</div>
+              <PlumberCardSkeleton count={6} />
             ) : paginatedPlumbers.length === 0 ? (
               relatedPlumbers.length ? null : <div className="rounded-2xl border border-gray-200 bg-gray-50 p-12 text-center">No plumbers match your criteria.</div>
             ) : viewMode === "grid" ? (

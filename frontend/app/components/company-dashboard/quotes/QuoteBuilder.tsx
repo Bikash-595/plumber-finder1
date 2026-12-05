@@ -45,7 +45,7 @@ export default function QuoteBuilder({ open, draft, bookingId, onClose, onSaved 
   return (
     <Drawer open={open} onClose={onClose} title={draft ? `Edit ${draft.number}` : "New quote"} subtitle="The customer can accept it from their dashboard; the total becomes the booking price."
       footer={<div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={busy} onClick={() => save(true)} className="rounded-full bg-[#0b1f3b] px-5 py-2 text-sm font-bold text-white disabled:opacity-60">{busy ? "Saving…" : "Send to customer"}</button>
+        <button type="button" disabled={busy} onClick={() => save(true)} className="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Saving…" : "Send to customer"}</button>
         <button type="button" disabled={busy} onClick={() => save(false)} className="rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 disabled:opacity-60">Save draft</button>
         <span className="ml-auto text-lg font-bold tabular-nums text-gray-900">{formatMoney(totals.total)}</span>
       </div>}>

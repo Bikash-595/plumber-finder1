@@ -135,14 +135,35 @@ function correction(index, typed) {
   return best ? index.spelled.get(best.word) ?? best.word : null;
 }
 
-const publicResult = (index, doc, score, matched) => {
+/** Miles between two { lat, lng } points (great-circle). */
+export function milesBetween(a, b) {
+  const rad = (deg) => (deg * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** How far a profile is from the searcher (`near` = { lat, lng }), in miles to one decimal; null when unknown. */
+const distanceOf = (entry, near) => {
+  const point = entry.coordinates;
+  if (!near || !point || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) return null;
+  return Math.round(milesBetween(near, point) * 10) / 10;
+};
+// With the searcher's location, nearby profiles rank a little higher among equally good matches: up to +0.3 for one
+// next door, fading to nothing at NEARBY_MILES and beyond.
+const NEARBY_MILES = 50;
+const nearbyBoost = (miles) => (miles === null ? 0 : 0.3 * (1 - Math.min(miles, NEARBY_MILES) / NEARBY_MILES));
+
+const publicResult = (index, doc, score, matched, near) => {
   const entry = index.docs[doc];
   const { average, count } = combinedRating(entry);
+  const distanceMiles = distanceOf(entry, near);
   return {
+    ...(near ? { distanceMiles } : {}),
     id: entry.listingId, providerType: entry.providerType, name: entry.name, url: entry.url, logo: entry.logo,
     city: entry.city, stateCode: entry.stateCode, rating: Math.round(average * 10) / 10, reviewCount: count,
     verified: entry.verified, isEmergency: entry.isEmergency, services: entry.services.slice(0, 6), description: entry.description,
-    score: Math.round(score * 1000) / 1000, matched, doc,
+    score: Math.round((score + nearbyBoost(distanceMiles)) * 1000) / 1000, matched, doc,
   };
 };
 const withoutDoc = ({ doc, ...item }) => item;
@@ -152,14 +173,17 @@ const SORTS = {
   rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount || b.score - a.score,
   reviews: (a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating || b.score - a.score,
   name: (a, b) => a.name.localeCompare(b.name),
+  // Closest first (profiles without a known place last), then the better match.
+  nearest: (a, b) => (a.distanceMiles ?? Infinity) - (b.distanceMiles ?? Infinity) || b.score - a.score,
 };
 
 /**
  * Search profiles. Returns { query, terms, correctedQuery, total, results, related, facets }:
  * `results` match every meaningful word (best first); `related` are suggestions when results are few or none.
- * Filters: service (slug), state (code/name), verified, emergency, minRating; sort: relevance|rating|reviews|name.
+ * Filters: service (slug), state (code/name), verified, emergency, minRating; sort: relevance|rating|reviews|name|nearest.
+ * `near` ({ lat, lng }, the searcher's location) adds `distanceMiles` to each profile and favours nearby ones.
  */
-export async function searchProviders({ q = "", sort = "relevance", service, state, verified, emergency, minRating, limit = MAX_RESULTS } = {}) {
+export async function searchProviders({ q = "", sort = "relevance", service, state, verified, emergency, minRating, limit = MAX_RESULTS, near = null } = {}) {
   const index = await searchIndex();
   const typed = [...new Set(words(q))];
   // Misspelled general words ("plumbng", "compnay") are corrected and then ignored like the others.
@@ -197,7 +221,7 @@ export async function searchProviders({ q = "", sort = "relevance", service, sta
   const partial = [];
   if (!terms.length) {
     // Only general words ("plumbers near me"): every profile, best quality first.
-    index.docs.forEach((_, doc) => { if (passes(doc)) scored.push(publicResult(index, doc, index.quality[doc], [])); });
+    index.docs.forEach((_, doc) => { if (passes(doc)) scored.push(publicResult(index, doc, index.quality[doc], [], near)); });
   } else {
     for (const [doc, row] of perDoc) {
       if (!passes(doc)) continue;
@@ -206,8 +230,8 @@ export async function searchProviders({ q = "", sort = "relevance", service, sta
       const nameBonus = phrase && normalize(index.docs[doc].name).includes(phrase) ? 0.5 : 0;
       const score = relevance + nameBonus + 0.25 * index.quality[doc];
       const matched = terms.filter((_, i) => row[i]);
-      if (matchedCount === terms.length) scored.push(publicResult(index, doc, score, matched));
-      else partial.push({ result: publicResult(index, doc, (matchedCount / terms.length) + 0.25 * index.quality[doc] + relevance * 0.1, matched), doc });
+      if (matchedCount === terms.length) scored.push(publicResult(index, doc, score, matched, near));
+      else partial.push({ result: publicResult(index, doc, (matchedCount / terms.length) + 0.25 * index.quality[doc] + relevance * 0.1, matched, near), doc });
     }
   }
   scored.sort(SORTS[sort] ?? SORTS.relevance);
@@ -227,7 +251,7 @@ export async function searchProviders({ q = "", sort = "relevance", service, sta
       .sort((a, b) => b.affinity - a.affinity);
     for (const { doc, affinity } of others) {
       if (related.length >= RELATED) break;
-      push(publicResult(index, doc, affinity, []));
+      push(publicResult(index, doc, affinity, [], near));
     }
   }
 
@@ -261,9 +285,9 @@ export async function searchShape(q) {
 }
 
 /** Up to `limit` profiles for search-as-you-type (best match first). */
-export async function profileSuggestions(q, limit = 4) {
+export async function profileSuggestions(q, limit = 4, near = null) {
   if (normalize(q).length < 2) return [];
-  const { terms, results } = await searchProviders({ q, limit });
+  const { terms, results } = await searchProviders({ q, limit, near });
   return terms.length ? results : [];
 }
 

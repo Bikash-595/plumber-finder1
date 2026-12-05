@@ -14,7 +14,7 @@ export default function ComparePicker({ saved, slotsLeft, busy, onAdd }: { saved
             <button key={item._id} type="button" disabled={busy || slotsLeft === 0} onClick={() => onAdd(item)}
               className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 text-sm font-semibold text-gray-800 transition hover:border-[#0b1f3b] disabled:cursor-not-allowed disabled:opacity-50">
               {/* eslint-disable-next-line @next/next/no-img-element -- snapshot images come from any allowed host */}
-              <img src={item.image || "/Plumber.png"} alt="" className="h-7 w-7 rounded-full object-cover" />
+              <img loading="lazy" decoding="async" src={item.image || "/Plumber.png"} alt="" className="h-7 w-7 rounded-full object-cover" />
               <span className="max-w-40 truncate">{item.name}</span>
               <FaPlus className="h-2.5 w-2.5 text-gray-400" />
             </button>

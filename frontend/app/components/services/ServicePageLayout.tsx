@@ -39,7 +39,7 @@ export default function ServicePageLayout({
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <a
               href="#service-companies-heading"
-              className="inline-flex justify-center rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-bold text-[#0f2a4d]"
+              className="inline-flex justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold text-[#0f2a4d] hover:border-[#FFD60A] hover:bg-[#FFD60A] text-black"
             >
               See {service.name.toLowerCase()} companies
             </a>

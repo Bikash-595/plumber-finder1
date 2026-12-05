@@ -25,12 +25,12 @@ export default function WizardActions({ isFirstStep, isLastStep, isLive, disable
         </button>
         {isLive ? (
           !isLastStep && (
-            <button type="button" onClick={onNext} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0b1f3b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#111b35]">
+            <button type="button" onClick={onNext} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
               Next Step <FaArrowRight className="ml-2 h-4 w-4" />
             </button>
           )
         ) : (
-          <button type="submit" disabled={disabled} className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${isLastStep ? "bg-[#FFD60A] text-[#0b1f3b] hover:bg-[#e6c000]" : "bg-[#0b1f3b] text-white hover:bg-[#111b35]"}`}>
+          <button type="submit" disabled={disabled} className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${isLastStep ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black hover:bg-[#FFD60A]" : "border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"}`}>
             {submitting ? (isLastStep ? "Publishing…" : "Saving…") : isLastStep ? "Save & Submit Listing" : <>Save & Continue <FaArrowRight className="ml-2 h-4 w-4" /></>}
           </button>
         )}

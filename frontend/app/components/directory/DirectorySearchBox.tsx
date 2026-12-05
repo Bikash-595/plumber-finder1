@@ -42,11 +42,11 @@ export default function DirectorySearchBox({ placeholder }: { placeholder: strin
           onChange={(event) => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
           onKeyDown={(event) => { if (smart.onKeyDown(event)) event.preventDefault(); }}
           className="h-13 w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-11 pr-28 text-base text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-[#FFD60A] focus:ring-4 focus:ring-[#FFD60A]/25" />
-        <button type="submit" disabled={busy} className="absolute right-1.5 top-1/2 h-10 -translate-y-1/2 rounded-xl bg-[#0b1f3b] px-5 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-60">Search</button>
+        <button type="submit" disabled={busy} className="absolute right-1.5 top-1/2 h-10 -translate-y-1/2 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">Search</button>
       </form>
       {listOpen && (
         <div className="absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border border-slate-200 bg-white shadow-2xl">
-          <SmartSuggestionList id="directory-suggestions" items={smart.items} active={smart.active} loading={smart.loading} settled={smart.settled} query={query} onPick={pick} onHover={smart.setActive} onSearch={() => submit()} />
+          <SmartSuggestionList id="directory-suggestions" items={smart.items} active={smart.active} loading={smart.loading} settled={smart.settled} query={query} onPick={pick} onHover={smart.setActive} onFill={(text) => { setQuery(text); setOpen(true); }} onSearch={() => submit()} />
         </div>
       )}
     </div>

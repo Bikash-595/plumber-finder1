@@ -19,7 +19,7 @@ export default function ArticleToc({ article, activeSection, shareLinks, scrollT
                       onClick={() => scrollToSection(item.id)}
                       className={`flex w-full items-start gap-2 rounded-xl px-3 py-2 text-left transition ${
                         activeSection === item.id
-                          ? "bg-slate-950 text-white dark:bg-slate-950 dark:text-white"
+                          ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black"
                           : "text-slate-600 hover:bg-slate-100 dark:text-slate-700 dark:hover:bg-white/10"
                       }`}
                     >
@@ -36,9 +36,9 @@ export default function ArticleToc({ article, activeSection, shareLinks, scrollT
                 <FaShareAlt /> Share
               </p>
               <div className="mt-4 flex gap-2">
-                <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white transition hover:bg-[#f7672c] dark:bg-slate-950 dark:text-white"><FaTwitter /></a>
-                <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white transition hover:bg-[#f7672c] dark:bg-slate-950 dark:text-white"><FaFacebookF /></a>
-                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white transition hover:bg-[#f7672c] dark:bg-slate-950 dark:text-white"><FaLinkedinIn /></a>
+                <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaTwitter /></a>
+                <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaFacebookF /></a>
+                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaLinkedinIn /></a>
               </div>
             </div>
           </div>

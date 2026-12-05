@@ -75,7 +75,7 @@ export default function ProfileActions({ plumber }: { plumber: Plumber }) {
           disabled={busy}
           aria-pressed={guest ? undefined : inCompare}
           onClick={() => act(() => (inCompare ? userApi.removeFromCompare(provider) : userApi.addToCompare(provider)), inCompare ? "Removed from compare." : "Added to compare.", compare.reload)}
-          className={`${pill} ${inCompare ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 text-gray-700 hover:bg-gray-50"}`}
+          className={`${pill} ${inCompare ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 text-gray-700 hover:bg-gray-50"}`}
         >
           <FaBalanceScale aria-hidden /> {inCompare ? "Comparing" : "Compare"}
         </button>
@@ -92,7 +92,7 @@ export default function ProfileActions({ plumber }: { plumber: Plumber }) {
         <select id="cart-service" value={service} onChange={(event) => setService(event.target.value)} className="min-h-11 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
           {options.map((name) => <option key={name}>{name}</option>)}
         </select>
-        <button type="submit" disabled={busy} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FFD60A] px-4 py-2.5 text-sm font-bold text-[#0b1f3b] transition hover:brightness-95 disabled:opacity-60">
+        <button type="submit" disabled={busy} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black transition disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">
           <FaCartPlus aria-hidden /> Add to cart · {price ? formatMoney(price) : "Quote on visit"}
         </button>
       </form>

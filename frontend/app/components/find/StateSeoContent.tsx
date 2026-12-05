@@ -74,7 +74,7 @@ export default function StateSeoContent({
           </div>
           <Link
             href="/book-plumber"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-bold text-[#0f2a4d] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#FFD60A] focus:ring-offset-2"
+            className="inline-flex shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold text-[#0f2a4d] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD60A] hover:bg-[#FFD60A] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#FFD60A] focus:ring-offset-2 text-black"
           >
             {content.ctaLabel} <span aria-hidden="true" className="ml-2 text-base">→</span>
           </Link>

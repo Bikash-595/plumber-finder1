@@ -41,7 +41,7 @@ export default function SignupChooseType({ accountType, onSelectType, onContinue
         })}
       </div>
 
-      <button type="button" onClick={onContinue} disabled={!accountType} className="mt-6 w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
+      <button type="button" onClick={onContinue} disabled={!accountType} className="mt-6 w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
     </>
   );
 }

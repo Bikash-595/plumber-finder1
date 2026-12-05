@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { clearStoredUser, readStoredUser } from "@/components/utils/auth";
 import { DASHBOARD_HOME, loginPathFor, type DashboardArea } from "@/components/utils/session";
 import { API_BASE_URL } from "@/components/utils/apiBase";
+import DashboardShellSkeleton from "@/components/loading/DashboardShellSkeleton";
 
 const API_BASE = API_BASE_URL;
 const meEndpoint: Record<DashboardArea, string> = { user: "/auth/users/me", company: "/auth/companies/me", freelancer: "/auth/freelancers/me" };
@@ -60,14 +61,8 @@ export default function DashboardGuard({ area, children }: { area: DashboardArea
   }, [area, router]);
 
   if (!allowed) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100" aria-busy="true">
-        <div className="flex flex-col items-center gap-3 text-sm text-gray-500">
-          <span className="h-8 w-8 animate-spin rounded-full border-4 border-[#FFD60A] border-t-transparent" aria-hidden />
-          Checking your account…
-        </div>
-      </div>
-    );
+    // The dashboard's shape in placeholder blocks while the session is confirmed (no blank screen or spinner).
+    return <DashboardShellSkeleton />;
   }
   return <>{children}</>;
 }

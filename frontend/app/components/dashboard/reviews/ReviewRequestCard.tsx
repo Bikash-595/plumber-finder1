@@ -12,7 +12,7 @@ export default function ReviewRequestCard({ booking }: { booking: EligibleBookin
         <p className="text-sm text-gray-600">{booking.service} · <span className="font-mono text-xs">{booking.reference}</span>{booking.completedAt ? ` · completed ${formatDate(booking.completedAt)}` : ""}</p>
         {booking.requestedAt && <p className="text-xs text-emerald-800">We asked on {formatDate(booking.requestedAt)}{booking.reminders ? ` · ${booking.reminders} reminder${booking.reminders === 1 ? "" : "s"} sent` : ""}</p>}
       </div>
-      <Link href={`/plumber/${encodeURIComponent(booking.providerId)}?review=${booking._id}#reviews`} className="inline-flex items-center gap-1.5 rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white hover:bg-[#17345a]"><FaStar className="h-3 w-3 text-[#FFD60A]" /> Write a verified review</Link>
+      <Link href={`/plumber/${encodeURIComponent(booking.providerId)}?review=${booking._id}#reviews`} className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaStar className="h-3 w-3 text-black" /> Write a verified review</Link>
     </li>
   );
 }

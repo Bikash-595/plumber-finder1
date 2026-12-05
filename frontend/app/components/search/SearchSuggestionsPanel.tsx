@@ -248,8 +248,15 @@
 
 "use client";
 
-import StartPanel from "@/components/search/start-panel/StartPanel";
+import dynamic from "next/dynamic";
+import SkeletonRows from "@/components/search/suggestions/SkeletonRows";
 import { type SearchSuggestionsPanelProps } from "@/components/search/start-panel/panelTypes";
+
+// The header is on every page but this panel only opens when the search box is focused, so its code loads then.
+const StartPanel = dynamic(() => import("@/components/search/start-panel/StartPanel"), {
+  ssr: false,
+  loading: () => <div className="p-3"><SkeletonRows count={5} /></div>,
+});
 
 // The search panel under the header search box. Before typing: recent searches, trending searches, popular
 // services, Top 10 pages by state and recently viewed profiles. While typing: the live suggestions (`top`).

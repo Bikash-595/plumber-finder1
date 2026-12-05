@@ -124,7 +124,7 @@ export default function LoginForm({ portal }: { portal: Portal }) {
               : <>This is a customer account. Customers log in on the <Link href="/login" className="font-bold underline">customer login</Link>.</>}
           </p>
         )}
-        <button type="submit" disabled={isSubmitting} className="w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-60">{isSubmitting ? "Logging in…" : "Log in"}</button>
+        <button type="submit" disabled={isSubmitting} className="w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{isSubmitting ? "Logging in…" : "Log in"}</button>
       </form>
 
       {business ? (

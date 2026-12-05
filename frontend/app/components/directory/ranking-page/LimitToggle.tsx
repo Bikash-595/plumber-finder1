@@ -11,7 +11,7 @@ export default function LimitToggle({ data, tone = "light" }: { data: RankingPag
         const active = page.limit === limit;
         return (
           <Link key={limit} href={rankingHref(limit, page.noun, page.state?.slug, page.city?.slug)} aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-4 py-2 text-center text-sm font-bold transition ${active ? (dark ? "bg-[#FFD60A] text-[#0b1f3b]" : "bg-white text-[#0b1f3b] shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-slate-500 hover:text-slate-700"}`}>
+            className={`rounded-lg px-4 py-2 text-center text-sm font-bold transition ${active ? (dark ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-white text-[#0b1f3b] shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-slate-500 hover:text-slate-700"}`}>
             Top {limit}
           </Link>
         );

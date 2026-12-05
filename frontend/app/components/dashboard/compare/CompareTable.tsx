@@ -14,14 +14,14 @@ export default function CompareTable({ columns, busy, onRemove }: { columns: Col
               <th key={column.item._id} scope="col" className="min-w-52 border-l border-gray-100 p-4 text-left align-top font-normal">
                 <div className="flex items-start gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element -- logos may be uploads or any allowed host */}
-                  <img src={column.profile?.logo || column.item.image || "/Plumber.png"} alt="" className="h-12 w-12 shrink-0 rounded-xl bg-gray-100 object-cover" />
+                  <img loading="lazy" decoding="async" src={column.profile?.logo || column.item.image || "/Plumber.png"} alt="" className="h-12 w-12 shrink-0 rounded-xl bg-gray-100 object-cover" />
                   <div className="min-w-0 flex-1">
                     <Link href={`/plumber/${encodeURIComponent(column.item.providerId)}`} className="line-clamp-2 font-bold text-gray-900 hover:underline">{column.item.name}</Link>
                     {(column.profile?.rating ?? column.item.rating) !== undefined && <p className="flex items-center gap-1 text-xs text-gray-600"><FaStar className="h-3 w-3 text-[#FFD60A]" />{(column.profile?.rating ?? column.item.rating)?.toFixed(1)}</p>}
                   </div>
                   <button type="button" disabled={busy} onClick={() => onRemove(column)} aria-label={`Remove ${column.item.name} from comparison`} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-600"><FaTimes className="h-3 w-3" /></button>
                 </div>
-                <Link href={`/book-plumber?plumber=${encodeURIComponent(column.item.providerId)}`} className="mt-3 block rounded-full bg-[#FFD60A] px-3 py-2 text-center text-sm font-bold text-[#0b1f3b] hover:brightness-95">Book</Link>
+                <Link href={`/book-plumber?plumber=${encodeURIComponent(column.item.providerId)}`} className="mt-3 block rounded-full border border-gray-300 bg-white px-3 py-2 text-center text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Book</Link>
               </th>
             ))}
           </tr>

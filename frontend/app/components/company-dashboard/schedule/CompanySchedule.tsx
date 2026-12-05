@@ -46,7 +46,7 @@ export default function CompanySchedule() {
         <div className="flex items-center gap-3">
           <p className="text-sm text-gray-500">{jobs} job{jobs === 1 ? "" : "s"}{requests ? ` · ${requests} request${requests === 1 ? "" : "s"}` : ""}</p>
           <div className="flex rounded-full border border-gray-200 bg-white p-1 text-sm font-semibold" role="group" aria-label="Calendar view">
-            {(["week", "month"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`rounded-full px-3 py-1 capitalize ${view === v ? "bg-[#0b1f3b] text-white" : "text-gray-600"}`}>{v}</button>)}
+            {(["week", "month"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`rounded-full px-3 py-1 capitalize ${view === v ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "text-gray-600"}`}>{v}</button>)}
           </div>
         </div>
       </div>

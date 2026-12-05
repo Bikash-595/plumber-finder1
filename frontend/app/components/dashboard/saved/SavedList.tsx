@@ -57,7 +57,7 @@ export default function SavedList() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SearchBox label="Search saved plumbers" placeholder="Search by name or location" value={search} onChange={setSearch} />
         <div className="flex items-center gap-3">
-          {comparing.size > 0 && <Link href="/dashboard/compare" className="inline-flex items-center gap-1.5 rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-semibold text-white"><FaBalanceScale className="h-3.5 w-3.5" /> Compare ({comparing.size})</Link>}
+          {comparing.size > 0 && <Link href="/dashboard/compare" className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaBalanceScale className="h-3.5 w-3.5" /> Compare ({comparing.size})</Link>}
           <label className="flex items-center gap-2 text-sm text-gray-600">Sort
             <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className="rounded-full border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-800">
               <option value="recent">Recently saved</option>

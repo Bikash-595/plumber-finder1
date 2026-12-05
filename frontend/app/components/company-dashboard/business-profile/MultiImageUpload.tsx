@@ -60,7 +60,7 @@ export default function MultiImageUpload({ label, value, onChange, max = 8, hint
         {value.map((image, index) => (
           <li key={`${index}-${image.slice(-24)}`} className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
             {/* eslint-disable-next-line @next/next/no-img-element -- uploads are data URLs */}
-            <img src={image} alt={`${label} ${index + 1}`} className="h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src={image} alt={`${label} ${index + 1}`} className="h-full w-full object-cover" />
             <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${index === 0 ? "bg-[#FFD60A] text-[#0b1f3b]" : "bg-black/60 text-white"}`}>{index === 0 ? "Main" : index + 1}</span>
             <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/70 to-transparent p-1.5">
               <div className="flex gap-1">

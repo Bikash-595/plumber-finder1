@@ -69,7 +69,7 @@ export default function ProfileServices({ plumber }: { plumber: Plumber }) {
   }
 
   const viewAll = canViewAll && (
-    <Link href={`${base}/services`} className="inline-flex items-center gap-2 rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#17345a]">
+    <Link href={`${base}/services`} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black shadow-sm hover:border-[#FFD60A] hover:bg-[#FFD60A]">
       View all {details.length} services <FaArrowRight className="h-3 w-3" aria-hidden />
     </Link>
   );

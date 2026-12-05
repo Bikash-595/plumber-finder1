@@ -28,7 +28,7 @@ export default function RepeatableList<T extends Record<string, string>>({ title
           <h3 className="text-base font-bold text-gray-900">{title}</h3>
           <p className="text-sm text-gray-500">{description}</p>
         </div>
-        <button type="button" onClick={add} className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#111b35]">
+        <button type="button" onClick={add} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
           <FaPlus className="h-3.5 w-3.5" /> {addLabel}
         </button>
       </div>

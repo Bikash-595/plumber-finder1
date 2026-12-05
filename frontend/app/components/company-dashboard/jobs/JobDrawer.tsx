@@ -59,7 +59,7 @@ export default function JobDrawer({ jobId, onClose, onChanged }: { jobId: string
         ) : (
           <div className="flex flex-wrap gap-2">
             {job.status === "scheduled" && <button type="button" disabled={busy} onClick={() => move("start")} className="rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-800 disabled:opacity-60">Start job</button>}
-            <button type="button" disabled={busy} onClick={() => move("complete")} className="rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">Mark as done</button>
+            <button type="button" disabled={busy} onClick={() => move("complete")} className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Mark as done</button>
             <button type="button" disabled={busy} onClick={() => setCancelReason("")} className="ml-auto rounded-full px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">Cancel…</button>
           </div>
         )
@@ -81,7 +81,7 @@ export default function JobDrawer({ jobId, onClose, onChanged }: { jobId: string
             {job.details && <div className="sm:col-span-2"><dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">Customer&apos;s notes</dt><dd className="whitespace-pre-line text-gray-800">{job.details}</dd></div>}
             {job.disputeReason && <div className="rounded-xl bg-red-50 p-3 sm:col-span-2"><dt className="text-xs font-semibold uppercase text-red-700">Problem reported</dt><dd className="text-red-900">{job.disputeReason}</dd></div>}
           </dl>
-          {job.status === "pending" ? <Link href={`${dashBase()}/bookings?booking=${job._id}`} className="inline-block rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white">Accept or decline this request</Link>
+          {job.status === "pending" ? <Link href={`${dashBase()}/bookings?booking=${job._id}`} className="inline-block rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Accept or decline this request</Link>
             : <div className="flex flex-wrap items-center gap-2"><MessageButton base={apiBase() as ProviderBase} bookingId={job._id} label="Message customer" />{!["completed", "cancelled"].includes(job.status) && <Link href={`${dashBase()}/quotes?booking=${job._id}`} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-[#0b1f3b] hover:bg-gray-50">Create a quote</Link>}</div>}
           {job.status !== "pending" && !solo && (
             <label className="block text-sm font-medium text-gray-700">Technician

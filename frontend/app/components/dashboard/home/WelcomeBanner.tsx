@@ -23,7 +23,7 @@ export default function WelcomeBanner({ name, counts }: { name: string; counts?:
           <p className="mt-2 max-w-xl text-sm text-white/75 sm:text-base">{counts ? attention || "You're all caught up. Need a plumber? We'll help you find a verified pro." : "Loading your latest activity…"}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/find" className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] hover:brightness-95"><FaSearch className="h-3 w-3" /> Find a plumber</Link>
+          <Link href="/find" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaSearch className="h-3 w-3" /> Find a plumber</Link>
           <Link href="/dashboard/bookings" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">My bookings <FaArrowRight className="h-3 w-3" /></Link>
         </div>
       </div>

@@ -37,7 +37,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pr
             aria-current={page === currentPage ? "page" : undefined}
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               page === currentPage
-                ? "bg-[#FFD60A] text-white"
+                ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
             }`}
           >

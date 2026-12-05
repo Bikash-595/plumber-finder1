@@ -231,7 +231,7 @@ export default function SignupCompanyForm({ onBack, onComplete, onVerificationRe
 
         <button
           type="submit"
-          className="mt-4 w-full rounded-full bg-[#FFD60A] px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:brightness-105 hover:shadow-[#FFD60A]/30 active:scale-[0.98]"
+          className="mt-4 w-full rounded-full border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-md transition-all hover:shadow-[#FFD60A]/30 active:scale-[0.98] hover:border-[#FFD60A] hover:bg-[#FFD60A]"
         >
           Register Business →
         </button>

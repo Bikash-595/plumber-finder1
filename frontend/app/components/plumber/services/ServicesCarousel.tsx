@@ -79,7 +79,7 @@ export default function ServicesCarousel({ services, hrefs }: { services: Servic
         <div className="mt-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose slide">
             {Array.from({ length: pages }, (_, i) => (
-              <button key={i} type="button" role="tab" aria-selected={i === page} aria-label={`Show slide ${i + 1}`} onClick={() => goTo(i)} className={`h-2 rounded-full ${i === page ? "w-7 bg-[#0b1f3b]" : "w-2 bg-gray-300 hover:bg-gray-400"}`} />
+              <button key={i} type="button" role="tab" aria-selected={i === page} aria-label={`Show slide ${i + 1}`} onClick={() => goTo(i)} className={`h-2 rounded-full ${i === page ? "w-7 bg-[#FFD60A]" : "w-2 bg-gray-300 hover:bg-gray-400"}`} />
             ))}
           </div>
           <div className="flex items-center gap-2">

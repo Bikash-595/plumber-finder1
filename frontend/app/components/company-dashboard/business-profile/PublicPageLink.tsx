@@ -20,7 +20,7 @@ function PublicPageLinkInner() {
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-emerald-100 bg-emerald-50/60 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="min-w-0 text-gray-700">Your public page: <span className="break-all font-semibold text-[#0b1f3b]">/company/{listing.slug}</span>{!listing.isPublished && <span className="ml-2 rounded-full bg-red-50 px-2 py-0.5 text-xs font-bold text-red-700">Hidden by an admin</span>}</p>
-      <Link href={`/company/${listing.slug}`} target="_blank" className="shrink-0 rounded-lg bg-[#0b1f3b] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17345a]">View public page</Link>
+      <Link href={`/company/${listing.slug}`} target="_blank" className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">View public page</Link>
     </div>
   );
 }

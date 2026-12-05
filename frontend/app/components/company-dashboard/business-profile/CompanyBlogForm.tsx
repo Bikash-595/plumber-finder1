@@ -58,7 +58,7 @@ export default function CompanyBlogForm({ apiEndpoint = "/companies/blogs", draf
           {scheduled.map((item) => (
             <li key={item._id} className="flex flex-col gap-2 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
               <span>“{String(item.title)}” — appears on {String(item.publishDate).slice(0, 10)}</span>
-              <button type="button" onClick={() => saved.patch(item._id, { publishDate: today }, `“${String(item.title)}” is now live on your public profile.`)} className="shrink-0 rounded-lg bg-[#0b1f3b] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17345a]">Publish now</button>
+              <button type="button" onClick={() => saved.patch(item._id, { publishDate: today }, `“${String(item.title)}” is now live on your public profile.`)} className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Publish now</button>
             </li>
           ))}
         </ul>
@@ -89,7 +89,7 @@ export default function CompanyBlogForm({ apiEndpoint = "/companies/blogs", draf
         <div className="md:col-span-2"><FaqListEditor value={blog.faqs} onChange={(faqs) => setBlog((current) => ({ ...current, faqs }))} /></div>
       </div>
       <NoticeMessage notice={saved.notice} />
-      <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5"><button type="submit" disabled={saved.saving} className="rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60">{saved.saving ? "Saving…" : "Publish article"}</button><button type="button" onClick={() => save("draft")} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-gray-700">Save as draft</button><button type="button" onClick={startNew} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500">Clear form</button></div>
+      <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5"><button type="submit" disabled={saved.saving} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{saved.saving ? "Saving…" : "Publish article"}</button><button type="button" onClick={() => save("draft")} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-gray-700">Save as draft</button><button type="button" onClick={startNew} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500">Clear form</button></div>
     </form>
   </section>;
 }

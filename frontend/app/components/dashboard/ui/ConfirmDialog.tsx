@@ -41,7 +41,7 @@ export default function ConfirmDialog({ open, title, message, confirmLabel, tone
         )}
         <div className="flex justify-end gap-2 pt-2">
           <button type="button" onClick={close} className="rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100">Keep it</button>
-          <button type="submit" disabled={busy} className={`rounded-full px-5 py-2 text-sm font-bold text-white disabled:opacity-60 ${tone === "danger" ? "bg-red-600 hover:bg-red-700" : "bg-[#0b1f3b] hover:bg-[#17345a]"}`}>{busy ? "Working…" : confirmLabel}</button>
+          <button type="submit" disabled={busy} className={`rounded-full px-5 py-2 text-sm font-bold disabled:opacity-60 ${tone === "danger" ? "bg-red-600 text-white hover:bg-red-700" : "text-black border border-gray-300 bg-white hover:border-[#FFD60A] hover:bg-[#FFD60A]"}`}>{busy ? "Working…" : confirmLabel}</button>
         </div>
       </form>
     </dialog>

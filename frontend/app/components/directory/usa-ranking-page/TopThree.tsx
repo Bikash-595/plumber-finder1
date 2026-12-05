@@ -31,7 +31,7 @@ export default function TopThree({ items }: { items: RankedProvider[] }) {
             {item.rating.count ? <><Stars value={item.rating.average} /><b className="text-slate-900">{item.rating.average.toFixed(1)}</b><span className="text-slate-500">({item.rating.count})</span></> : <span className="text-slate-500">No reviews yet</span>}
           </div>
           {item.description && <p className="mt-2 line-clamp-2 flex-1 text-sm text-slate-600">{item.description}</p>}
-          <Link href={item.url} className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a]">View profile</Link>
+          <Link href={item.url} className="mt-4 inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">View profile</Link>
         </article>
       ))}
     </section>

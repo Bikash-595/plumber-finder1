@@ -10,7 +10,7 @@ export default function NotificationBell({ base, href }: { base: ProviderBase; h
   return (
     <Link
       href={href}
-      className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 shadow-sm transition hover:border-[#FFD60A] hover:text-[#0b1f3b]"
+      className="relative grid h-10 w-10 place-items-center rounded-xl border border-gray-200 bg-white text-gray-600 shadow-sm transition hover:border-[#FFD60A] hover:bg-[#FFD60A] hover:text-black"
       aria-label={unread ? `Notifications (${unread} unread)` : "Notifications"}
     >
       <FaBell className="h-4 w-4" />

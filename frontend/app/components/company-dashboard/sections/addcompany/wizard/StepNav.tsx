@@ -26,7 +26,7 @@ export default function StepNav({ stepIndex, completedSteps, isLive, isLoading, 
               aria-label={`Step ${index + 1}: ${item.title}${saved ? ", saved" : ""}`}
               aria-current={index === stepIndex ? "step" : undefined}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold transition ${
-                index === stepIndex ? "bg-[#0b1f3b] text-white" : saved ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-gray-100 text-gray-600 hover:bg-[#FFD60A]/20"
+                index === stepIndex ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : saved ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-gray-100 text-gray-600 hover:bg-[#FFD60A]/20"
               }`}
             >
               {saved && index !== stepIndex && <FaCheck className="h-2.5 w-2.5" aria-hidden />}

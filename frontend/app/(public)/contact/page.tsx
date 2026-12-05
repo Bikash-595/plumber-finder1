@@ -109,7 +109,7 @@ export default function ContactPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/find"
-              className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-105"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Find a Plumber
             </Link>
@@ -146,7 +146,7 @@ export default function ContactPage() {
               <input type="text" placeholder="Phone (optional)" className="rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#FFD60A]" />
               <input type="text" placeholder="Subject" className="rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#FFD60A]" />
               <textarea placeholder="How can we help?" className="sm:col-span-2 min-h-[140px] rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#FFD60A]" />
-              <button type="button" className="sm:col-span-2 inline-flex w-fit rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105">
+              <button type="button" className="sm:col-span-2 inline-flex w-fit rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-sm transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                 Send Message
               </button>
             </form>

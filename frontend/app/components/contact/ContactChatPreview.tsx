@@ -33,7 +33,7 @@ export default function ContactChatPreview() {
         </div>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-full bg-[#FFD60A] p-2 text-white transition hover:brightness-105"
+          className="rounded-full border border-gray-300 bg-white p-2 text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
         >
           <FaCommentDots className="h-5 w-5" />
         </button>
@@ -71,7 +71,7 @@ export default function ContactChatPreview() {
             />
             <button
               onClick={sendMessage}
-              className="rounded-full bg-[#FFD60A] px-3 py-2 text-white transition hover:brightness-105"
+              className="rounded-full border border-gray-300 bg-white px-3 py-2 text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               <FaPaperPlane className="h-4 w-4" />
             </button>

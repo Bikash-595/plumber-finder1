@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { FaLocationDot, FaMagnifyingGlass } from "react-icons/fa6";
-import { stateHref, topStates } from "@/components/dropdowns/StatesDropdown";
+import { stateHref, topStates } from "@/components/dropdowns/states-dropdown/statesMenuData";
 import { usStates } from "../headerConfig";
 
 /** Every state (searchable, popular ones first), inside the phone menu's States group. */
@@ -21,7 +21,7 @@ export default function MobileStatesList({ onNavigate }: { onNavigate: () => voi
       {!query && topStates.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {topStates.map((state) => (
-            <Link key={state.name} href={stateHref(state.name)} onClick={onNavigate} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+            <Link key={state.name} href={stateHref(state.name)} onClick={onNavigate} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-[#FFD60A] hover:bg-[#FFD60A] active:bg-[#FFD60A]">
               {state.name} <span className="text-slate-400">· {state.count}</span>
             </Link>
           ))}
@@ -30,7 +30,7 @@ export default function MobileStatesList({ onNavigate }: { onNavigate: () => voi
       <ul className="mt-2 grid grid-cols-2 gap-0.5 sm:grid-cols-3">
         {states.map((state) => (
           <li key={state}>
-            <Link href={stateHref(state)} onClick={onNavigate} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-700 hover:bg-white">
+            <Link href={stateHref(state)} onClick={onNavigate} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-700 hover:bg-[#FFD60A] hover:text-black active:bg-[#FFD60A] active:text-black">
               <FaLocationDot className="h-3 w-3 shrink-0 text-slate-300" aria-hidden />
               <span className="truncate">{state}</span>
             </Link>

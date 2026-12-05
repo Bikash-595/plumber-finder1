@@ -11,13 +11,17 @@ import AccountMenu from "./header/AccountMenu";
 import DesktopNav from "./header/DesktopNav";
 import DesktopSearch from "./header/DesktopSearch";
 import Logo from "./header/Logo";
-import MobileMenu from "./header/mobile-menu/MobileMenu";
 import QuickActions from "./header/QuickActions";
 import UtilityBar from "./header/UtilityBar";
 import { iconButton } from "./header/headerConfig";
 import { useHeaderCounts } from "./header/useHeaderCounts";
 import { useHeaderSearch } from "./header/useHeaderSearch";
 import { useSignedInUser } from "./header/useSignedInUser";
+import dynamic from "next/dynamic";
+
+// The phone menu (all its links, services and states) loads the first time it is opened, not with every page.
+const MobileMenu = dynamic(() => import("./header/mobile-menu/MobileMenu"));
+const preloadMobileMenu = () => { void import("./header/mobile-menu/MobileMenu"); };
 
 /** The site header: utility bar, logo, search, quick actions, account, nav row and the phone menu (parts in ./header). */
 export function Header() {
@@ -71,18 +75,18 @@ export function Header() {
               <AccountMenu user={user} avatar={avatar} links={links} onLogout={logout} />
 
               {/* Business entrance (tablet and up): companies and freelancers log in / sign up here. */}
-              <Link href={businessCta.href} className="hidden h-10 items-center gap-2 rounded-full bg-[#0b1f3b] px-4 text-sm font-bold text-white shadow-sm transition hover:-translate-y-px hover:bg-[#17345a] hover:shadow-md md:inline-flex lg:px-5">
-                <FaBuilding className="h-3.5 w-3.5 text-[#FFD60A]" aria-hidden />
+              <Link href={businessCta.href} className="hidden h-10 items-center gap-2 rounded-full border border-gray-300 bg-white px-4 text-sm font-bold text-black shadow-sm transition hover:-translate-y-px hover:border-[#FFD60A] hover:bg-[#FFD60A] hover:shadow-md md:inline-flex lg:px-5">
+                <FaBuilding className="h-3.5 w-3.5 text-black" aria-hidden />
                 {businessCta.label}
               </Link>
 
               {/* Phone search shortcut */}
-              <button type="button" aria-label="Open search" onClick={() => openMenu(true)} className={`${iconButton} md:hidden`}>
+              <button type="button" aria-label="Open search" onPointerDown={preloadMobileMenu} onClick={() => openMenu(true)} className={`${iconButton} md:hidden`}>
                 <FaMagnifyingGlass className="h-[17px] w-[17px]" aria-hidden />
               </button>
 
               {/* Mobile / tablet menu button */}
-              <button type="button" className={`${iconButton} border border-slate-200 lg:hidden`} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => openMenu()}>
+              <button type="button" className={`${iconButton} border border-slate-200 lg:hidden`} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onPointerDown={preloadMobileMenu} onClick={() => openMenu()}>
                 <FaBars className="h-[17px] w-[17px]" aria-hidden />
               </button>
             </div>

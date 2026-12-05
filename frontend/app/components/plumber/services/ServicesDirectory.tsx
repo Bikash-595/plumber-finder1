@@ -30,7 +30,7 @@ export default function ServicesDirectory({ services, hrefs }: { services: Servi
             <FaSearch className="mx-auto h-6 w-6 text-gray-300" aria-hidden />
             <p className="mt-3 font-bold text-gray-900">No services match</p>
             <p className="mt-1 text-sm text-gray-500">Try another category or search, or clear the filters.</p>
-            <button type="button" onClick={() => setFilters(emptyFilters)} className="mt-4 rounded-full bg-[#0b1f3b] px-5 py-2 text-sm font-bold text-white">Clear filters</button>
+            <button type="button" onClick={() => setFilters(emptyFilters)} className="mt-4 rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Clear filters</button>
           </div>
         )}
       </div>

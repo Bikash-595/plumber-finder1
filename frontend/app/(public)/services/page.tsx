@@ -19,7 +19,7 @@ export default function ServicesPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/find"
-              className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-105"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               Find Plumber
             </Link>
@@ -55,7 +55,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/find"
-            className="mt-5 inline-flex rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 lg:mt-0"
+            className="mt-5 inline-flex rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-sm transition lg:mt-0 hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             Start Your Search
           </Link>

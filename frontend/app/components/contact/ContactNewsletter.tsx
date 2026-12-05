@@ -29,7 +29,7 @@ export default function ContactNewsletter() {
         />
         <button
           type="submit"
-          className="rounded-full bg-[#FFD60A] px-6 py-2 text-sm font-semibold text-white transition hover:brightness-105"
+          className="rounded-full border border-gray-300 bg-white px-6 py-2 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
         >
           Subscribe
         </button>

@@ -37,7 +37,7 @@ export default function AddCardForm({ busy, onSave, onCancel }: { busy: boolean;
       </label>
       <p className="flex items-center gap-2 text-xs text-gray-500 sm:col-span-2"><FaLock className="h-3 w-3" /> We only store the brand, last 4 digits and expiry — never your full card number.</p>
       <div className="flex gap-2 sm:col-span-2">
-        <button type="submit" disabled={busy} className="rounded-full bg-[#0b1f3b] px-5 py-2 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : "Save card"}</button>
+        <button type="submit" disabled={busy} className="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : "Save card"}</button>
         <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100">Cancel</button>
       </div>
     </form>

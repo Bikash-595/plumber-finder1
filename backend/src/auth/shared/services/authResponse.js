@@ -1,3 +1,4 @@
+import { reactivateAccount } from "../../account/services/accountClosure.js";
 import { LoginEvent, maskIp } from "../models/LoginEvent.js";
 import { createAccessToken } from "./tokens.js";
 import { setSessionCookie } from "./sessionCookie.js";
@@ -10,8 +11,14 @@ export function publicAccount(account) {
   return result;
 }
 
-/** Every sign-in method answers the same way: the token as an HttpOnly cookie, plus the token and account in the body. */
-export function sendAuthResponse(res, account, status = 200) {
+/**
+ * Every sign-in method answers the same way: the token as an HttpOnly cookie, plus the token and account in the body.
+ * Signing in to a temporarily closed account opens it again (its listing comes back) before the answer is sent.
+ */
+export async function sendAuthResponse(res, account, status = 200) {
+  if (account?.deactivatedAt) {
+    try { await reactivateAccount(account.accountType, account); } catch (error) { return res.req?.next ? res.req.next(error) : res.status(500).json({ message: "Internal server error." }); }
+  }
   recordLogin(res.req, account);
   const token = createAccessToken(account);
   setSessionCookie(res, token); // the browser keeps the session here; page JavaScript never sees it

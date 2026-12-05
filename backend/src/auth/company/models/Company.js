@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
+import { deactivationFields } from "../../account/config/accountClosure.js";
 
 const companySchema = new mongoose.Schema({
   companyName: { type: String, required: true, trim: true, maxlength: 150 },
@@ -14,6 +15,7 @@ const companySchema = new mongoose.Schema({
   status: { type: String, enum: ["pending", "approved", "suspended"], default: "pending" },
   // Bumped by "Sign out everywhere" and password changes; older tokens stop working (auth/shared/services/sessions.js).
   tokenVersion: { type: Number, default: 0 },
+  ...deactivationFields,
   passwordChangedAt: { type: Date },
   role: { type: String, default: "company", immutable: true },
   accountType: { type: String, default: "company", immutable: true },

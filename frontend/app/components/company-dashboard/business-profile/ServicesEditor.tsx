@@ -149,9 +149,9 @@ export default function ServicesEditor({ apiEndpoint }: { apiEndpoint: "/compani
               <p className="text-sm font-bold text-gray-900">2. Price &amp; time</p>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Price type">
                 {priceTypes.map((option) => (
-                  <button key={option.value} type="button" role="radio" aria-checked={draft.priceType === option.value} onClick={() => set({ priceType: option.value })} className={`rounded-xl border px-3 py-2 text-left transition ${draft.priceType === option.value ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-800 hover:border-[#FFD60A]"}`}>
+                  <button key={option.value} type="button" role="radio" aria-checked={draft.priceType === option.value} onClick={() => set({ priceType: option.value })} className={`rounded-xl border px-3 py-2 text-left transition ${draft.priceType === option.value ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-800 hover:border-[#FFD60A]"}`}>
                     <span className="block text-sm font-semibold">{option.label}</span>
-                    <span className={`block text-xs ${draft.priceType === option.value ? "text-white/70" : "text-gray-500"}`}>{option.hint}</span>
+                    <span className={`block text-xs ${draft.priceType === option.value ? "text-black/60" : "text-gray-500"}`}>{option.hint}</span>
                   </button>
                 ))}
               </div>
@@ -167,14 +167,14 @@ export default function ServicesEditor({ apiEndpoint }: { apiEndpoint: "/compani
                 <label><span className="text-sm font-semibold text-gray-700">Typical duration</span><input list="service-durations" maxLength={60} value={draft.duration} onChange={(e) => set({ duration: e.target.value })} placeholder="e.g. 1–2 hours" className={input} /></label>
                 <datalist id="service-durations">{durations.map((value) => <option key={value} value={value} />)}</datalist>
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">{durations.slice(0, 6).map((value) => <button key={value} type="button" onClick={() => set({ duration: value })} className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${draft.duration === value ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 text-gray-600 hover:border-[#FFD60A]"}`}>{value}</button>)}</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">{durations.slice(0, 6).map((value) => <button key={value} type="button" onClick={() => set({ duration: value })} className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${draft.duration === value ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 text-gray-600 hover:border-[#FFD60A]"}`}>{value}</button>)}</div>
             </div>
 
             <div className="rounded-2xl border border-gray-200 p-4">
               <p className="text-sm font-bold text-gray-900">3. What&apos;s included <span className="font-normal text-gray-400">({draft.includes.length}/12)</span></p>
               <div className="mt-3 flex gap-2">
                 <input value={include} onChange={(e) => setInclude(e.target.value)} onKeyDown={onIncludeKey} maxLength={120} placeholder="e.g. Camera inspection — press Enter to add" aria-label="Included item" className={`${input} mt-0`} />
-                <button type="button" onClick={addInclude} disabled={!include.trim() || draft.includes.length >= 12} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0b1f3b] px-3 text-sm font-bold text-white disabled:opacity-40"><FaPlus className="h-3 w-3" /> Add</button>
+                <button type="button" onClick={addInclude} disabled={!include.trim() || draft.includes.length >= 12} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add</button>
               </div>
               {draft.includes.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -227,7 +227,7 @@ export default function ServicesEditor({ apiEndpoint }: { apiEndpoint: "/compani
 
             <NoticeMessage notice={notice} />
             <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={saving} className="rounded-xl bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{saving ? "Saving…" : editingId ? "Update service" : "Save service"}</button>
+              <button type="submit" disabled={saving} className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{saving ? "Saving…" : editingId ? "Update service" : "Save service"}</button>
               {editingId && <button type="button" onClick={startNew} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Cancel</button>}
             </div>
           </fieldset>
@@ -247,7 +247,7 @@ export default function ServicesEditor({ apiEndpoint }: { apiEndpoint: "/compani
               <li key={service._id} className={`flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md ${editingId === service._id ? "border-[#0b1f3b] ring-2 ring-[#FFD60A]/50" : service.featured ? "border-[#FFD60A]" : "border-gray-200"}`}>
                 <div className="relative aspect-[16/7] overflow-hidden bg-gradient-to-br from-[#0b1f3b] to-[#17345a]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- uploads are data URLs */}
-                  {service.image || service.videoPoster ? <img src={service.image || service.videoPoster} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <FaWrench className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 text-[#FFD60A]/80" aria-hidden />}
+                  {service.image || service.videoPoster ? <img loading="lazy" decoding="async" src={service.image || service.videoPoster} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <FaWrench className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 text-[#FFD60A]/80" aria-hidden />}
                   <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
                     {service.featured && <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD60A] px-2 py-0.5 text-[11px] font-bold text-[#0b1f3b]"><FaStar className="h-2.5 w-2.5" /> Featured</span>}
                     {service.emergency && <span className="rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-bold text-white">24/7</span>}

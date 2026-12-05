@@ -255,7 +255,7 @@ export default function MediaGallery({ images, videos }: MediaGalleryProps) {
         <div className="mt-3 flex items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Gallery pages">
             {Array.from({ length: pages }, (_, index) => (
-              <button key={index} type="button" role="tab" aria-selected={index === page} aria-label={`Show ${index * PER_PAGE + 1}–${Math.min(items.length, index * PER_PAGE + PER_PAGE)}`} onClick={() => setPage(index)} className={`h-2 rounded-full transition-all ${index === page ? "w-6 bg-[#0b1f3b]" : "w-2 bg-gray-300 hover:bg-gray-400"}`} />
+              <button key={index} type="button" role="tab" aria-selected={index === page} aria-label={`Show ${index * PER_PAGE + 1}–${Math.min(items.length, index * PER_PAGE + PER_PAGE)}`} onClick={() => setPage(index)} className={`h-2 rounded-full transition-all ${index === page ? "w-6 bg-[#FFD60A]" : "w-2 bg-gray-300 hover:bg-gray-400"}`} />
             ))}
           </div>
           <div className="flex shrink-0 items-center gap-2 text-xs text-gray-500">
@@ -271,7 +271,7 @@ export default function MediaGallery({ images, videos }: MediaGalleryProps) {
           <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 sm:px-6">
             <div className="flex gap-1.5 overflow-x-auto" role="tablist">
               {([["all", `All (${items.length})`], ["image", `Photos (${photoCount})`], ["video", `Videos (${videoCount})`]] as const).filter(([key]) => key === "all" || (key === "image" ? photoCount : videoCount)).map(([key, label]) => (
-                <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition ${tab === key ? "bg-[#0b1f3b] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}>{label}</button>
+                <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition ${tab === key ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}>{label}</button>
               ))}
             </div>
             <button type="button" onClick={() => setShowAll(false)} aria-label="Close" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-gray-700 hover:bg-gray-100"><FaTimes className="h-4 w-4" /></button>

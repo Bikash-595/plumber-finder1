@@ -19,8 +19,8 @@ export default function ReviewTabs({ tab, onTab, filter, onFilter, counts, googl
       {tab === "plumberfinder" && (
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="PlumberFinder review type">
           {([["all", "All platform reviews", counts.plumberfinder], ["directory", "Directory reviews", counts.directory], ["verified_booking", "Verified customers", counts.verified]] as const).map(([key, label, count]) => (
-            <button key={key} type="button" aria-pressed={filter === key} onClick={() => onFilter(key)} className={`rounded-full border px-3 py-1 text-xs font-semibold ${filter === key ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"}`}>
-              {label} <span className={filter === key ? "text-white/70" : "text-gray-400"}>{count}</span>
+            <button key={key} type="button" aria-pressed={filter === key} onClick={() => onFilter(key)} className={`rounded-full border px-3 py-1 text-xs font-semibold ${filter === key ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"}`}>
+              {label} <span className={filter === key ? "text-black/60" : "text-gray-400"}>{count}</span>
             </button>
           ))}
         </div>

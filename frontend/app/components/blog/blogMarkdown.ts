@@ -123,7 +123,7 @@ export function blogMarkdownToHtml(text: string): string {
     const cta = raw.match(/^\[\[cta:\s*([^|\]]+)\|\s*([^\]]+)\]\]$/i);
     if (cta) {
       const url = safeUrl(cta[2]); if (!url) return "";
-      return `<div class="my-6 text-center"><a href="${escapeHtml(url)}" class="inline-block rounded-full bg-[#f7672c] px-7 py-3 font-bold text-white no-underline shadow-sm transition hover:bg-[#e2551c]">${fmt(cta[1].trim())}</a></div>`;
+      return `<div class="my-6 text-center"><a href="${escapeHtml(url)}" class="inline-block rounded-full border border-gray-300 bg-white px-7 py-3 font-bold text-black no-underline shadow-sm transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">${fmt(cta[1].trim())}</a></div>`;
     }
     // YouTube embed — [[youtube:ID or URL]]
     const yt = raw.match(/^\[\[(?:youtube|embed):\s*([^\]]+)\]\]$/i);

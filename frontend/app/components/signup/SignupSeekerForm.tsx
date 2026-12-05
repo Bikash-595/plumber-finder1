@@ -115,7 +115,7 @@ export default function SignupSeekerForm({ onBack, onComplete, onVerificationReq
           <span>I agree to the <span className="font-semibold text-gray-800">Terms of Service</span> and <span className="font-semibold text-gray-800">Privacy Policy</span>.</span>
         </label>
         {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
-        <button type="submit" disabled={busy} className="w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-60">{busy ? "Creating your account…" : "Create account"}</button>
+        <button type="submit" disabled={busy} className="w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Creating your account…" : "Create account"}</button>
       </form>
     </>
   );

@@ -60,7 +60,7 @@ export default function PasswordForm({ hasPassword, ready, onChanged }: { hasPas
           {mismatch && <span className="mt-1 block text-xs text-red-600">Passwords don&apos;t match yet.</span>}
         </label>
         {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-        <button type="submit" disabled={busy || !ready} className="rounded-full bg-[#FFD60A] px-6 py-2.5 text-sm font-bold text-[#0b1f3b] shadow-sm transition hover:brightness-95 disabled:opacity-50">
+        <button type="submit" disabled={busy || !ready} className="rounded-full border border-gray-300 bg-white px-6 py-2.5 text-sm font-bold text-black shadow-sm transition disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">
           {busy ? "Saving…" : hasPassword ? "Update password" : "Set password"}
         </button>
       </form>

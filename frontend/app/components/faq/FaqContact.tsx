@@ -14,7 +14,7 @@ export default function FaqContact() {
       <div className="mt-6 flex flex-wrap justify-center gap-4">
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-6 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
+          className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-md transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
         >
           <FaHeadset className="h-4 w-4" />
           Contact Support

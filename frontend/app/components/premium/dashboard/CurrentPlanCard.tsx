@@ -50,7 +50,7 @@ export default function CurrentPlanCard({ subscription, busy, onCancel, onResume
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {subscription.canManageCard && <button type="button" disabled={busy} onClick={onManage} className={`${button} bg-[#FFD60A] text-[#0b1f3b]`}>Manage billing</button>}
+          {subscription.canManageCard && <button type="button" disabled={busy} onClick={onManage} className={`${button} border border-gray-300 bg-white text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]`}>Manage billing</button>}
           {subscription.cancelAtPeriodEnd
             ? <button type="button" disabled={busy} onClick={onResume} className={`${button} bg-white text-[#0b1f3b]`}>Keep my plan</button>
             : <button type="button" disabled={busy} onClick={onCancel} className={`${button} border border-white/30 text-white`}>Cancel renewal</button>}

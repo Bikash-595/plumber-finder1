@@ -4,7 +4,9 @@ import { findService, rankingPath } from "./intentParser.js";
 import { canonicalCitySlug, citiesByState } from "./locations.js";
 import { profileSuggestions } from "./providerSearch.js";
 import { hasActivePremium } from "./rankingEngine.js";
-import { rankingEntries } from "./rankingIndex.js";
+import { rankingEntries, rankingIndexVersion } from "./rankingIndex.js";
+import { queryCompletions } from "./queryCompletions.js";
+import { directoryVersion } from "../../shared/business/directoryCache.js";
 
 // Search-as-you-type suggestions from real data: states, major cities and cities providers are in, the services,
 // and provider names. "Best plumbers in New…" → New York, New Jersey, New Mexico, New Hampshire, New Orleans…
@@ -20,7 +22,7 @@ function typedPlace(q) {
 
 const nounFor = (service, verified) => (service ? service.noun : verified ? "Licensed Plumbers" : "Plumbers");
 
-export async function searchSuggestions(rawQuery) {
+export async function searchSuggestions(rawQuery, near = null) {
   const q = String(rawQuery ?? "").toLowerCase().replace(/\s+/g, " ").trimStart();
   if (q.trim().length < 2) return [];
   const service = findService(q)?.service ?? null;
@@ -89,13 +91,39 @@ export async function searchSuggestions(rawQuery) {
     }
   }
   // Profiles that match what's typed (prefix and typo tolerant), shown first like a shop's product suggestions.
-  const profiles = typed ? [] : (await profileSuggestions(q, 4)).map((item) => ({
+  // With the searcher's location, nearby profiles come first among good matches and show how far away they are.
+  const [found, completions] = await Promise.all([typed ? [] : profileSuggestions(q, 4, near), queryCompletions(q)]);
+  const profiles = found.map((item) => ({
     kind: "provider", label: item.name, url: item.url, hint: [item.city, item.stateCode].filter(Boolean).join(", ") || undefined,
     logo: item.logo ?? undefined, rating: item.reviewCount ? item.rating : undefined, reviewCount: item.reviewCount || undefined, verified: item.verified || undefined,
+    ...(typeof item.distanceMiles === "number" ? { distanceMiles: item.distanceMiles } : {}),
   }));
   // A name being typed ("kings cou") doesn't need the popular-places rankings; "best …" / "top …" / "… in" searches do.
   const rankingWords = /\b(best|top|plumbers?|plumbing|companies|in|near|rated|licensed|verified)\b/.test(q) || limit || service;
   // Words that are neither a ranking search nor a name ("zzqx") get no popular-place rankings either.
   const others = suggestions.filter((item) => !profiles.some((profile) => profile.url === item.url) && (rankingWords || item.kind !== "ranking"));
-  return [...profiles, ...others].slice(0, profiles.length + (profiles.length ? 6 : MAX));
+  // Word-by-word completions first (what you are probably typing), then profiles, then ranking and service pages.
+  return [...completions, ...profiles, ...others.slice(0, profiles.length ? 6 : MAX)];
+}
+
+// The same query from the same area gets the same suggestions: answers are kept for CACHE_MS (and dropped as soon as
+// the provider index changes), so typing — and other visitors typing the same thing — is answered from memory.
+const CACHE_MS = 60_000;
+const CACHE_MAX = 5000;
+const cache = new Map();
+
+export async function cachedSuggestions(rawQuery, near = null) {
+  const key = `${directoryVersion()}:${rankingIndexVersion()}|${String(rawQuery ?? "").toLowerCase().replace(/\s+/g, " ").trim()}|${near ? `${near.lat},${near.lng}` : ""}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.value;
+  const value = await searchSuggestions(rawQuery, near);
+  cache.delete(key);
+  cache.set(key, { at: Date.now(), value });
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+  return value;
+}
+
+/** Test helper. */
+export function clearSuggestionCache() {
+  cache.clear();
 }

@@ -39,7 +39,7 @@ export default function AboutCta() {
           {/* PRIMARY BUTTON (FIXED COLOR) */}
           <Link
             href="/find"
-              className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-black shadow-md transition hover:bg-[#e6c200]"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-md transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             Find a Plumber →
           </Link>
@@ -47,7 +47,7 @@ export default function AboutCta() {
           {/* SECONDARY BUTTON */}
           <Link
             href="/signup"
-              className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-black shadow-md transition hover:bg-[#e6c200]"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-md transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             List Your Business →
           </Link>

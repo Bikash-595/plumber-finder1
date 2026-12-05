@@ -49,13 +49,13 @@ export default function ResultsHeader({ viewMode, onViewModeChange, sort, onSort
         )}
         <button
           onClick={() => onViewModeChange("grid")}
-          className={`rounded-lg p-2 transition ${viewMode === "grid" ? "bg-[#FFD60A] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+          className={`rounded-lg p-2 transition ${viewMode === "grid" ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
         >
           <FaTh className="h-4 w-4" />
         </button>
         <button
           onClick={() => onViewModeChange("list")}
-          className={`rounded-lg p-2 transition ${viewMode === "list" ? "bg-[#FFD60A] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+          className={`rounded-lg p-2 transition ${viewMode === "list" ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
         >
           <FaList className="h-4 w-4" />
         </button>

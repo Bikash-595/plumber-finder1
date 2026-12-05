@@ -72,7 +72,7 @@ export default function VerifyEmailForm({ email, accountType, onVerified, onBack
         <OtpInput value={code} onChange={changeCode} disabled={busy} />
         {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>}
         {info && !error && <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">{info}</p>}
-        <button type="submit" disabled={busy || code.length !== 6} className="w-full rounded-xl bg-[#0b1f3b] py-3 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-50">{busy ? "Checking…" : "Verify email"}</button>
+        <button type="submit" disabled={busy || code.length !== 6} className="w-full rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-50">{busy ? "Checking…" : "Verify email"}</button>
       </form>
       <p className="mt-4 text-center text-sm text-gray-600">
         Didn&apos;t get it? Check spam, or{" "}

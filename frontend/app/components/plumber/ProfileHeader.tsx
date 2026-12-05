@@ -123,7 +123,7 @@ export default function ProfileHeader({ plumber }: { plumber: Plumber }) {
             {contacts.map(({ key, label, href, Icon, external, event, primary }) => (
               <a key={key} href={href} onClick={() => track(event)} title={label} aria-label={label}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`${iconButton} ${primary ? "bg-[#FFD60A] text-[#0b1f3b] shadow-sm hover:brightness-95" : "border border-gray-200 bg-white text-[#0b1f3b] hover:border-[#0b1f3b] hover:bg-[#0b1f3b] hover:text-white"}`}>
+                className={`${iconButton} ${primary ? "bg-white ring-2 ring-inset ring-[#FFD60A] text-black shadow-sm hover:bg-[#FFD60A]" : "border border-gray-200 bg-white text-[#0b1f3b] hover:border-[#0b1f3b] hover:bg-[#0b1f3b] hover:text-white"}`}>
                 <Icon className="h-[18px] w-[18px]" aria-hidden />
               </a>
             ))}

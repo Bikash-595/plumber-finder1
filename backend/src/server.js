@@ -6,6 +6,7 @@ import { backfillBookings } from "./shared/bookings/backfillBookings.js";
 import { migrateReviews } from "./reviews/services/migrations.js";
 import { startReviewScheduler } from "./reviews/services/scheduler.js";
 import { startPremiumScheduler } from "./premium/services/scheduler.js";
+import { startAccountScheduler } from "./auth/account/services/scheduler.js";
 
 const port = Number(process.env.PORT || 3300);
 
@@ -35,6 +36,7 @@ async function start() {
   });
   let stopReviewJobs = () => undefined;
   let stopPremiumJobs = () => undefined;
+  let stopAccountJobs = () => undefined;
   const ready = connectWithRetry().then(() => {
     // Older bookings get a reference and their plumber's account (once; a no-op afterwards).
     backfillBookings().then((count) => count && console.log(`Updated ${count} older booking(s) with references.`)).catch((error) => console.error("Booking backfill failed:", error.message));
@@ -44,6 +46,8 @@ async function start() {
     stopReviewJobs = startReviewScheduler();
     // Premium plans whose paid period is over lose their badge and top position.
     stopPremiumJobs = startPremiumScheduler();
+    // Accounts closed temporarily and not used again within 30 days are deleted for good.
+    stopAccountJobs = startAccountScheduler();
   });
   ready.catch((error) => {
     console.error("Unable to start the API:", error.message);
@@ -58,6 +62,7 @@ async function start() {
     stopping = true;
     stopReviewJobs();
     stopPremiumJobs();
+    stopAccountJobs();
     server.close(async () => {
       await disconnectDatabase().catch(() => undefined);
       process.exit(0);

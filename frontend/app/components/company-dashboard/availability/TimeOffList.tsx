@@ -18,7 +18,7 @@ export default function TimeOffList({ periods, onChange }: { periods: Availabili
         <label className="text-xs font-semibold text-gray-600">From<input type="date" min={today()} value={draft.start} onChange={(e) => setDraft({ ...draft, start: e.target.value, end: e.target.value > draft.end ? e.target.value : draft.end })} className={`${field} mt-1 block`} /></label>
         <label className="text-xs font-semibold text-gray-600">To<input type="date" min={draft.start} value={draft.end} onChange={(e) => setDraft({ ...draft, end: e.target.value })} className={`${field} mt-1 block`} /></label>
         <label className="min-w-40 flex-1 text-xs font-semibold text-gray-600">Reason (private)<input value={draft.reason} maxLength={120} onChange={(e) => setDraft({ ...draft, reason: e.target.value })} placeholder="e.g. Family holiday" className={`${field} mt-1 block w-full`} /></label>
-        <button type="button" onClick={add} disabled={periods.length >= 50} className="rounded-xl bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">Add days off</button>
+        <button type="button" onClick={add} disabled={periods.length >= 50} className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Add days off</button>
       </div>
       {periods.length === 0 ? <p className="text-sm text-gray-500">No days off planned.</p> : (
         <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200">

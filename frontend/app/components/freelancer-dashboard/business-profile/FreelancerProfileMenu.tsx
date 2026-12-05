@@ -16,7 +16,7 @@ export default function FreelancerProfileMenu() {
             key={slug}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${active ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:border-[#FFD60A] hover:bg-[#FFD60A]/10"}`}
+            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${active ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:border-[#FFD60A] hover:bg-[#FFD60A]/10"}`}
           >
             {label}
           </Link>

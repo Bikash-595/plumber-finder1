@@ -21,7 +21,7 @@ export default function ArticleSidebar({ plumber, post, email, setEmail }: { plu
             <div className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-700">
               <FaStar className="text-[#f7672c]" /> {plumber.rating} rating
             </div>
-            <Link href={plumberHref(plumber)} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f7672c] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#de5520]">
+            <Link href={plumberHref(plumber)} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
               View profile <FaArrowRight />
             </Link>
           </section>
@@ -50,7 +50,7 @@ export default function ArticleSidebar({ plumber, post, email, setEmail }: { plu
                 placeholder="Email address"
                 className="w-full rounded-full border border-white/20 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition focus:ring-2 focus:ring-[#f7672c]"
               />
-              <button type="submit" className="mt-3 w-full rounded-full bg-[#f7672c] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#de5520]">
+              <button type="submit" className="mt-3 w-full rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                 Subscribe
               </button>
             </form>

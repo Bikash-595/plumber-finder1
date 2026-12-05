@@ -137,7 +137,7 @@ export default function ServiceAreaCard({ area, index, open, services, defaultRa
                       <option value="">Choose one of your services…</option>
                       {available.map((name) => <option key={name} value={name}>{name}</option>)}
                     </select>
-                    <button type="button" onClick={addPicked} disabled={!pick} className="rounded-lg bg-[#0b1f3b] px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Add</button>
+                    <button type="button" onClick={addPicked} disabled={!pick} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Add</button>
                   </div>
                 )}
                 <div className="flex flex-col gap-2 sm:flex-row">

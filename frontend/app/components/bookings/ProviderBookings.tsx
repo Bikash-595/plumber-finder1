@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FaCalendarAlt, FaCheck, FaClock, FaEnvelope, FaHistory, FaMapMarkerAlt, FaPhoneAlt, FaRedo, FaSearch, FaTimes, FaUser } from "react-icons/fa";
 import { formatVisitDate, notificationsChanged, providerApi, statusInfo, timeAgo, type BookingList, type BookingStatus, type ProviderBase, type ProviderBooking } from "./bookingsApi";
 import MessageButton from "@/components/messages/MessageButton";
+import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 
 const contactWords = { phone: "a phone call", sms: "text messages", email: "email", anytime: "any time", morning: "mornings", afternoon: "afternoons", evening: "evenings" } as const;
 /** "text messages · evenings · Spanish" from the customer's saved preferences. */
@@ -138,7 +139,7 @@ export default function ProviderBookings({ base }: { base: ProviderBase }) {
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Booking status">
           {tabs.map(({ value, label }) => (
-            <button key={value} type="button" role="tab" aria-selected={tab === value} onClick={() => { setTab(value); setPage(1); }} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${tab === value ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"}`}>
+            <button key={value} type="button" role="tab" aria-selected={tab === value} onClick={() => { setTab(value); setPage(1); }} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${tab === value ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"}`}>
               {label}
               {counts && value !== "all" && counts[value] > 0 && <span className={`rounded-full px-1.5 text-xs ${value === "pending" ? "bg-red-500 text-white" : tab === value ? "bg-white/20" : "bg-gray-100 text-gray-600"}`}>{counts[value]}</span>}
             </button>
@@ -152,7 +153,7 @@ export default function ProviderBookings({ base }: { base: ProviderBase }) {
 
       {notice && <p role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">{notice}</p>}
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
-      {loading && !list && <p className="py-10 text-center text-sm text-gray-500">Loading bookings…</p>}
+      {loading && !list && <SkeletonRows rows={4} className="h-24" />}
       {!loading && list && bookings.length === 0 && (
         <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center text-sm text-gray-500">
           {tab === "pending" ? "No new requests. When a customer books you, it appears here and you get a notification." : "No bookings here yet."}
@@ -261,7 +262,7 @@ export default function ProviderBookings({ base }: { base: ProviderBase }) {
                 {(booking.status === "scheduled" || booking.status === "in_progress") && !isPanel && (
                   <>
                     {booking.status === "scheduled" && <button type="button" disabled={busy} onClick={() => respond(booking, "start")} className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-800 hover:bg-indigo-100 disabled:opacity-60">Start job</button>}
-                    <button type="button" disabled={busy} onClick={() => respond(booking, "complete")} className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60"><FaCheck className="h-3 w-3" /> Mark as done</button>
+                    <button type="button" disabled={busy} onClick={() => respond(booking, "complete")} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60"><FaCheck className="h-3 w-3" /> Mark as done</button>
                     <button type="button" onClick={() => open(booking, "cancel")} className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Cancel booking</button>
                   </>
                 )}

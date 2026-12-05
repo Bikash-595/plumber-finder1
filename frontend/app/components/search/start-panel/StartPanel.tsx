@@ -98,10 +98,10 @@ export default function StartPanel({ onClose, onQueryChange, onSubmitQuery }: Pi
         </div>
       )}
 
-      <Link href="/services/emergency-plumbing" onClick={onClose} className="group flex items-center gap-3 bg-[#0b1f3b] px-5 py-3 text-white md:px-6">
+      <Link href="/services/emergency-plumbing" onClick={onClose} className="group flex items-center gap-3 border border-gray-300 bg-white px-5 py-3 text-black md:px-6 hover:border-[#FFD60A] hover:bg-[#FFD60A]">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#FFD60A] text-[#0b1f3b]"><FaBolt className="h-3.5 w-3.5" aria-hidden /></span>
-        <span className="min-w-0 flex-1 text-sm"><b>Plumbing emergency?</b> <span className="text-white/70">See plumbers available 24/7</span></span>
-        <FaArrowRight className="h-3 w-3 text-[#FFD60A] transition group-hover:translate-x-0.5" aria-hidden />
+        <span className="min-w-0 flex-1 text-sm"><b>Plumbing emergency?</b> <span className="text-black/70">See plumbers available 24/7</span></span>
+        <FaArrowRight className="h-3 w-3 text-black transition group-hover:translate-x-0.5" aria-hidden />
       </Link>
     </div>
   );

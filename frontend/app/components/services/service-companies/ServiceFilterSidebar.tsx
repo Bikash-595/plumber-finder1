@@ -20,7 +20,7 @@ export default function ServiceFilterSidebar({ selectedSlug, counts }: { selecte
                 aria-current={isSelected ? "page" : undefined}
                 className={`flex items-center gap-3 whitespace-nowrap rounded-xl border px-3 py-2 text-sm font-medium transition-colors ${
                   isSelected
-                    ? "border-yellow-400 bg-yellow-400 text-gray-950"
+                    ? "border-yellow-400 bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-gray-950"
                     : "border-gray-100 text-black hover:bg-yellow-100 hover:text-gray-950"
                 }`}
               >

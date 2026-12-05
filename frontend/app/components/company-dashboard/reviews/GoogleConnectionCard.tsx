@@ -90,7 +90,7 @@ export default function GoogleConnectionCard() {
                     <li key={c.placeId} className="flex items-center justify-between gap-3 py-2 text-sm">
                       <span className="min-w-0"><span className="font-semibold text-gray-900">{c.name}</span><span className="block text-xs text-gray-500">{c.address}{c.rating ? ` · ${c.rating}★ (${c.userRatingCount})` : ""}</span>
                         {c.matchedOn && c.matchedOn.length > 0 && <span className="text-[11px] font-semibold text-emerald-700">Same {c.matchedOn.join(" and ")} as your listing</span>}</span>
-                      <button type="button" disabled={busy} onClick={() => connect(c.placeId)} className="shrink-0 rounded-lg bg-[#0b1f3b] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-60">This is my business</button>
+                      <button type="button" disabled={busy} onClick={() => connect(c.placeId)} className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-bold text-black disabled:opacity-60 hover:border-[#FFD60A] hover:bg-[#FFD60A]">This is my business</button>
                     </li>
                   ))}
                 </ul>

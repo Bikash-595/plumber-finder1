@@ -34,7 +34,7 @@ export default function CompanyQuotes() {
   return (
     <div className="space-y-6">
       <PageHeader icon={FaFileInvoiceDollar} title="Quotes" description="Send itemised estimates. When a customer accepts, the total becomes the booking's price."
-        actions={<button type="button" onClick={() => setBuilder({})} className="inline-flex items-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-bold text-[#0b1f3b] hover:brightness-95"><FaPlus className="h-3 w-3" /> New quote</button>} />
+        actions={<button type="button" onClick={() => setBuilder({})} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> New quote</button>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard label="Waiting for customers" icon={FaHourglassHalf} tone="warning" loading={loading} value={data?.counts?.sent ?? "–"} hint={data?.value ? `${formatMoney(data.value.open)} open` : undefined} />
         <KpiCard label="Accepted" icon={FaCheckCircle} tone="success" loading={loading} value={data?.counts?.accepted ?? "–"} hint={data?.value ? `${formatMoney(data.value.won)} won` : undefined} />

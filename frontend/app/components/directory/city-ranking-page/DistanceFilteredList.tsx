@@ -15,7 +15,7 @@ export default function DistanceFilteredList({ items, cityName }: { items: Ranke
   const measured = items.some((item) => item.distanceMiles !== undefined);
   // Providers without a mapped location stay visible (they list the city in their service area).
   const shown = within === null ? items : items.filter((item) => item.distanceMiles === undefined || item.distanceMiles <= within);
-  const button = (active: boolean) => `rounded-full px-3 py-1.5 text-xs font-bold transition ${active ? "bg-[#0b1f3b] text-white" : "bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:ring-[#0b1f3b]"}`;
+  const button = (active: boolean) => `rounded-full px-3 py-1.5 text-xs font-bold transition ${active ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:ring-[#0b1f3b]"}`;
   return (
     <div>
       {measured && (

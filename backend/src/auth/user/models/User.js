@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
+import { deactivationFields } from "../../account/config/accountClosure.js";
 
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 120 },
@@ -27,6 +28,7 @@ const userSchema = new mongoose.Schema({
   avatarUrl: { type: String, trim: true },
   // Bumped on sign-out and password change; older tokens stop working (auth/shared/services/sessions.js).
   tokenVersion: { type: Number, default: 0 },
+  ...deactivationFields,
   role: { type: String, default: "user", immutable: true },
   accountType: { type: String, default: "user", immutable: true },
 }, { timestamps: true });

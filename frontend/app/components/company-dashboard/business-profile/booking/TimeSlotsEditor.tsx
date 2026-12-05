@@ -67,7 +67,7 @@ export default function TimeSlotsEditor({ apiEndpoint }: { apiEndpoint: "/compan
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <label className="text-xs font-semibold text-gray-600">From<select value={from} onChange={(e) => setFrom(e.target.value)} className={`${field} mt-1 block`}>{TIMES.map((t) => <option key={t}>{t}</option>)}</select></label>
         <label className="text-xs font-semibold text-gray-600">To<select value={to} onChange={(e) => setTo(e.target.value)} className={`${field} mt-1 block`}>{TIMES.map((t) => <option key={t}>{t}</option>)}</select></label>
-        <button type="button" onClick={add} className="inline-flex items-center gap-1.5 rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white"><FaPlus className="h-3 w-3" /> Add time</button>
+        <button type="button" onClick={add} className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add time</button>
       </div>
 
       {slots.length > 0 ? (
@@ -88,7 +88,7 @@ export default function TimeSlotsEditor({ apiEndpoint }: { apiEndpoint: "/compan
 
       <div className="mt-5"><NoticeMessage notice={notice} /></div>
       <div className="mt-4 flex gap-3">
-        <button type="button" disabled={busy || !dirty} onClick={save} className="rounded-xl bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50">{busy ? "Saving…" : "Save visit times"}</button>
+        <button type="button" disabled={busy || !dirty} onClick={save} className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Saving…" : "Save visit times"}</button>
         {dirty && <button type="button" onClick={() => setSlots(saved)} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Discard changes</button>}
       </div>
     </section>

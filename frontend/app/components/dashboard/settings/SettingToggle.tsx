@@ -7,7 +7,7 @@ export default function SettingToggle({ label, description, checked, onChange, d
         <p className="text-sm text-gray-500">{description}</p>
       </div>
       <button type="button" role="switch" aria-checked={checked} aria-label={label} disabled={disabled} onClick={onChange}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A] focus-visible:ring-offset-2 ${checked ? "bg-[#0b1f3b]" : "bg-gray-300"} disabled:cursor-not-allowed disabled:opacity-50`}>
+        className={`relative h-7 w-12 shrink-0 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A] focus-visible:ring-offset-2 ${checked ? "bg-[#FFD60A]" : "bg-gray-300"} disabled:cursor-not-allowed disabled:opacity-50`}>
         <span className={`absolute top-1 h-5 w-5 rounded-full shadow transition-all ${checked ? "left-6 bg-[#FFD60A]" : "left-1 bg-white"}`} />
       </button>
     </div>

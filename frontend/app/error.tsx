@@ -19,7 +19,7 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
           <button
             onClick={() => reset()}
-            className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
           >
             Try again
           </button>

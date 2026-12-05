@@ -15,7 +15,7 @@ export default function RecordSummary({ record, fields }: { record: Record<strin
   const flags = fields.filter((field) => field.type === "checkbox" && record[field.name] === true);
 
   return <div className="flex min-w-0 gap-3">
-    {media && <img src={media} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" />}
+    {media && <img loading="lazy" decoding="async" src={media} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" />}
     <div className="min-w-0">
       <p className="break-words font-semibold text-gray-900">{headingField ? text(record[headingField.name]) : "Untitled"}</p>
       {rest.slice(0, 4).map((field) => <p key={field.name} className="mt-0.5 line-clamp-2 break-words text-xs text-gray-500"><span className="font-semibold text-gray-600">{field.label}:</span> {text(record[field.name])}</p>)}

@@ -12,7 +12,7 @@ export default function ServicesQuoteCta({ name, profileHref }: { name: string; 
           <p className="mt-1 text-sm text-white/70">Describe the problem and {name} will tell you what&apos;s needed and what it costs — free, with no commitment.</p>
         </div>
       </div>
-      <Link href={`${profileHref}#booking`} className="shrink-0 rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-extrabold text-[#0b1f3b] hover:bg-[#f5c400]">Ask for a free quote</Link>
+      <Link href={`${profileHref}#booking`} className="shrink-0 rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-extrabold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Ask for a free quote</Link>
     </section>
   );
 }

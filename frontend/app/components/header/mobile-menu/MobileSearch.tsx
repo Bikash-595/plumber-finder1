@@ -24,11 +24,11 @@ export default function MobileSearch({ search, autoFocus }: { search: HeaderSear
           placeholder="Search plumbers or services"
           className="h-12 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-24 text-base text-slate-800 placeholder-slate-400 focus:border-[#FFD60A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#FFD60A]/25"
         />
-        <button type="submit" className="absolute right-1.5 top-1/2 h-9 -translate-y-1/2 rounded-full bg-[#0b1f3b] px-4 text-sm font-semibold text-white">Search</button>
+        <button type="submit" className="absolute right-1.5 top-1/2 h-9 -translate-y-1/2 rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Search</button>
       </form>
       {query.trim().length >= 2 && (
         <div className="mt-2 rounded-2xl border border-slate-200 bg-white md:hidden">
-          <SmartSuggestionList id="mobile-suggestions" items={smart.items} active={smart.active} loading={smart.loading} settled={smart.settled} query={query} onPick={pick} onHover={smart.setActive} onSearch={() => submit(null)} />
+          <SmartSuggestionList id="mobile-suggestions" items={smart.items} active={smart.active} loading={smart.loading} settled={smart.settled} query={query} onPick={pick} onHover={smart.setActive} onFill={setQuery} onSearch={() => submit(null)} />
         </div>
       )}
     </>

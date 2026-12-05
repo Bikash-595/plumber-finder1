@@ -19,7 +19,7 @@ export default function PremiumNotice({ data }: { data: RankingPage }) {
       </div>
       <div className="flex shrink-0 gap-2">
         {otherProviders > 0 && <Link href={page.allPath} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#0b1f3b] hover:bg-slate-50">See all plumbers</Link>}
-        <Link href="/add-business" className="rounded-xl bg-[#0b1f3b] px-3 py-2 text-sm font-bold text-white hover:bg-[#17345a]">Become premium</Link>
+        <Link href="/add-business" className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Become premium</Link>
       </div>
     </div>
   );

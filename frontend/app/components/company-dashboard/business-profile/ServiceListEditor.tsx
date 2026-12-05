@@ -26,7 +26,7 @@ export default function ServiceListEditor({ label, hint, placeholder, value, onC
       {hint && <p className="mt-0.5 text-xs text-gray-500">{hint}</p>}
       <div className="mt-1.5 flex gap-2">
         <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} maxLength={maxLength} placeholder={placeholder} aria-label={label} className={input} />
-        <button type="button" onClick={add} disabled={!text.trim() || value.length >= max} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0b1f3b] px-3 text-sm font-bold text-white disabled:opacity-40"><FaPlus className="h-3 w-3" /> Add</button>
+        <button type="button" onClick={add} disabled={!text.trim() || value.length >= max} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add</button>
       </div>
       {value.length > 0 && (
         <ol className="mt-2 space-y-1.5">

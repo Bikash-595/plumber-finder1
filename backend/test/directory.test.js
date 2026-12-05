@@ -27,6 +27,8 @@ async function company({ name, city, state, services = ["Leak Repair"], phone, w
   return { token, id: listing._id, slug: listing.slug, account: account._id };
 }
 const { resetPageSettings } = await import("../src/directory/services/pageSettings.js");
+const { completionUrl } = await import("../src/directory/services/queryCompletions.js");
+const { milesBetween } = await import("../src/directory/services/providerSearch.js");
 const fresh = () => { resetRankingIndex(); clearRankingResults(); resetRankingConfigCache(); resetPageSettings(); };
 const inDays = (days) => new Date(Date.now() + days * 864e5);
 const makePremium = (id, tier = "premium", until = inDays(30)) => CompanyListing.updateOne({ _id: id }, { $set: { premium: { tier, rank: tier === "elite" ? 2 : 1, until } } });
@@ -279,6 +281,28 @@ describe("locations and suggestions", () => {
     assert.ok((await labels("top 10 plumbers in cal")).includes("Top 10 plumbers in California"));
     assert.ok((await labels("kings plumb")).some((label) => label.startsWith("Kings Plumbing")));
     assert.deepEqual(await labels("a"), [], "nothing for one letter");
+  });
+
+  test("word-by-word completions come first and open the right search", async () => {
+    const items = (await api("GET", "/api/search/suggestions?q=drain%20c")).body.data;
+    const completions = items.filter((item) => item.kind === "query");
+    assert.ok(completions.length >= 1);
+    assert.equal(items[0].kind, "query", "completions lead the list");
+    assert.ok(completions.every((item) => item.label.split(" ").some((word) => word.startsWith("c"))));
+    assert.ok(completions.some((item) => item.label === "drain cleaning"));
+    assert.ok((await api("GET", "/api/search/suggestions?q=dra%20cle")).body.data.some((item) => item.label === "drain cleaning"), "each typed word starts a word");
+    assert.equal(completionUrl("drain cleaning near me"), "/find?search=drain%20cleaning&sort=nearest");
+    assert.equal(completionUrl("best plumbers"), "/find?search=best%20plumbers&sort=rating");
+    assert.equal(completionUrl("leak repair"), "/find?search=leak%20repair");
+  });
+
+  test("distances and a bad ?near are handled", async () => {
+    const brooklyn = { lat: 40.65, lng: -73.95 };
+    const austin = { lat: 30.27, lng: -97.74 };
+    assert.ok(Math.abs(milesBetween(brooklyn, austin) - 1515) < 40);
+    assert.equal(milesBetween(brooklyn, brooklyn), 0);
+    assert.equal((await api("GET", "/api/search/suggestions?q=kings&near=abc")).status, 200);
+    assert.equal((await api("GET", "/api/search/suggestions?q=kings&near=40.65,-73.95")).status, 200);
   });
 });
 

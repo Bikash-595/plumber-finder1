@@ -7,6 +7,7 @@ import { NoticeMessage, type Notice } from "./SavedItems";
 import ServiceAreaCard, { hasPoint, type AreaDraft } from "./ServiceAreaCard";
 import ServiceAreaMap from "@/components/plumber/ServiceAreaMap";
 import { API_BASE_URL } from "@/components/utils/apiClient";
+import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 
 type SavedArea = { name: string; address?: string | null; services?: string[]; radius?: number | null; latitude?: number | null; longitude?: number | null };
 type Saved = { branchLocation?: string | null; radius?: number | null; latitude?: number | null; longitude?: number | null; areaDetails?: SavedArea[] };
@@ -217,7 +218,7 @@ export default function ServiceAreasForm({ apiEndpoint, servicesEndpoint }: Prop
       <h1 className="mt-2 text-2xl font-bold text-gray-900">Service Areas</h1>
       <p className="mt-2 max-w-3xl text-sm text-gray-500">Add every area you serve. Each one has its own location, radius, services, and map. Customers pick an area on your profile to see where you work and what you offer there.</p>
 
-      {mode === "loading" && <p className="mt-7 rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">Loading your service areas…</p>}
+      {mode === "loading" && <div className="mt-7"><SkeletonRows rows={4} className="h-14" /></div>}
 
       {mode === "view" && saved && (
         <div className="mt-7 rounded-xl border border-gray-200">
@@ -262,7 +263,7 @@ export default function ServiceAreasForm({ apiEndpoint, servicesEndpoint }: Prop
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="font-bold text-gray-900">Service areas <span className="font-medium text-gray-400">({areas.filter((area) => area.name.trim()).length})</span></h2>
-                  <button type="button" onClick={addArea} className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a]"><FaPlus className="h-3 w-3" /> Add service area</button>
+                  <button type="button" onClick={addArea} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add service area</button>
                 </div>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                   <input value={quickAdd} onChange={(e) => setQuickAdd(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); quickAddAreas(); } }} placeholder="Quick add several: Plano, Irving, Frisco" aria-label="New areas, separated by commas" className={`${inputClass} mt-0 flex-1`} />
@@ -301,7 +302,7 @@ export default function ServiceAreasForm({ apiEndpoint, servicesEndpoint }: Prop
           </fieldset>
           <NoticeMessage notice={notice} />
           <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5">
-            <button type="submit" disabled={busy} className="rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : saved ? "Update" : "Save"}</button>
+            <button type="submit" disabled={busy} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : saved ? "Update" : "Save"}</button>
             {saved && <button type="button" onClick={() => { load(saved); setMode("view"); setNotice(null); }} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Cancel</button>}
           </div>
         </form>

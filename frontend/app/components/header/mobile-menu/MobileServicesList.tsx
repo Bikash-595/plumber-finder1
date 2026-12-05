@@ -13,8 +13,8 @@ export default function MobileServicesList({ pathname, onNavigate }: { pathname:
           const active = isActivePath(pathname, `/services/${service.slug}`);
           return (
             <li key={service.slug}>
-              <Link href={`/services/${service.slug}`} onClick={onNavigate} className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition ${active ? "bg-[#FFD60A]/20 font-semibold text-[#0b1f3b]" : "text-slate-700 hover:bg-white"}`}>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-[#0b1f3b]">
+              <Link href={`/services/${service.slug}`} onClick={onNavigate} className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition ${active ? "bg-white font-semibold text-black shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:bg-[#FFD60A] hover:text-black active:bg-[#FFD60A] active:text-black"}`}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-black">
                   <ServiceIcon slug={service.slug} className="h-3.5 w-3.5" />
                 </span>
                 {service.name}
@@ -23,7 +23,7 @@ export default function MobileServicesList({ pathname, onNavigate }: { pathname:
           );
         })}
       </ul>
-      <Link href="/services" onClick={onNavigate} className="mt-1 flex items-center gap-2 px-2.5 py-2 text-sm font-semibold text-[#0b1f3b]">
+      <Link href="/services" onClick={onNavigate} className="mt-1 flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-semibold text-black hover:bg-[#FFD60A] active:bg-[#FFD60A]">
         View all services <FaArrowRight className="h-3 w-3" aria-hidden />
       </Link>
     </div>

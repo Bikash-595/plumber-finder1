@@ -202,7 +202,7 @@ export default function PlumberFinderFooter() {
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-center">
               <Link
                 href="/find"
-                className="rounded-full bg-[#FFD60A] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
+                className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-black shadow-sm transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
               >
                 Find Plumber
               </Link>

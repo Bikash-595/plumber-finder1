@@ -43,7 +43,7 @@ export default function ProfileVisitors() {
           <h1 className="text-2xl font-extrabold text-[#0b1f3b]">Profile Visitors</h1>
           <p className="mt-1 text-sm text-gray-500">Who viewed your profile, how many times, and when. Repeat visitors are highlighted.</p>
         </div>
-        <button type="button" onClick={() => exportVisitorsExcel(shown)} disabled={!shown.length} className="inline-flex items-center gap-2 rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#17345a] disabled:opacity-50">
+        <button type="button" onClick={() => exportVisitorsExcel(shown)} disabled={!shown.length} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-50">
           <FaDownload className="h-3.5 w-3.5" aria-hidden /> Export to Excel
         </button>
       </div>
@@ -51,9 +51,9 @@ export default function ProfileVisitors() {
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {tiles.map((tile) => (
           <button key={tile.key} type="button" onClick={() => setFilter(tile.key)} aria-pressed={filter === tile.key}
-            className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${filter === tile.key ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white hover:border-[#0b1f3b]/30"}`}>
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${filter === tile.key ? "bg-white/15 text-[#FFD60A]" : "bg-[#FFD60A]/20 text-[#0b1f3b]"}`}><tile.icon className="h-4 w-4" aria-hidden /></span>
-            <span><span className="block text-xl font-extrabold tabular-nums">{tile.value}</span><span className={`block text-xs ${filter === tile.key ? "text-white/70" : "text-gray-500"}`}>{tile.label}</span></span>
+            className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${filter === tile.key ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white hover:border-[#0b1f3b]/30"}`}>
+            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${filter === tile.key ? "bg-black/10 text-black" : "bg-[#FFD60A]/20 text-[#0b1f3b]"}`}><tile.icon className="h-4 w-4" aria-hidden /></span>
+            <span><span className="block text-xl font-extrabold tabular-nums">{tile.value}</span><span className={`block text-xs ${filter === tile.key ? "text-black/60" : "text-gray-500"}`}>{tile.label}</span></span>
           </button>
         ))}
       </div>

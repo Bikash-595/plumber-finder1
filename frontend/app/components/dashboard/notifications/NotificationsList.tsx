@@ -59,7 +59,7 @@ export default function NotificationsList() {
     <div className="space-y-6">
       <PageHeader icon={FaBell} title="Notifications"
         description={list.loading ? "Loading…" : unread > 0 ? `You have ${unread} unread notification${unread === 1 ? "" : "s"}.` : "You're all caught up."}
-        actions={unread > 0 && <button type="button" onClick={markAll} className="inline-flex items-center gap-2 rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17345a]"><FaCheckDouble className="h-3.5 w-3.5" /> Mark all as read</button>} />
+        actions={unread > 0 && <button type="button" onClick={markAll} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaCheckDouble className="h-3.5 w-3.5" /> Mark all as read</button>} />
 
       <FilterTabs label="Filter notifications" value={filter} onChange={setFilter} options={filters.map((option) => (option.value === "unread" ? { ...option, count: unread } : option))} />
       <Notice>{list.error}</Notice>

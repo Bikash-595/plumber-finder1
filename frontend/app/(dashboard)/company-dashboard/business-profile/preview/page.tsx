@@ -19,6 +19,7 @@ import BookingWidget from "@/components/plumber/BookingWidget";
 import { fetchLiveProfile } from "@/components/find/companyListing";
 import type { Plumber } from "@/components/find/types";
 import { useOwnListing } from "@/components/company-dashboard/business-profile/useOwnListing";
+import ProfileSkeleton from "@/components/loading/ProfileSkeleton";
 
 /** The company's own public profile, rendered with the same components customers see. */
 export default function Page() {
@@ -30,7 +31,7 @@ export default function Page() {
     fetchLiveProfile(listing.slug).then(setPlumber);
   }, [listing]);
 
-  if (listing === undefined || (listing && plumber === undefined)) return <p className="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">Loading your profile preview…</p>;
+  if (listing === undefined || (listing && plumber === undefined)) return <ProfileSkeleton />;
   if (!listing || !plumber) {
     return <p className="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center text-sm text-gray-600">{listing && !listing.isPublished ? "Your listing is hidden by an admin, so there is nothing to preview." : <>Your profile has no public page yet. <Link href="/company-dashboard/business-profile/header-profile" className="font-bold text-[#0b1f3b] underline">Save your Company Profile</Link> to create one.</>}</p>;
   }

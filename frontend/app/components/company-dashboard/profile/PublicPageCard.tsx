@@ -16,7 +16,7 @@ export default function PublicPageCard({ listing }: { listing: ListingSummary | 
         <FaGlobe className="mx-auto h-6 w-6 text-gray-400" />
         <p className="mt-2 font-semibold text-gray-900">No public listing yet</p>
         <p className="text-sm text-gray-500">Fill in your profile to appear in the PlumberFinder directory.</p>
-        <Link href={editorHref("header-profile")} className="mt-4 inline-block rounded-full bg-[#FFD60A] px-5 py-2 text-sm font-bold text-[#0b1f3b]">Start your profile</Link>
+        <Link href={editorHref("header-profile")} className="mt-4 inline-block rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Start your profile</Link>
       </section>
     );
   }
@@ -28,7 +28,7 @@ export default function PublicPageCard({ listing }: { listing: ListingSummary | 
     <section className="flex flex-col gap-4 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
       {listing.logo
         // eslint-disable-next-line @next/next/no-img-element -- logos are uploads (data URLs) or any allowed host
-        ? <img src={listing.logo} alt="" className="h-16 w-16 shrink-0 rounded-2xl border border-gray-100 object-cover" />
+        ? <img loading="lazy" decoding="async" src={listing.logo} alt="" className="h-16 w-16 shrink-0 rounded-2xl border border-gray-100 object-cover" />
         : <UserAvatar name={listing.name} size={64} className="!rounded-2xl" />}
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 text-lg font-bold text-gray-900">{listing.name}
@@ -39,7 +39,7 @@ export default function PublicPageCard({ listing }: { listing: ListingSummary | 
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={copy} className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">{copied ? <FaCheck className="h-3 w-3 text-emerald-600" /> : <FaCopy className="h-3 w-3" />}{copied ? "Copied" : "Copy link"}</button>
-        <a href={path} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0b1f3b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17345a]">View <FaExternalLinkAlt className="h-3 w-3" /></a>
+        <a href={path} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">View <FaExternalLinkAlt className="h-3 w-3" /></a>
       </div>
     </section>
   );

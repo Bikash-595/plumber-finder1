@@ -90,16 +90,16 @@ export default function ServiceAreaMap({ areas, services, ownerName, baseName = 
 
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Service areas">
         {baseName && (
-          <button type="button" role="tab" aria-selected={!active} onClick={() => select(null)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${!active ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:border-[#FFD60A]"}`}>
+          <button type="button" role="tab" aria-selected={!active} onClick={() => select(null)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${!active ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:border-[#FFD60A]"}`}>
             <FaMapPin className="h-2.5 w-2.5" /> Base: {baseName}
           </button>
         )}
         {visibleAreas.map((area) => {
           const on = active?.name === area.name;
           return (
-            <button key={area.name} type="button" role="tab" aria-selected={on} onClick={() => select(area.name)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-gray-50 text-gray-700 hover:border-[#FFD60A]"}`}>
-              <FaMapPin className={`h-2.5 w-2.5 ${on ? "text-[#FFD60A]" : "text-[#f7672c]"}`} /> {area.name}
-              <span className={`rounded-full px-1.5 text-[10px] ${on ? "bg-white/20" : "bg-white text-gray-500"}`}>{area.services.length || "All"} · {radiusOf(area)} mi</span>
+            <button key={area.name} type="button" role="tab" aria-selected={on} onClick={() => select(area.name)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-gray-50 text-gray-700 hover:border-[#FFD60A]"}`}>
+              <FaMapPin className={`h-2.5 w-2.5 ${on ? "text-black" : "text-[#f7672c]"}`} /> {area.name}
+              <span className={`rounded-full px-1.5 text-[10px] ${on ? "bg-black/10" : "bg-white text-gray-500"}`}>{area.services.length || "All"} · {radiusOf(area)} mi</span>
             </button>
           );
         })}

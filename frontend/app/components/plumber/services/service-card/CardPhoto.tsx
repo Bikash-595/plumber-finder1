@@ -15,7 +15,7 @@ export default function CardPhoto({ service, linked }: { service: ServiceDetail;
       ) : service.poster ? (
         // YouTube's stills have black bars above and below the picture, so they're zoomed in to crop them.
         // eslint-disable-next-line @next/next/no-img-element -- YouTube stills come from i.ytimg.com
-        <img src={service.poster} alt="" className="h-full w-full scale-[1.34] object-cover transition duration-500 group-hover:scale-[1.4]" />
+        <img loading="lazy" decoding="async" src={service.poster} alt="" className="h-full w-full scale-[1.34] object-cover transition duration-500 group-hover:scale-[1.4]" />
       ) : (
         <span className="absolute inset-0 grid place-items-center bg-[radial-gradient(90%_90%_at_100%_0%,#2a4d7d_0%,transparent_60%),linear-gradient(150deg,#0b1f3b,#14305a)]">
           <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#FFD60A] shadow-lg shadow-black/25 transition duration-300 group-hover:scale-110">{serviceIcon(`${service.name} ${service.category ?? ""}`, "h-6 w-6 text-[#0b1f3b]")}</span>

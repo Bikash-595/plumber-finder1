@@ -52,7 +52,7 @@ export default function ServiceGallery({ images, videos = [], name }: { images: 
           ) : (
             <button type="button" onClick={() => setPlaying(index)} aria-label={`Play ${name} video`} className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnails come from i.ytimg.com */}
-              <img src={youtubeThumbnail(current.youtube)} alt="" className="h-full w-full scale-[1.34] object-cover" />
+              <img loading="lazy" decoding="async" src={youtubeThumbnail(current.youtube)} alt="" className="h-full w-full scale-[1.34] object-cover" />
               <span className="absolute inset-0 grid place-items-center bg-black/25"><span className="grid h-20 w-20 place-items-center rounded-full bg-white/95 text-[#0b1f3b] shadow-2xl"><FaPlay className="ml-1 h-7 w-7" /></span></span>
             </button>
           )
@@ -77,7 +77,7 @@ export default function ServiceGallery({ images, videos = [], name }: { images: 
         <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item, i) => (
             <li key={i} className="w-20 shrink-0 sm:w-24">
-              <button type="button" onClick={() => go(i)} aria-label={item.kind === "image" ? `Show photo ${i + 1}` : `Show video ${i - images.length + 1}`} aria-current={i === index} className={`relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-900 ${i === index ? "ring-2 ring-[#FFD60A] ring-offset-2" : "opacity-70 hover:opacity-100"}`}>
+              <button type="button" onClick={() => go(i)} aria-label={item.kind === "image" ? `Show photo ${i + 1}` : `Show video ${i - images.length + 1}`} aria-current={i === index} className={`relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-gray-300 bg-white hover:border-[#FFD60A] hover:bg-[#FFD60A] ${i === index ? "ring-2 ring-[#FFD60A] ring-offset-2" : "opacity-70 hover:opacity-100"}`}>
                 <MediaThumb item={item} />
               </button>
             </li>

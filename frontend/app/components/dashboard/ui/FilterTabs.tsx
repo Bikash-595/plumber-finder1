@@ -6,9 +6,9 @@ export default function FilterTabs<V extends string>({ options, value, onChange,
         const active = option.value === value;
         return (
           <button key={option.value} type="button" role="tab" aria-selected={active} onClick={() => onChange(option.value)}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${active ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"}`}>
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${active ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"}`}>
             {option.label}
-            {option.count !== undefined && <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-white/15 text-white" : "bg-gray-100 text-gray-600"}`}>{option.count}</span>}
+            {option.count !== undefined && <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-black/10 text-black" : "bg-gray-100 text-gray-600"}`}>{option.count}</span>}
           </button>
         );
       })}

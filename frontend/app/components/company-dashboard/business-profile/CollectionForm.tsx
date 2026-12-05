@@ -150,7 +150,7 @@ export default function CollectionForm({ section, title, description, itemName, 
         })}
       </fieldset>
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="submit" disabled={saving || loading} className="rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{saving ? "Saving…" : editingId ? `Update ${noun}` : `Add ${noun}`}</button>
+        <button type="submit" disabled={saving || loading} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{saving ? "Saving…" : editingId ? `Update ${noun}` : `Add ${noun}`}</button>
         {(editingId || startedTyping) && <button type="button" onClick={() => { resetForm(); setNotice(null); }} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-white">{editingId ? "Cancel edit" : "Clear form"}</button>}
       </div>
     </form>

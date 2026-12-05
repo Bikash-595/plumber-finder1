@@ -177,7 +177,7 @@ export default function SearchHero({ onSearch, initialFilters = {} }: SearchHero
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-[#FFD60A] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
+                className="rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-black shadow-md transition hover:border-[#FFD60A] hover:bg-[#FFD60A]"
               >
                 Find Plumbers
               </button>

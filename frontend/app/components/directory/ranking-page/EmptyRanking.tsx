@@ -16,7 +16,7 @@ export default function EmptyRanking({ data }: { data: RankingPage }) {
         We only rank real premium businesses.{data.otherProviders > 0 ? ` ${data.otherProviders} other plumber${data.otherProviders === 1 ? " is" : "s are"} listed here in the full directory.` : ""} Try another location or service below.
       </p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
-        {data.otherProviders > 0 && <Link href={page.allPath} className="rounded-xl bg-[#0b1f3b] px-4 py-2 text-sm font-bold text-white">See all plumbers here</Link>}
+        {data.otherProviders > 0 && <Link href={page.allPath} className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">See all plumbers here</Link>}
         {page.city && page.state && <Link href={rankingHref(page.limit, page.noun, page.state.slug)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-[#0b1f3b]">All of {page.state.name}</Link>}
         {page.state && <Link href={rankingHref(page.limit, page.noun, null)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-[#0b1f3b]">Top {page.limit} in the USA</Link>}
         {nearby.map((city) => <Link key={city.slug} href={rankingHref(page.limit, page.noun, page.state?.slug, city.slug)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-[#0b1f3b]">{city.name}</Link>)}

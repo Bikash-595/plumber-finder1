@@ -14,18 +14,25 @@ import ProfileHeader from "@/components/plumber/ProfileHeader";
 import ProfileStats from "@/components/plumber/ProfileStats";
 import ProfileServices from "@/components/plumber/ProfileServices";
 // import ProfileAdditionalInfo from "@/components/plumber/ProfileAdditionalInfo";
-import ProfileReviews from "@/components/plumber/ProfileReviews";
-import ProfileMap from "@/components/plumber/ProfileMap";
 import BookingPanel from "@/components/plumber/booking-panel/BookingPanel";
 import ProfileSeoCard from "@/components/plumber/profile-seo/ProfileSeoCard";
-import MediaGallery from "@/components/plumber/MediaGallery";
 import ProfilePreviousProjects from "@/components/plumber/ProfilePreviousProjects";
 import DiscountCard from "@/components/plumber/DiscountCard";
-import ProfileBlogSection from "@/components/plumber/ProfileBlogSection";
 import ProfileFaq from "@/components/plumber/ProfileFaq";
 import ProfileTeam from "@/components/plumber/ProfileTeam";
 import ActionsPanel from "@/components/plumber/profile-actions/ActionsPanel";
 import { useTrackView } from "@/components/activity/track";
+import ProfileSkeleton from "@/components/loading/ProfileSkeleton";
+import LazySection from "@/components/loading/LazySection";
+import dynamicImport from "next/dynamic";
+
+// Below-the-fold sections load as separate code, so the top of the profile is ready sooner. The gallery and the map
+// (the heaviest: photos, videos, an embedded map) also wait until they are scrolled near; the reviews and articles
+// are still rendered on the server so search engines read them.
+const MediaGallery = dynamicImport(() => import("@/components/plumber/MediaGallery"));
+const ProfileMap = dynamicImport(() => import("@/components/plumber/ProfileMap"));
+const ProfileBlogSection = dynamicImport(() => import("@/components/plumber/ProfileBlogSection"));
+const ProfileReviews = dynamicImport(() => import("@/components/plumber/ProfileReviews"));
 
 const RECENT_DEALS_KEY = "plumberfinder_recent_deals";
 
@@ -73,7 +80,7 @@ export default function PlumberProfilePage({ params }: { params: Promise<{ id: s
     }
   }, [plumber]);
 
-  if (plumber === undefined) return <main className="min-h-screen bg-gray-50" aria-busy="true" />;
+  if (plumber === undefined) return <ProfileSkeleton />;
   if (!plumber) return notFound();
 
   return (
@@ -89,7 +96,7 @@ export default function PlumberProfilePage({ params }: { params: Promise<{ id: s
             <ProfileTeam plumber={plumber} />
 
             {plumber.media && (plumber.media.images.length > 0 || plumber.media.videos.length > 0) && (
-              <MediaGallery images={plumber.media.images} videos={plumber.media.videos} />
+              <LazySection minHeight={360} label="photos and videos"><MediaGallery images={plumber.media.images} videos={plumber.media.videos} /></LazySection>
             )}
           
             {/* <ProfileAdditionalInfo plumber={plumber} /> */}
@@ -97,7 +104,7 @@ export default function PlumberProfilePage({ params }: { params: Promise<{ id: s
             {plumber.projects && plumber.projects.length > 0 && <ProfilePreviousProjects plumber={plumber} />}
             <ProfileFaq plumber={plumber} />
             
-            <ProfileMap plumber={plumber} />
+            <LazySection minHeight={300} label="service area map"><ProfileMap plumber={plumber} /></LazySection>
 
             <ProfileBlogSection plumber={plumber} />
             <ProfileReviews plumber={plumber} />

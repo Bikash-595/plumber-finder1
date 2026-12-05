@@ -81,7 +81,7 @@ export default function SeoEditor({ apiEndpoint }: { apiEndpoint: "/companies/se
           </div>
           <NoticeMessage notice={notice} />
           <div className="flex gap-3">
-            <button type="button" disabled={busy || !dirty} onClick={save} className="rounded-xl bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50">{busy ? "Saving…" : "Save SEO & keywords"}</button>
+            <button type="button" disabled={busy || !dirty} onClick={save} className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{busy ? "Saving…" : "Save SEO & keywords"}</button>
             {dirty && <button type="button" onClick={() => setDraft(saved)} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Discard changes</button>}
           </div>
         </div>

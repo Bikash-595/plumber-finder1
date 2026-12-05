@@ -265,7 +265,7 @@ export default function ServiceSeoContent({
               items-center
               justify-center
               rounded-full
-              bg-[#FFD60A]
+              border border-gray-300 bg-white
               px-6
               py-3
               text-sm
@@ -275,13 +275,12 @@ export default function ServiceSeoContent({
               transition-all
               duration-200
               hover:-translate-y-0.5
-              hover:bg-yellow-300
+              hover:border-[#FFD60A] hover:bg-[#FFD60A]
               hover:shadow-md
               focus:outline-none
               focus:ring-2
               focus:ring-[#FFD60A]
-              focus:ring-offset-2
-            "
+              focus:ring-offset-2 text-black "
           >
             Request free quotes
 

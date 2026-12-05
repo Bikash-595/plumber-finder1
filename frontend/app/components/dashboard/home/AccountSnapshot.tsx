@@ -21,7 +21,7 @@ export default function AccountSnapshot({ summary }: { summary?: DashboardSummar
         ))}
       </ul>
       <div className="p-5 pt-3 sm:px-6">
-        <Link href={summary?.amountDue ? "/dashboard/invoices" : "/checkout"} className="block rounded-full bg-[#FFD60A] py-2.5 text-center text-sm font-bold text-[#0b1f3b] hover:brightness-95">{summary?.amountDue ? "View unpaid invoices" : "Go to cart"}</Link>
+        <Link href={summary?.amountDue ? "/dashboard/invoices" : "/checkout"} className="block rounded-full border border-gray-300 bg-white py-2.5 text-center text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">{summary?.amountDue ? "View unpaid invoices" : "Go to cart"}</Link>
       </div>
     </Panel>
   );

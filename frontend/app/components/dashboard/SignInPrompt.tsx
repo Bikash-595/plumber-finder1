@@ -23,7 +23,7 @@ export default function SignInPrompt({ what = "this page" }: { what?: string }) 
         {otherAccount ? `You are signed in as a ${accountType}. Log in with a customer account to see ${what}.` : `Log in or create a free customer account to see ${what}.`}
       </p>
       <div className="mt-6 flex justify-center gap-3">
-        <Link href="/login" className="rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17345a]">Log in</Link>
+        <Link href="/login" className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Log in</Link>
         <Link href="/signup" className="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 hover:bg-gray-50">Sign up</Link>
       </div>
     </div>

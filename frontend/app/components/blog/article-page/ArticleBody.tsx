@@ -113,7 +113,7 @@ export default function ArticleBody({ plumber, post, article, featuredVideo, gal
                     Compare verified companies, project history, pricing signals, and customer feedback before you book.
                   </p>
                 </div>
-                <Link href="/find" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#f7672c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#de5520]">
+                <Link href="/find" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                   Find plumbers <FaArrowRight />
                 </Link>
               </div>

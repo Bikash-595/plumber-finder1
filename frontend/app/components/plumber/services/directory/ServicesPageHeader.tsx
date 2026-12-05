@@ -34,7 +34,7 @@ export default function ServicesPageHeader({ plumber, services, profileHref }: {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href={`${profileHref}#booking`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#FFD60A] px-5 py-2.5 text-sm font-extrabold text-[#0b1f3b] hover:bg-[#f5c400] sm:flex-none"><FaCalendarCheck aria-hidden /> Book a visit</Link>
+            <Link href={`${profileHref}#booking`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-extrabold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] sm:flex-none"><FaCalendarCheck aria-hidden /> Book a visit</Link>
             {phone && <a href={`tel:${phone}`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gray-300 px-5 py-2.5 text-sm font-bold text-[#0b1f3b] hover:border-[#0b1f3b] sm:flex-none"><FaPhoneAlt className="h-3.5 w-3.5" aria-hidden /> Call</a>}
             <Link href={profileHref} className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-gray-600 hover:bg-gray-50"><FaArrowLeft className="h-3 w-3" aria-hidden /> Profile</Link>
           </div>

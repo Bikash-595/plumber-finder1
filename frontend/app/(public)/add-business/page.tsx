@@ -183,7 +183,7 @@ export default function AddBusinessPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-full bg-[#FFD60A] px-6 py-3 font-semibold text-white shadow-md transition hover:brightness-105 disabled:opacity-50"
+              className="rounded-full border border-gray-300 bg-white px-6 py-3 font-semibold text-black shadow-md transition disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]"
             >
               {isSubmitting ? "Submitting..." : "Submit Application"}
             </button>

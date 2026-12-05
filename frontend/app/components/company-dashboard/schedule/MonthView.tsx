@@ -17,7 +17,7 @@ export default function MonthView({ days, month, byDay, blocked, onOpen, onDay }
           const outside = day.getUTCMonth() !== month;
           return (
             <div key={key} className={`min-h-28 p-1.5 ${blocked.has(key) ? "bg-[repeating-linear-gradient(45deg,#f3f4f6,#f3f4f6_6px,#fff_6px,#fff_12px)]" : outside ? "bg-gray-50" : "bg-white"}`} title={blocked.has(key) ? "Day off" : undefined}>
-              <button type="button" onClick={() => onDay(day)} className={`mb-1 grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${key === today ? "bg-[#0b1f3b] text-white" : outside ? "text-gray-400" : "text-gray-700 hover:bg-gray-100"}`} aria-label={`Open week of ${key}`}>{day.getUTCDate()}</button>
+              <button type="button" onClick={() => onDay(day)} className={`mb-1 grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${key === today ? "bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : outside ? "text-gray-400" : "text-gray-700 hover:bg-gray-100"}`} aria-label={`Open week of ${key}`}>{day.getUTCDate()}</button>
               <div className="space-y-1">
                 {items.slice(0, 3).map((item) => <EventChip key={item._id} item={item} compact onOpen={() => onOpen(item)} />)}
                 {items.length > 3 && <button type="button" onClick={() => onDay(day)} className="px-1 text-[11px] font-semibold text-[#8a7300] hover:underline">+{items.length - 3} more</button>}

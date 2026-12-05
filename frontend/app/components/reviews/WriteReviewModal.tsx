@@ -69,7 +69,7 @@ export default function WriteReviewModal({ open, provider, viewer, categories, i
             </label>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={onClose} className="rounded-full px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100">Cancel</button>
-              <button type="button" disabled={!choice} onClick={() => setStep("form")} className="rounded-full bg-[#0b1f3b] px-5 py-2 text-sm font-bold text-white disabled:opacity-40">Continue</button>
+              <button type="button" disabled={!choice} onClick={() => setStep("form")} className="rounded-full border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-black disabled:opacity-40 hover:border-[#FFD60A] hover:bg-[#FFD60A]">Continue</button>
             </div>
           </div>
         )}

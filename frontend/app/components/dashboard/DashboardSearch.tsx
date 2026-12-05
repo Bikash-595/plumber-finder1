@@ -61,7 +61,7 @@ export default function DashboardSearch() {
         value={text} placeholder="Search bookings, invoices, plumbers"
         onChange={(event) => { setText(event.target.value); setActive(0); setOpen(true); }}
         onFocus={() => setOpen(true)} onBlur={() => window.setTimeout(() => setOpen(false), 150)} onKeyDown={onKeyDown}
-        className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pl-9 pr-3 text-sm text-gray-800 outline-none placeholder:text-gray-400 focus:border-[#FFD60A] focus:bg-white focus:ring-2 focus:ring-[#FFD60A]/30" />
+        className="h-10 w-full rounded-xl border border-gray-200 bg-gray-50 pl-9 pr-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-[#FFD60A] focus:bg-white focus:ring-4 focus:ring-[#FFD60A]/25" />
       {open && suggestions.length > 0 && (
         <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-xl">
           {suggestions.map((item, index) => (

@@ -62,7 +62,7 @@ export default function PersonalInfoForm({ profile, onSaved }: { profile: Profil
         </label>
         {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
         <div className="flex items-center gap-3">
-          <button type="submit" disabled={saving || !dirty} className="rounded-full bg-[#FFD60A] px-6 py-2.5 text-sm font-bold text-[#0b1f3b] shadow-sm transition hover:brightness-95 disabled:opacity-50">{saving ? "Saving…" : "Save changes"}</button>
+          <button type="submit" disabled={saving || !dirty} className="rounded-full border border-gray-300 bg-white px-6 py-2.5 text-sm font-bold text-black shadow-sm transition disabled:opacity-50 hover:border-[#FFD60A] hover:bg-[#FFD60A]">{saving ? "Saving…" : "Save changes"}</button>
           {dirty && <button type="button" onClick={() => { setForm(initial); setNotice(null); }} className="text-sm font-semibold text-gray-500 hover:text-gray-800">Discard</button>}
         </div>
       </form>

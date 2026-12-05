@@ -170,7 +170,7 @@ export default function AboutJourney() {
 
                     {/* BUTTON CENTERED */}
                     <div className="mt-auto pt-6 flex justify-center">
-                      <button className="bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 transition">
+                      <button className="border border-gray-300 bg-white text-black px-6 py-2 rounded-lg hover:border-[#FFD60A] hover:bg-[#FFD60A] transition">
                         Learn More
                       </button>
                     </div>

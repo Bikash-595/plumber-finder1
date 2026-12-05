@@ -47,7 +47,7 @@ export default function AddressBook() {
   return (
     <Panel title={<span className="flex items-center gap-2"><FaMapMarkedAlt className="h-4 w-4 text-[#b39200]" />Service addresses</span>}
       description={`Where you need plumbing work. Your default address fills in bookings automatically. ${list.length}/${MAX} saved.`}
-      action={!editing && list.length < MAX && <button type="button" onClick={() => open("new")} className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD60A] px-4 py-2 text-sm font-bold text-[#0b1f3b] hover:brightness-95"><FaPlus className="h-3 w-3" /> Add address</button>}>
+      action={!editing && list.length < MAX && <button type="button" onClick={() => open("new")} className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]"><FaPlus className="h-3 w-3" /> Add address</button>}>
       <div className="space-y-4">
         <Notice>{addresses.error}</Notice>
         {editing && <AddressForm key={editing === "new" ? "new" : editing._id} address={editing === "new" ? undefined : editing} busy={busy} error={formError} onSave={save} onCancel={() => setEditing(null)} />}

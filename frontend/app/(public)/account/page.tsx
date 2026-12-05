@@ -44,7 +44,7 @@ export default function AccountPage() {
             </div>
             {/* Straight to this account's own dashboard (customer, company, or freelancer). */}
             {dashboardLink(user) && (
-              <Link href={dashboardLink(user)!.href} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0b1f3b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#17345a]">
+              <Link href={dashboardLink(user)!.href} className="inline-flex shrink-0 items-center justify-center rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">
                 Go to {dashboardLink(user)!.label}
               </Link>
             )}

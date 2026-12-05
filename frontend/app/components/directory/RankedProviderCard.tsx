@@ -77,7 +77,7 @@ export default function RankedProviderCard({ item, sponsored = false }: { item: 
         </div>
 
         <div className="flex shrink-0 flex-row gap-2 sm:w-40 sm:flex-col">
-          <Link href={item.url} className="inline-flex flex-1 items-center justify-center rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#17345a] sm:flex-none">View profile</Link>
+          <Link href={item.url} className="inline-flex flex-1 items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A] sm:flex-none">View profile</Link>
           {item.phone && <a href={`tel:${item.phone.replace(/[^\d+]/g, "")}`} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-[#0b1f3b] transition hover:bg-gray-50 sm:flex-none"><FaPhoneAlt className="h-3 w-3" aria-hidden /><span className="sm:hidden">Call</span><span className="hidden sm:inline">{item.phone}</span></a>}
           {item.website && /^https?:\/\//i.test(item.website) && <a href={item.website} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-[#0b1f3b] transition hover:bg-gray-50 sm:flex-none">Website<FaExternalLinkAlt className="h-2.5 w-2.5 text-gray-400" aria-hidden /></a>}
         </div>

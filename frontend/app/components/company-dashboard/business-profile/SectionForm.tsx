@@ -6,6 +6,7 @@ import LocalMediaUpload, { type MediaKind } from "./LocalMediaUpload";
 import MultiImageUpload from "./MultiImageUpload";
 import { companyApi, toFormValues } from "./companyApi";
 import { NoticeMessage, type Notice } from "./SavedItems";
+import { SkeletonRows } from "@/components/dashboard/ui/Skeleton";
 
 export type ProfileField = {
   name: string;
@@ -145,7 +146,7 @@ export default function SectionForm({ section, title, description, fields, defau
       <h1 className="mt-2 text-2xl font-bold text-gray-900">{title}</h1>
       <p className="mt-2 max-w-3xl text-sm text-gray-500">{description}</p>
 
-      {mode === "loading" && <p className="mt-7 rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">Loading your saved details…</p>}
+      {mode === "loading" && <div className="mt-7"><SkeletonRows rows={4} className="h-14" /></div>}
 
       {mode === "view" && saved && (
         <div className="mt-7 rounded-xl border border-gray-200">
@@ -164,8 +165,8 @@ export default function SectionForm({ section, title, description, fields, defau
                   <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">{field.label}</dt>
                   <dd className="mt-1 whitespace-pre-line break-words text-sm text-gray-900">
                     {field.type === "checkbox" ? (value ? "Yes" : "No")
-                      : field.type === "images" ? (splitImages(value).length ? <span className="flex flex-wrap gap-2">{splitImages(value).map((image, index) => <img key={index} src={image} alt="" className="h-16 w-28 rounded-lg object-cover" />)}</span> : <span className="text-gray-400">Not set</span>)
-                      : isUploadField(field) ? (typeof value === "string" && value && !value.startsWith("data:video/") ? <img src={value} alt="" className="h-20 w-20 rounded-lg object-cover" /> : value ? "Uploaded" : <span className="text-gray-400">Not set</span>)
+                      : field.type === "images" ? (splitImages(value).length ? <span className="flex flex-wrap gap-2">{splitImages(value).map((image, index) => <img loading="lazy" decoding="async" key={index} src={image} alt="" className="h-16 w-28 rounded-lg object-cover" />)}</span> : <span className="text-gray-400">Not set</span>)
+                      : isUploadField(field) ? (typeof value === "string" && value && !value.startsWith("data:video/") ? <img loading="lazy" decoding="async" src={value} alt="" className="h-20 w-20 rounded-lg object-cover" /> : value ? "Uploaded" : <span className="text-gray-400">Not set</span>)
                       : value ? String(value) : <span className="text-gray-400">Not set</span>}
                   </dd>
                 </div>
@@ -199,7 +200,7 @@ export default function SectionForm({ section, title, description, fields, defau
           </fieldset>
           <NoticeMessage notice={notice} />
           <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5">
-            <button type="submit" disabled={busy} className="rounded-xl bg-[#0b1f3b] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : saved ? "Update" : apiEndpoint ? "Save" : "Save changes"}</button>
+            <button type="submit" disabled={busy} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : saved ? "Update" : apiEndpoint ? "Save" : "Save changes"}</button>
             {saved && <button type="button" onClick={() => { setValues(saved); setErrors({}); setMode("view"); setNotice(null); }} className="rounded-xl px-4 py-2.5 text-sm font-bold text-gray-500 hover:bg-gray-50">Cancel</button>}
             {!apiEndpoint && <button type="button" onClick={() => setNotice({ tone: "success", text: saveProfileDraft(section, values, true) })} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50">Save as draft</button>}
           </div>

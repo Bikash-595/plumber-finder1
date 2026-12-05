@@ -124,7 +124,7 @@ export default function FaqManager() {
 
         {notice && <p className={notice.startsWith("Add ") ? "rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700" : "rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700"}>{notice}</p>}
         <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5">
-          <button type="submit" className="rounded-xl bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#17345a]">Save FAQs</button>
+          <button type="submit" className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black transition hover:border-[#FFD60A] hover:bg-[#FFD60A]">Save FAQs</button>
           <button type="button" onClick={(event) => save(event, true)} className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50">Save as draft</button>
         </div>
       </form>

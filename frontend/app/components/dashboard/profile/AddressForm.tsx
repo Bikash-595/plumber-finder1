@@ -38,7 +38,7 @@ export default function AddressForm({ address, busy, error, onSave, onCancel }: 
         <span className="text-sm font-medium text-gray-700">Label</span>
         <div className="mt-1 flex flex-wrap gap-2">
           {addressLabels.map((label) => (
-            <button key={label} type="button" onClick={() => set("label", label)} aria-pressed={draft.label === label} className={`rounded-full border px-3 py-1 text-sm font-semibold ${draft.label === label ? "border-[#0b1f3b] bg-[#0b1f3b] text-white" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"}`}>{label}</button>
+            <button key={label} type="button" onClick={() => set("label", label)} aria-pressed={draft.label === label} className={`rounded-full border px-3 py-1 text-sm font-semibold ${draft.label === label ? "border-[#FFD60A] bg-white ring-2 ring-inset ring-[#FFD60A] shadow-sm text-black" : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"}`}>{label}</button>
           ))}
           <input aria-label="Custom label" maxLength={40} value={addressLabels.includes(draft.label) ? "" : draft.label} onChange={(e) => set("label", e.target.value)} placeholder="Other…" className="w-32 rounded-full border border-gray-200 bg-white px-3 py-1 text-sm outline-none focus:border-[#FFD60A]" />
         </div>
@@ -94,7 +94,7 @@ export default function AddressForm({ address, busy, error, onSave, onCancel }: 
       )}
       <Notice>{problem || error}</Notice>
       <div className="flex gap-2">
-        <button type="submit" disabled={busy} className="rounded-full bg-[#0b1f3b] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#17345a] disabled:opacity-60">{busy ? "Saving…" : address ? "Save address" : "Add address"}</button>
+        <button type="submit" disabled={busy} className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A] disabled:opacity-60">{busy ? "Saving…" : address ? "Save address" : "Add address"}</button>
         <button type="button" onClick={onCancel} className="rounded-full px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100">Cancel</button>
       </div>
     </form>

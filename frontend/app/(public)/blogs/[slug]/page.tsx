@@ -81,7 +81,7 @@ export default async function PlatformBlogPostPage({ params }: Props) {
           <section className="mt-8 rounded-3xl bg-slate-950 p-6 text-white sm:p-8">
             <h2 className="text-2xl font-black">Need a trusted plumber?</h2>
             <p className="mt-2 text-white/80">Compare verified companies and independent plumbers near you, then book in minutes.</p>
-            <Link href="/find" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#f7672c] px-5 py-3 text-sm font-bold text-white hover:bg-[#de5520]">Find plumbers <FaArrowRight aria-hidden /></Link>
+            <Link href="/find" className="mt-4 inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-black hover:border-[#FFD60A] hover:bg-[#FFD60A]">Find plumbers <FaArrowRight aria-hidden /></Link>
           </section>
         </article>
       </div>
