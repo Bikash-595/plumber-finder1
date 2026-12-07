@@ -16,6 +16,7 @@ import Pagination from "@/components/find/Pagination";
 import ServiceSeoContent from "@/components/find/ServiceSeoContent";
 import SearchSummary from "@/components/find/SearchSummary";
 import { useProfileSearch } from "@/components/find/useProfileSearch";
+import { offersService, offersAllServices } from "@/components/find/serviceMatch";
 import type { ResultsSort } from "@/components/find/ResultsHeader";
 import PlumberCardSkeleton from "@/components/loading/PlumberCardSkeleton";
 
@@ -152,7 +153,6 @@ export default function FindPlumberPage() {
     const locationQuery = searchFilters.zip.trim().toLowerCase();
     const serviceCategory = searchFilters.serviceCategory.trim().toLowerCase();
 
-    const plumberServices = plumber.services.map((service) => service.toLowerCase());
     const plumberServiceAreas = plumber.serviceAreas.map((area) => area.toLowerCase());
     const plumberPaymentMethods = plumber.paymentMethods.map((method) => method.toLowerCase());
     const plumberLanguages = plumber.languages.map((language) => language.toLowerCase());
@@ -170,22 +170,13 @@ export default function FindPlumberPage() {
       (plumber.state?.toLowerCase().includes(locationQuery) ?? false) ||
       plumberServiceAreas.some((area) => area.includes(locationQuery));
 
-    const matchesCategory =
-      !serviceCategory ||
-      plumberServices.some((service) => service === serviceCategory);
+    const matchesCategory = !serviceCategory || offersService(plumber, serviceCategory);
 
     const matchesEmergencyHero = !searchFilters.emergencyOnly || plumber.isEmergency;
     const matchesVerifiedHero = !searchFilters.verifiedOnly || plumber.isVerified;
 
-    const matchesServices =
-      activeServices.length === 0 ||
-      activeServices.some((selectedService) =>
-        plumberServices.some(
-          (service) =>
-            service.includes(selectedService.toLowerCase()) ||
-            selectedService.toLowerCase().includes(service)
-        )
-      );
+    // Each ticked service narrows the list: a provider shows only when it offers all of them (see serviceMatch.ts).
+    const matchesServices = offersAllServices(plumber, activeServices);
 
     const matchesPrice =
       priceRange === "all" || plumber.priceRange === priceRange;
