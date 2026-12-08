@@ -15,7 +15,7 @@ import ProfileStats from "@/components/plumber/ProfileStats";
 import ProfileServices from "@/components/plumber/ProfileServices";
 // import ProfileAdditionalInfo from "@/components/plumber/ProfileAdditionalInfo";
 import BookingPanel from "@/components/plumber/booking-panel/BookingPanel";
-import ProfileSeoCard from "@/components/plumber/profile-seo/ProfileSeoCard";
+// import ProfileSeoCard from "@/components/plumber/profile-seo/ProfileSeoCard";
 import ProfilePreviousProjects from "@/components/plumber/ProfilePreviousProjects";
 import DiscountCard from "@/components/plumber/DiscountCard";
 import ProfileFaq from "@/components/plumber/ProfileFaq";
@@ -117,7 +117,7 @@ export default function PlumberProfilePage({ params }: { params: Promise<{ id: s
             {/* Sidebar card on desktop; a "Book now" bar and slide-up sheet on phones. */}
             <BookingPanel plumber={plumber} />
             {/* The provider's own about text, popular searches and areas (SEO & keywords). */}
-            <ProfileSeoCard plumber={plumber} />
+            {/* <ProfileSeoCard plumber={plumber} /> */}
           </aside>
         </div>
       </div>
